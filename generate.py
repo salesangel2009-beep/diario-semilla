@@ -310,11 +310,14 @@ def when_txt(a):
 def head(title, desc, path, image=None, extra_ld=None, noindex=False):
     canon = URL + "/" + path.lstrip("/")
     ld = [{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": NOMBRE,
-           "url": URL + "/", "logo": URL + "/favicon.svg", "inLanguage": "es"},
+           "url": URL + "/", "logo": URL + "/icon-512.png", "inLanguage": "es",
+           "publishingPrinciples": URL + "/politica-editorial/", "correctionsPolicy": URL + "/politica-editorial/#correcciones",
+           "ethicsPolicy": URL + "/politica-editorial/", "masthead": URL + "/quienes-somos/"},
           {"@context": "https://schema.org", "@type": "WebSite", "name": NOMBRE, "url": URL + "/", "inLanguage": "es"}]
     if extra_ld:
         ld.append(extra_ld)
-    og = f'<meta property="og:image" content="{E(image)}"><meta name="twitter:image" content="{E(image)}">' if image else ""
+    image = image or (URL + "/og.png")
+    og = f'<meta property="og:image" content="{E(image)}"><meta name="twitter:image" content="{E(image)}">'
     return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
@@ -325,7 +328,7 @@ def head(title, desc, path, image=None, extra_ld=None, noindex=False):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canon)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">{og}
 <link rel="alternate" type="application/rss+xml" title="{E(NOMBRE)}" href="{URL}/feed.xml">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-512.png"><link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#111111">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 {THEME_HEAD}{FONTS}<style>{CSS}</style></head><body>'''
@@ -344,7 +347,7 @@ def masthead(day, current=""):
 
 def footer(day):
     links = "".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)
-    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/noticias/">Todas las noticias</a><a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav>
+    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/noticias/">Todas las noticias</a><a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/quienes-somos/">Quiénes somos</a><a href="/politica-editorial/">Política editorial</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav>
 <p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}{NL_JS}</body></html>'''
 
 
@@ -422,7 +425,7 @@ def front(day, items, store, path, current="", h1=None, intro=None):
                      f'<h2>{E(lead["t"])}</h2>{s}<div class="meta"><b>{E(lead["m"])}</b> · {when_txt(lead)}</div></a></article>')
     else:
         lead_html = "<p>Todavía no hay noticias en esta sección.</p>"
-    return (head(title, desc, path, lead.get("img") if lead else None, itemlist(items, title)) + masthead(day, current)
+    return (head(title, desc, path, None, itemlist(items, title)) + masthead(day, current)
             + f'<div class="w"><main><div>{top}<p class="kick">{E(kicker(lead) if lead else "")}</p>{lead_html}'
             + f'<div class="grid">{"".join(card(a) for a in rest)}</div></div>'
             + f'<aside>{nl_box(path)}{side_list("Emprendimiento joven", joven)}{side_list("Últimas rondas", rondas)}</aside></main></div>' + footer(day))
@@ -449,7 +452,7 @@ def article_page(day, a, items):
           "mainEntityOfPage": URL + path,
           "author": {"@type": "Organization", "name": f"Redacción {NOMBRE}", "url": URL + "/"},
           "publisher": {"@type": "NewsMediaOrganization", "name": NOMBRE,
-                        "logo": {"@type": "ImageObject", "url": URL + "/favicon.svg"}},
+                        "logo": {"@type": "ImageObject", "url": URL + "/icon-512.png"}},
           "isBasedOn": art["fuente_url"], "keywords": ", ".join(art.get("etiquetas", []))}
     if art.get("img"):
         ld["image"] = [art["img"]]
@@ -583,10 +586,28 @@ def main():
 <h2>Tus derechos</h2><p>Puedes acceder, rectificar, suprimir u oponerte al tratamiento de tus datos escribiendo al contacto indicado. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 <h2>Cookies</h2><p>Esta web no usa cookies. Solo guarda en tu navegador si prefieres el modo claro u oscuro.</p></div>''' + footer(day))
 
+    write("quienes-somos/index.html", head(f"Quiénes somos · {NOMBRE}", f"Qué es {NOMBRE}, de qué escribe y cómo contactar con la redacción.", "/quienes-somos/")
+          + masthead(day) + f'''<div class="w prose"><h1>Quiénes somos</h1>
+<p>{E(NOMBRE)} es un diario digital dedicado a las startups y al emprendimiento. Cada día publicamos noticias sobre rondas de financiación, nuevas empresas, inteligencia artificial, ecosistemas emprendedores de España, Europa y Latinoamérica, y sobre jóvenes que montan su primera empresa.</p>
+<p>Nuestro objetivo es que cualquier persona interesada en el mundo startup pueda ponerse al día en pocos minutos, con noticias claras y siempre enlazadas a su fuente.</p>
+<h2>Secciones</h2><p>{" · ".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)} · <a href="/noticias/">Todas las noticias</a></p>
+<h2>Contacto</h2><p>Para correcciones, sugerencias o enviarnos una noticia: {E(SITE.get("contacto") or "Pendiente de completar")}.</p>
+<p>Lee también nuestra <a href="/politica-editorial/">política editorial</a>.</p></div>''' + footer(day))
+    write("politica-editorial/index.html", head(f"Política editorial · {NOMBRE}", f"Cómo elabora {NOMBRE} sus noticias, cómo cita las fuentes y cómo corrige errores.", "/politica-editorial/")
+          + masthead(day) + f'''<div class="w prose"><h1>Política editorial</h1>
+<h2>Cómo elaboramos las noticias</h2><p>Las noticias de {E(NOMBRE)} se elaboran a partir de informaciones publicadas por otros medios de comunicación. Para redactarlas usamos herramientas de inteligencia artificial con instrucciones estrictas: contar solo los hechos que recoge la fuente, no inventar datos ni declaraciones y escribir con un tono informativo y neutral.</p>
+<h2>Fuentes</h2><p>Cada noticia indica al final el medio en el que se basa y enlaza a la información original. Las imágenes pertenecen a los medios indicados en su pie.</p>
+<h2 id="correcciones">Correcciones</h2><p>Si detectas un error, escríbenos a {E(SITE.get("contacto") or "la dirección de contacto")} y lo corregiremos lo antes posible. Si una noticia contiene un error relevante, se corrige o se retira.</p>
+<h2>Independencia</h2><p>No publicamos contenido patrocinado sin indicarlo. Si en algún momento publicamos una pieza patrocinada, estará marcada claramente como tal.</p></div>''' + footer(day))
+
+    import shutil as _sh
+    for f in (ROOT / "static").glob("*"):
+        _sh.copy(f, OUT / f.name)
+
     write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
           + masthead(day) + '<div class="w prose"><h1>Esta página no existe</h1><p><a href="/">Volver a la portada</a></p></div>' + footer(day))
 
-    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5")] + tag_urls + [(u, "daily", "0.6") for u in all_urls] \
+    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5"), ("/quienes-somos/", "monthly", "0.3"), ("/politica-editorial/", "monthly", "0.3")] + tag_urls + [(u, "daily", "0.6") for u in all_urls] \
         + [(f"/archivo/{d}/", "never", "0.4") for d in days]
     sm = "".join(f"<url><loc>{URL}{u}</loc><lastmod>{day.isoformat()}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
     pubd = lambda a: a["art"].get("publicado") or a["when"]
