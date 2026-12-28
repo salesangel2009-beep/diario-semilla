@@ -362,7 +362,7 @@ def front(day, items, store, path, current="", h1=None, intro=None):
     lead = next((a for a in items if a.get("img")), items[0] if items else None)
     rest = [a for a in items if a is not lead]
     joven = [a for a in store if "emprendimiento-joven" in a["temas"] and a not in items][:6]
-    rondas = [a for a in store if "rondas" in a["temas"] and a not in items][:5]
+    rondas = [a for a in store if "rondas" in a["temas"] and a not in items and a not in joven][:5]
     if h1:
         title, desc = f"{h1} · {NOMBRE}", intro
         top = f'<h1 class="sec">{E(h1)}</h1><p class="meta">{E(intro)}</p>'
