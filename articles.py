@@ -10,6 +10,7 @@ import json
 import os
 import re
 import unicodedata
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -80,6 +81,38 @@ def source_text(url):
     return "\n\n".join(paras)[:14000]
 
 
+DS_FORMAT = """
+
+Responde SOLO con un objeto JSON con estas claves:
+{"relevante": true, "titulo": "...", "entradilla": "...", "cuerpo": ["párrafo 1", "párrafo 2", "..."],
+ "meta_descripcion": "...", "slug": "palabras-separadas-por-guiones", "etiquetas": ["...", "..."]}"""
+
+
+def write_one_deepseek(item, text):
+    prompt = (f"Medio de referencia: {item['m']}\nTitular original: {item['t']}\n"
+              f"Fecha: {item['when'][:10]}\n\nTexto de referencia:\n{text}")
+    body = json.dumps({
+        "model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
+        "messages": [{"role": "system", "content": SYSTEM + DS_FORMAT}, {"role": "user", "content": prompt}],
+        "response_format": {"type": "json_object"},
+        "max_tokens": 4000,
+        "temperature": 0.7,
+    }).encode()
+    req = urllib.request.Request("https://api.deepseek.com/chat/completions", data=body, headers={
+        "Content-Type": "application/json", "Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"]})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        data = json.loads(r.read())
+    choice = data["choices"][0]
+    if choice.get("finish_reason") != "stop":
+        print(f"    ! parada: {choice.get('finish_reason')}")
+        return None
+    out = json.loads(choice["message"]["content"])
+    for k, v in (("relevante", False), ("titulo", ""), ("entradilla", ""), ("cuerpo", []),
+                 ("meta_descripcion", ""), ("slug", ""), ("etiquetas", [])):
+        out.setdefault(k, v)
+    return out
+
+
 def write_one(client, item, text):
     prompt = (f"Medio de referencia: {item['m']}\nTitular original: {item['t']}\n"
               f"Fecha: {item['when'][:10]}\n\nTexto de referencia:\n{text}")
@@ -114,11 +147,17 @@ def run(store):
     done = {a["fuente_url"] for a in arts} | {a["u"] for a in store if a.get("skip")}
     pending = [a for a in store if a["u"] not in done and "news.google.com" not in a["u"]]
     pending.sort(key=priority)
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print(f"  Redacción: sin ANTHROPIC_API_KEY, {len(pending)} noticias pendientes")
+    use_ds = bool(os.environ.get("DEEPSEEK_API_KEY"))
+    if not use_ds and not os.environ.get("ANTHROPIC_API_KEY"):
+        print(f"  Redacción: sin DEEPSEEK_API_KEY ni ANTHROPIC_API_KEY, {len(pending)} noticias pendientes")
         return arts
-    import anthropic
-    client = anthropic.Anthropic()
+    if use_ds:
+        client = None
+        print("  Redacción con DeepSeek")
+    else:
+        import anthropic
+        client = anthropic.Anthropic()
+        print("  Redacción con Claude")
     slugs = {a["slug"] for a in arts}
     written = 0
     for item in pending:
@@ -134,15 +173,15 @@ def run(store):
             item["skip"] = True
             continue
         try:
-            out = write_one(client, item, text)
-        except anthropic.APIStatusError as e:
-            print(f"    ! API {e.status_code}: {e.message}")
-            break
-        except anthropic.APIConnectionError:
-            print("    ! sin conexión con la API")
-            break
+            out = write_one_deepseek(item, text) if use_ds else write_one(client, item, text)
         except json.JSONDecodeError:
             continue
+        except urllib.error.HTTPError as e:
+            print(f"    ! DeepSeek HTTP {e.code}: {e.read()[:200]!r}")
+            break
+        except Exception as e:  # errores de red o de la API: paramos y lo dejamos para mañana
+            print(f"    ! error de la API: {type(e).__name__}: {e}")
+            break
         item["skip"] = True
         if not out or not out["relevante"] or len(out["cuerpo"]) < 3:
             continue
