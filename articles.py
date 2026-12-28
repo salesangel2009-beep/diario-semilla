@@ -142,7 +142,7 @@ def words(t):
 
 def similar(a, b):
     wa, wb = words(a), words(b)
-    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
+    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.5
 
 
 def priority(a):
@@ -204,6 +204,8 @@ def run(store):
         item["skip"] = True
         if not out or not out["relevante"] or len(out["cuerpo"]) < 3:
             continue
+        if any(similar(out["titulo"], x["titulo"]) for x in arts):
+            continue  # misma historia que una ya publicada
         slug = slugify(out["slug"] or out["titulo"])
         base, n = slug, 2
         while slug in slugs:

@@ -498,6 +498,8 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     now = dt.datetime.now(dt.timezone.utc)
     day = dt.datetime.now().date()
+    import shutil
+    shutil.rmtree(OUT, ignore_errors=True)  # se regenera entera: así desaparecen páginas retiradas
     print("Recogiendo noticias...")
     store = collect(now)
     import articles
