@@ -1,4 +1,4 @@
-"""Weblym Daily: genera la edición del día con noticias reales de startups.
+"""Diario Semilla: genera la edición del día con noticias reales de startups.
 
 Solo usa la librería estándar. Ejecuta:  python generate.py
 Escribe docs/index.html, docs/archivo/AAAA-MM-DD.html y docs/archivo/index.html
@@ -24,7 +24,7 @@ FEEDS = [
     ("Google News", "https://news.google.com/rss/search?q=startups+emprendedores+when:2d&hl=es-419&gl=MX&ceid=MX:es-419", 4),
 ]
 MAX_AGE_H = 60
-UA = "Mozilla/5.0 (compatible; WeblymDaily/1.0)"
+UA = "Mozilla/5.0 (compatible; DiarioSemilla/1.0)"
 MEDIA = "{http://search.yahoo.com/mrss/}"
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
 
@@ -32,6 +32,7 @@ DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "doming
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 LAUNCH = dt.date(2026, 12, 28)
+NOMBRE = "Diario Semilla"  # cambia aquí el nombre del periódico
 
 
 def fecha_larga(d):
@@ -179,34 +180,34 @@ def page(day, lead, rest, wb, archive_links, base=""):
         for a in rest)
     arch = "".join(f'<a href="{base}archivo/{d}.html">{E(fecha_larga(dt.date.fromisoformat(d)))}</a>'
                    for d in archive_links[:7])
-    desc = f"Weblym Daily: las noticias de startups del {fecha_larga(day).lower()}, seleccionadas por la comunidad Weblym."
+    desc = f"{NOMBRE}: las noticias de startups y emprendimiento del {fecha_larga(day).lower()}."
     return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Weblym Daily</title>
-<meta name="claude:search" content="Periódico digital diario de noticias sobre startups y emprendimiento, con titulares enlazados a sus medios originales. Diseño de diario clásico con cabecera en serif, noticia principal, rejilla de titulares y una columna de Weblym en azul. También conocido como boletín o newsletter de startups.">
+<title>{NOMBRE}</title>
+<meta name="claude:search" content="Periódico digital diario de noticias sobre startups y emprendimiento, con titulares enlazados a sus medios originales. Diseño de diario clásico con cabecera en serif, noticia principal, rejilla de titulares y una columna patrocinada en azul. También conocido como boletín o newsletter de startups.">
 <meta name="description" content="{E(desc)}">
-<meta property="og:title" content="Weblym Daily · {E(fecha_larga(day))}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:title" content="{NOMBRE} · {E(fecha_larga(day))}"><meta property="og:description" content="{E(desc)}">
 {FONTS}<style>{CSS}</style></head><body>
-<header><div class="w"><div class="top"><span>{E(fecha_larga(day))}</span><span>Edición nº {n}</span><span>Una publicación de Weblym</span></div>
-<h1 class="mast">Weblym Daily</h1><p class="tag">Lo que pasa en el mundo startup, cada mañana</p></div></header>
-<nav class="w"><a href="{base}index.html">Hoy</a><a href="#titulares">Titulares</a><a href="#weblym">Desde Weblym</a><a href="{base}archivo/index.html">Archivo</a><a href="{E(wb["instagram"])}" rel="noopener">Instagram</a></nav>
+<header><div class="w"><div class="top"><span>{E(fecha_larga(day))}</span><span>Edición nº {n}</span><span>Noticias de startups</span></div>
+<h1 class="mast">{NOMBRE}</h1><p class="tag">Lo que pasa en el mundo startup, cada mañana</p></div></header>
+<nav class="w"><a href="{base}index.html">Hoy</a><a href="#titulares">Titulares</a><a href="#weblym">Historias</a><a href="{base}archivo/index.html">Archivo</a></nav>
 <div class="w"><main><section>{lead_html}<div class="grid" id="titulares">{cards}</div></section>
-<aside><div class="box" id="weblym"><small>Desde Weblym</small><h2>{E(col["titulo"])}</h2><p>{E(col["texto"])}</p>
+<aside><div class="box" id="weblym"><small>Patrocinado · Weblym</small><h2>{E(col["titulo"])}</h2><p>{E(col["texto"])}</p>
 <a class="btn" href="{E(wb["instagram"])}" rel="noopener">{E(col["cta"])}</a></div>
-<div class="list"><h4>Sobre Weblym</h4><p>{E(wb["about"])}</p></div>
+<div class="list"><h4>Quién patrocina esta sección</h4><p>{E(wb["about"])}</p></div>
 <div class="list"><h4>Ediciones anteriores</h4>{arch or '<p class="meta">Esta es la primera edición.</p>'}</div></aside></main></div>
-<footer><div class="w">Weblym Daily es una publicación de Weblym ({E(wb["handle"])}). Los titulares enlazan a sus medios originales, que conservan todos los derechos sobre sus contenidos. La columna «Desde Weblym» es contenido propio de Weblym. Actualizado automáticamente: {E(fecha_larga(day))}.</div></footer>
+<footer><div class="w">{NOMBRE} selecciona cada día las noticias de startups más relevantes. Los titulares enlazan a sus medios originales, que conservan todos los derechos sobre sus contenidos. Este periódico está editado por el equipo de Weblym ({E(wb["handle"])}); la columna patrocinada es contenido propio de Weblym. Actualizado automáticamente: {E(fecha_larga(day))}.</div></footer>
 </body></html>'''
 
 
 def archive_index(dates, wb):
     rows = "".join(f'<a href="{d}.html">{E(fecha_larga(dt.date.fromisoformat(d)))}</a>' for d in dates)
     return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archivo de Weblym Daily</title>{FONTS}<style>{CSS}</style></head><body>
-<header><div class="w"><h1 class="mast">Weblym Daily</h1><p class="tag">Archivo de ediciones</p></div></header>
-<nav class="w"><a href="../index.html">Hoy</a><a href="{E(wb["instagram"])}">Instagram</a></nav>
+<title>Archivo de {NOMBRE}</title>{FONTS}<style>{CSS}</style></head><body>
+<header><div class="w"><h1 class="mast">{NOMBRE}</h1><p class="tag">Archivo de ediciones</p></div></header>
+<nav class="w"><a href="../index.html">Hoy</a></nav>
 <div class="w"><div class="list">{rows}</div></div>
-<footer><div class="w">Weblym Daily es una publicación de Weblym ({E(wb["handle"])}).</div></footer></body></html>'''
+<footer><div class="w">{NOMBRE} · editado por el equipo de Weblym ({E(wb["handle"])}).</div></footer></body></html>'''
 
 
 def main():
