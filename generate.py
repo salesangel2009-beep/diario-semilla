@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -29,7 +30,7 @@ MEDIA = "{http://search.yahoo.com/mrss/}"
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
 KEEP = 1500          # artículos guardados en el histórico
 FRONT_H = 60         # horas que una noticia puede estar en portada
-STARTUP_RX = r"startup|emprend|ronda|financiaci|inversi|fundador|venture|capital riesgo|unicornio|y combinator|aceleradora|incubadora"
+STARTUP_RX = r"startup|emprend|ronda de (financiaci|inversi)|fundador|venture|capital riesgo|unicornio|y combinator|aceleradora|incubadora"
 
 # (fuente, url, máximo, filtrar por palabras clave, antigüedad máxima en días)
 GN = "https://news.google.com/rss/search?hl=es&gl=ES&ceid=ES:es&q="
@@ -108,7 +109,31 @@ def og_image(url):
         return None
     m = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)', page) \
         or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', page)
-    return html.unescape(m.group(1)) if m and m.group(1).startswith("http") else None
+    u = html.unescape(m.group(1)) if m else ""
+    return u if u.startswith("http") and not BAD_IMG.search(u) else None
+
+
+BAD_IMG = re.compile(r"logo|default|placeholder|favicon|avatar|sprite|blank|og-image|share-image|/icons?/", re.I)
+
+
+def gn_resolve(url):
+    """Convierte un enlace de Google News en el enlace real de la noticia."""
+    try:
+        gid = url.split("/articles/")[1].split("?")[0]
+        p = fetch(f"https://news.google.com/articles/{gid}", timeout=10).decode("utf-8", "ignore")
+        sg = re.search(r'data-n-a-sg="([^"]+)"', p).group(1)
+        ts = re.search(r'data-n-a-ts="([^"]+)"', p).group(1)
+        inner = json.dumps(["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+                                           "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0], gid, int(ts), sg])
+        body = ("f.req=" + urllib.parse.quote(json.dumps([[["Fbv4je", inner, None, "generic"]]]))).encode()
+        req = urllib.request.Request("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=body,
+                                     headers={"User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            txt = r.read().decode("utf-8", "ignore")
+        real = json.loads(json.loads(txt.split("\n\n")[1])[0][2])[1]
+        return real if real.startswith("http") else None
+    except Exception:
+        return None
 
 
 def parse(source, url, limit, filt, max_days, now):
@@ -172,9 +197,19 @@ def collect(now):
             a["id"] = hashlib.sha1(a["u"].encode()).hexdigest()[:10]
             store.append(a)
             new += 1
+    tries = 0  # enlaces de Google News -> noticia real
+    for a in store:
+        if "news.google.com" in a["u"] and not a.get("gn_tried") and tries < 40:
+            a["gn_tried"] = True
+            real = gn_resolve(a["u"])
+            if real:
+                a["u"] = real
+            tries += 1
     tries = 0  # imágenes que faltan: og:image de la web original
     for a in store:
-        if not a.get("img") and "news.google.com" not in a["u"] and not a.get("img_tried") and tries < 15:
+        if a.get("img") and BAD_IMG.search(a["img"]):
+            a["img"] = None
+        if not a.get("img") and "news.google.com" not in a["u"] and not a.get("img_tried") and tries < 40:
             a["img"] = og_image(a["u"])
             a["img_tried"] = True
             tries += 1
@@ -189,29 +224,12 @@ def collect(now):
 
 
 # ---------- HTML ----------
-GRAYS = ["#111", "#2b2b2b", "#444", "#1c1c1c", "#353535"]
-
-
-def cover_svg(a):
-    """Ilustración en blanco y negro para noticias sin foto: iniciales del medio."""
-    h = int(hashlib.md5((a["m"] + a["t"]).encode()).hexdigest(), 16)
-    words = [w for w in re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+", a["m"]) if len(w) > 1][:2]
-    ini = "".join(w[0] for w in words).upper() or "DS"
-    cx, cy, r = 380 + h % 220, 40 + h % 140, 120 + h % 90
-    lines = "".join(f'<line x1="0" y1="{y}" x2="640" y2="{y - 120}" stroke="#fff" stroke-width="1" opacity=".07"/>' for y in range(0, 520, 14))
-    return (f'<svg class="cov" viewBox="0 0 640 360" role="img" aria-label="{E(a["m"])}" preserveAspectRatio="xMidYMid slice">'
-            f'<rect width="640" height="360" fill="{GRAYS[h % len(GRAYS)]}"/>{lines}'
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" opacity=".1"/>'
-            f'<text x="40" y="300" fill="#fff" font-family="Playfair Display,Georgia,serif" font-size="150" font-weight="700">{E(ini)}</text>'
-            f'<text x="44" y="334" fill="#fff" opacity=".8" font-family="Georgia,serif" font-size="22" font-style="italic">{E(a["m"])}</text></svg>')
-
-
 def pic(a, cls=""):
-    cov = cover_svg(a)
+    """Foto real de la noticia; si no hay, nada (titular solo, como en prensa)."""
     if not a.get("img"):
-        return f'<div class="pic {cls}">{cov}</div>'
-    return (f'<div class="pic {cls}">{cov}<img src="{E(a["img"])}" alt="{E(a["t"])}" loading="lazy" decoding="async" '
-            f'referrerpolicy="no-referrer" onerror="this.remove()"></div>')
+        return ""
+    return (f'<div class="pic {cls}"><img src="{E(a["img"])}" alt="{E(a["t"])}" loading="lazy" decoding="async" '
+            f'referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>')
 
 
 CSS = """
@@ -235,7 +253,7 @@ nav.sec a{padding:12px 2px;display:inline-block}nav.sec a[aria-current]{text-dec
 main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:0;padding:24px 0 48px}
 main>div{padding-right:32px;border-right:1px solid var(--line)}aside{padding-left:32px}
 .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
-.pic img,.pic .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pic img{filter:grayscale(1) contrast(1.05)}
 .lead h2{font:700 clamp(32px,4.4vw,52px)/1.05 'Playfair Display',Georgia,serif;margin:14px 0 10px}
 .lead p{font-size:18px;max-width:68ch;margin:0 0 10px}
@@ -251,7 +269,7 @@ h1.sec{font:700 clamp(34px,5vw,52px)/1.05 'Playfair Display',Georgia,serif;margi
 aside section{margin-bottom:32px}
 aside h2{font:700 13px 'Libre Franklin',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0;border-top:3px solid var(--ink);padding:8px 0}
 aside li a{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.3}
-aside li .pic{flex:0 0 92px;aspect-ratio:1}
+aside li .pic{flex:0 0 92px;aspect-ratio:1}aside li a:not(:has(.pic)){padding-left:0}
 aside ul{list-style:none;margin:0;padding:0}
 footer{border-top:3px solid var(--ink);padding:20px 0 40px;font:14px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}
 footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}footer nav a{padding:10px 0;color:var(--ink)}

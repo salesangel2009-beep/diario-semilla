@@ -32,7 +32,7 @@ nav.sec a{padding:12px 2px;display:inline-block}nav.sec a[aria-current]{text-dec
 main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:0;padding:24px 0 48px}
 main>div{padding-right:32px;border-right:1px solid var(--line)}aside{padding-left:32px}
 .pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
-.pic img,.pic .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pic img{filter:grayscale(1) contrast(1.05)}
 .lead h2{font:700 clamp(32px,4.4vw,52px)/1.05 'Playfair Display',Georgia,serif;margin:14px 0 10px}
 .lead p{font-size:18px;max-width:68ch;margin:0 0 10px}
@@ -48,7 +48,7 @@ h1.sec{font:700 clamp(34px,5vw,52px)/1.05 'Playfair Display',Georgia,serif;margi
 aside section{margin-bottom:32px}
 aside h2{font:700 13px 'Libre Franklin',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0;border-top:3px solid var(--ink);padding:8px 0}
 aside li a{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.3}
-aside li .pic{flex:0 0 92px;aspect-ratio:1}
+aside li .pic{flex:0 0 92px;aspect-ratio:1}aside li a:not(:has(.pic)){padding-left:0}
 aside ul{list-style:none;margin:0;padding:0}
 footer{border-top:3px solid var(--ink);padding:20px 0 40px;font:14px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}
 footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}footer nav a{padding:10px 0;color:var(--ink)}
