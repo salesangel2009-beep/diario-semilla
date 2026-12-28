@@ -24,3 +24,4 @@ jobs:
           git add docs data
           git diff --cached --quiet || git commit -m "Edición $(TZ=Europe/Madrid date +%F)"
           git push
+      - run: sleep 150 && python indexnow.py   # espera al despliegue de Cloudflare y avisa a los buscadores

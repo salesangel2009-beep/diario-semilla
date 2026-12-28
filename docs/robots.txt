@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://diario-semilla.pages.dev/sitemap.xml
-Sitemap: https://diario-semilla.pages.dev/news-sitemap.xml
+Sitemap: https://diariosemilla.es/sitemap.xml
+Sitemap: https://diariosemilla.es/news-sitemap.xml

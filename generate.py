@@ -427,7 +427,8 @@ def article_page(day, a, items):
                f'referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></div>'
                f'<figcaption class="meta">Imagen: {E(art["fuente"])}</figcaption></figure>')
     body = "".join(f"<p>{E(p)}</p>" for p in art["cuerpo"])
-    tags = " · ".join(E(t) for t in art.get("etiquetas", []))
+    from articles import slugify as _sl
+    tags = " · ".join(f'<a href="/tema/{_sl(t)}/" style="text-decoration:underline">{E(t)}</a>' for t in art.get("etiquetas", []))
     tags_html = f'<p class="meta">Temas: {tags}</p>' if tags else ""
     rel = [x for x in items if x is not a and set(x["temas"]) & set(a["temas"])][:4] or [x for x in items if x is not a][:4]
     top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path, art.get("img"), ld).replace(
@@ -474,6 +475,15 @@ def main():
     for slug, t, intro, _ in TEMAS:
         its = [a for a in store if slug in a["temas"]][:30]
         write(f"{slug}/index.html", front(day, its, store, f"/{slug}/", current=f"{slug}/", h1=t, intro=intro))
+    import articles as _a
+    tags = {}
+    for a in items:
+        for tg in a["art"].get("etiquetas", []):
+            tags.setdefault(_a.slugify(tg), [tg, []])[1].append(a)
+    for ts, (tname, its) in tags.items():
+        write(f"tema/{ts}/index.html", front(day, its[:30], store, f"/tema/{ts}/", h1=tname,
+              intro=f"Todas las noticias de {NOMBRE} sobre {tname}."))
+    tag_urls = [(f"/tema/{ts}/", "daily", "0.6") for ts in tags]
 
     days = sorted({p.parent.name for p in (OUT / "archivo").glob("????-??-??/index.html")}, reverse=True)
     rows = "".join(f'<li><a href="/archivo/{d}/"><span class="t">{E(fecha_larga(dt.date.fromisoformat(d)))}</span></a></li>' for d in days)
@@ -490,7 +500,7 @@ def main():
     write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
           + masthead(day) + '<div class="w prose"><h1>Esta página no existe</h1><p><a href="/">Volver a la portada</a></p></div>' + footer(day))
 
-    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5")] \
+    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5")] + tag_urls \
         + [(f"/archivo/{d}/", "never", "0.4") for d in days]
     sm = "".join(f"<url><loc>{URL}{u}</loc><lastmod>{day.isoformat()}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
     pubd = lambda a: a["art"].get("publicado") or a["when"]
@@ -501,6 +511,8 @@ def main():
     write("news-sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
           f'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">{news}</urlset>')
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    if SITE.get("indexnow_key"):
+        write(f"{SITE['indexnow_key']}.txt", SITE["indexnow_key"])
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/news-sitemap.xml\n")
     rss = "".join(f"<item><title>{E(a['t'])}</title><link>{URL}{E(a['u'])}</link><guid>{URL}{E(a['u'])}</guid>"
                   f"<pubDate>{email.utils.format_datetime(d_of(a))}</pubDate><description>{E(a['s'])}</description></item>" for a in store[:50])
