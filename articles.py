@@ -1,0 +1,165 @@
+"""Redacción de Diario Semilla: convierte noticias de referencia en artículos propios.
+
+Para cada noticia nueva lee el texto del artículo original y pide a Claude que
+escriba una pieza nueva con sus palabras, citando siempre la fuente.
+Sin ANTHROPIC_API_KEY no escribe nada nuevo (la web se genera con lo ya escrito).
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+import unicodedata
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+ART = ROOT / "data" / "articles.json"
+MAX_PER_RUN = int(os.environ.get("MAX_ARTICULOS", "12"))
+MODEL = os.environ.get("MODELO", "claude-opus-5-5")
+UA = "Mozilla/5.0 (compatible; DiarioSemilla/1.0)"
+
+SYSTEM = """Eres periodista de Diario Semilla, un diario digital en español sobre startups y emprendimiento.
+Recibes una noticia publicada por otro medio y escribes una pieza NUEVA para Diario Semilla.
+
+Reglas:
+- Usa solo los hechos que aparecen en el texto de referencia. No inventes datos, cifras, fechas, nombres ni declaraciones.
+- Escribe con tus propias palabras y tu propia estructura. No copies frases del original. Si mencionas lo que dijo alguien, parafrasea y atribúyelo ("según explicó a <medio>").
+- Tono informativo y neutral, sin adjetivos promocionales ni opiniones. Nada de "increíble", "revolucionario", etc.
+- Español de España, claro y directo. Párrafos cortos (2-4 frases).
+- Titular propio, distinto al original, de 60-95 caracteres, con las palabras clave que buscaría un lector (nombres propios, ciudad, empresa, cifra).
+- Entradilla de 1-2 frases que responda qué, quién y dónde.
+- Cuerpo de 4 a 7 párrafos (unas 300-450 palabras), con contexto útil que esté en la fuente.
+- meta_descripcion de 140-158 caracteres para Google.
+- slug: 4-9 palabras en minúsculas sin tildes separadas por guiones.
+- relevante = false si la noticia no trata de startups, emprendimiento, inversión en empresas emergentes, innovación empresarial o jóvenes emprendedores; en ese caso rellena el resto con texto vacío."""
+
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "relevante": {"type": "boolean"},
+        "titulo": {"type": "string"},
+        "entradilla": {"type": "string"},
+        "cuerpo": {"type": "array", "items": {"type": "string"}},
+        "meta_descripcion": {"type": "string"},
+        "slug": {"type": "string"},
+        "etiquetas": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["relevante", "titulo", "entradilla", "cuerpo", "meta_descripcion", "slug", "etiquetas"],
+    "additionalProperties": False,
+}
+
+
+def load():
+    return json.loads(ART.read_text(encoding="utf-8")) if ART.exists() else []
+
+
+def save(arts):
+    ART.parent.mkdir(exist_ok=True)
+    ART.write_text(json.dumps(arts, ensure_ascii=False, indent=0), encoding="utf-8")
+
+
+def slugify(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:80] or "noticia"
+
+
+def source_text(url):
+    """Texto principal del artículo original (párrafos <p> largos)."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-ES,es;q=0.9"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        page = r.read()[:1_500_000].decode("utf-8", "ignore")
+    page = re.sub(r"(?is)<(script|style|nav|footer|header|aside|form)[^>]*>.*?</\1>", " ", page)
+    m = re.search(r"(?is)<article[^>]*>(.*?)</article>", page)
+    zone = m.group(1) if m and len(m.group(1)) > 2000 else page
+    paras = []
+    for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", zone):
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p))).strip()
+        if len(t) > 70 and not re.search(r"cookies|suscr[ií]b|newsletter|todos los derechos|política de privacidad", t, re.I):
+            paras.append(t)
+    return "\n\n".join(paras)[:14000]
+
+
+def write_one(client, item, text):
+    prompt = (f"Medio de referencia: {item['m']}\nTitular original: {item['t']}\n"
+              f"Fecha: {item['when'][:10]}\n\nTexto de referencia:\n{text}")
+    resp = client.beta.messages.create(
+        model=MODEL,
+        max_tokens=8000,
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+        system=SYSTEM,
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
+        messages=[{"role": "user", "content": prompt}],
+    )
+    if resp.stop_reason != "end_turn":
+        print(f"    ! parada: {resp.stop_reason}")
+        return None
+    txt = next((b.text for b in resp.content if b.type == "text"), "")
+    return json.loads(txt)
+
+
+def priority(a):
+    score = 0
+    if "emprendimiento-joven" in a.get("temas", []):
+        score += 2
+    if "rondas" in a.get("temas", []):
+        score += 1
+    return (-score, a["when"])
+
+
+def run(store):
+    """Escribe artículos para las noticias de referencia que aún no tienen uno."""
+    arts = load()
+    done = {a["fuente_url"] for a in arts} | {a["u"] for a in store if a.get("skip")}
+    pending = [a for a in store if a["u"] not in done and "news.google.com" not in a["u"]]
+    pending.sort(key=priority)
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        print(f"  Redacción: sin ANTHROPIC_API_KEY, {len(pending)} noticias pendientes")
+        return arts
+    import anthropic
+    client = anthropic.Anthropic()
+    slugs = {a["slug"] for a in arts}
+    written = 0
+    for item in pending:
+        if written >= MAX_PER_RUN:
+            break
+        try:
+            text = source_text(item["u"])
+        except Exception as e:
+            print(f"    ! no se pudo leer {item['u'][:60]}: {e}")
+            item["skip"] = True
+            continue
+        if len(text) < 600:
+            item["skip"] = True
+            continue
+        try:
+            out = write_one(client, item, text)
+        except anthropic.APIStatusError as e:
+            print(f"    ! API {e.status_code}: {e.message}")
+            break
+        except anthropic.APIConnectionError:
+            print("    ! sin conexión con la API")
+            break
+        except json.JSONDecodeError:
+            continue
+        item["skip"] = True
+        if not out or not out["relevante"] or len(out["cuerpo"]) < 3:
+            continue
+        slug = slugify(out["slug"] or out["titulo"])
+        base, n = slug, 2
+        while slug in slugs:
+            slug, n = f"{base}-{n}", n + 1
+        slugs.add(slug)
+        arts.append({
+            "slug": slug, "titulo": out["titulo"].strip(), "entradilla": out["entradilla"].strip(),
+            "cuerpo": [p.strip() for p in out["cuerpo"] if p.strip()], "meta": out["meta_descripcion"].strip(),
+            "etiquetas": out["etiquetas"][:6], "img": item.get("img"), "fuente": item["m"], "fuente_url": item["u"],
+            "fuente_titulo": item["t"], "when": item["when"],
+            "publicado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        })
+        written += 1
+        print(f"    + {out['titulo'][:80]}")
+    save(arts)
+    print(f"  Redacción: {written} artículos nuevos, {len(arts)} en total")
+    return arts

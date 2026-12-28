@@ -1,5 +1,18 @@
 [
 {
+"t": "Swipet, la startup española que lleva los seguros de mascotas a ChatGPT",
+"u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQ3dHYks3NC1taU8wYWN2ZmRXUE1qcjRmZkJpNzZyeExQTFJvN0ZxV0hQbkhWdTJaeWdIc0tyYUZneFJaT1ZCOW03c0VDTkdnY1BmR1dhRDRYNlFQazJKS21MTGdQaFZKZExtMTNpTjM5SGpmbGlxaDdyUmlkZG1LSEM1V2hSamxURGxXSWNCMnFzQ2lFanYwUzMwRGVKUjR1OW1tS2FmYkJ5SjFSOElEWDBxdFF5ZWxiSFHSAb8BQVVfeXFMTkptai1fbDhaVmx2Q0Q4OWtKNUZZMFp5amgxbWJmX3BfN2JodFdmbmpFaUJ6U25uQVl5NFV0U1RReXgtZXpXM2czMlhWT3BtSE5aWlRvYm90YmRfc2VEcDR5YlBOYlZZc292bUVmV1pUNDlTaGsycmdqNl80UHFBd0V2V0x0TnVCOUZQcnIxLUFSODZxSk1qYy0tQ055ZFFsRm44ZXVRZ2k4c2MzTjlyNDI2LUFiUEE4SVNxcHI5OW8?oc=5",
+"s": "",
+"m": "Negocios.com",
+"img": null,
+"when": "2026-12-28T19:33:53+00:00",
+"id": "caef2e7aea",
+"gn_tried": true,
+"temas": [
+"inteligencia-artificial"
+]
+},
+{
 "t": "Ualá, 4ª mayor ronda de LATAM en 2026 con US$195M",
 "u": "https://ecosistemastartup.com/uala-4a-mayor-ronda-de-latam-en-2026-con-us195m/",
 "s": "",
@@ -12,7 +25,8 @@
 "internacional"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Cinco startups latinoamericanas de Santander X que transforman problemas en oportunidades de negocio",
@@ -26,7 +40,8 @@
 "internacional"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "IDEAS UPV marca la vanguardia del emprendimiento universitario en 2026",
@@ -40,7 +55,8 @@
 "emprendimiento-joven"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "La UPNA forma a quince startups y a nueve emprendedores dentro del proyecto IMPACTWHEEL",
@@ -52,7 +68,8 @@
 "id": "5fdb0f1c5f",
 "temas": [],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "CEEI Valencia cierra 2026 con 9 eventos Focus Pyme sobre ventas, IA, financiación y relevo generacional",
@@ -67,7 +84,8 @@
 "inteligencia-artificial"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Sipay supera los 15.000 millones de euros en pagos procesados y crece más de un 20 % en 2026",
@@ -79,7 +97,8 @@
 "id": "cb972c43fc",
 "temas": [
 "rondas"
-]
+],
+"skip": true
 },
 {
 "t": "OPINION: Customers who love you aren’t proof of product-market fit",
@@ -91,7 +110,8 @@
 "id": "41d725149f",
 "temas": [
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Sam Altman propone crear una agencia federal para supervisar los sistemas de IA más avanzados",
@@ -104,7 +124,8 @@
 "temas": [
 "inteligencia-artificial",
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Malmö-based Crowdster raises €1.68 million to take its real estate crowdlending platform across Europe",
@@ -117,7 +138,8 @@
 "temas": [
 "rondas",
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Oslo-based SomebodyMakeIt raises €570K in total funding, backed by Angry Birds’ Peter Vesterbacka",
@@ -131,7 +153,8 @@
 "rondas",
 "inteligencia-artificial",
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Y Combinator: 11 retos de IA para Winter 2027",
@@ -145,7 +168,8 @@
 "inteligencia-artificial"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Moritz (ex Sequoia): tu ronda IA será más dura en 2027",
@@ -160,7 +184,8 @@
 "inteligencia-artificial"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Kintai consigue una línea de deuda de hasta 250 millones para financiar a pymes",
@@ -174,7 +199,8 @@
 "rondas"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "\"Competimos con tecnología propia en proyectos de alta complejidad\"",
@@ -184,7 +210,8 @@
 "img": "https://elreferente.es/wp-content/uploads/2026/12/Ingecid-23-scaled-1-1024x683.jpg",
 "when": "2026-12-28T06:00:00+00:00",
 "id": "9d79bbe844",
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Producir pólvora a partir de los bosques de eucalipto de España: el plan de una startup para que Europa ya no dependa de China",
@@ -196,7 +223,8 @@
 "id": "ff1eb92b89",
 "temas": [
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Asesoría, formación e innovación: la fórmula de Valladolid para evitar la despoblación rural",
@@ -208,7 +236,8 @@
 "id": "d5c5c6838d",
 "temas": [],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Michael Moritz avisa de un 2027 más duro: cómo blindar tu ronda de financiación IA",
@@ -223,7 +252,8 @@
 "inteligencia-artificial"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "AUMdrive, la startup que predice los flujos en fondos, augura que State Street y Mutua guiarán las ventas hasta verano",
@@ -235,7 +265,8 @@
 "id": "b8ed094981",
 "temas": [],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Una falsa startup nos quiere dar una lección: no puedes delegar tu vida amorosa a la IA",
@@ -260,7 +291,8 @@
 "temas": [
 "rondas",
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Este joven de 21 años recaudó US$47 millones para mantener refrigerados los centros de datos de IA",
@@ -276,7 +308,8 @@
 "emprendimiento-joven"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Tengo un Plan, Spicy4tuna y otros 24 podcast para emprendedores que deberías escuchar en 2027",
@@ -288,7 +321,8 @@
 "id": "1da217bc81",
 "temas": [],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Triciclo Tech, startup española fundada por un chileno, premiada",
@@ -302,7 +336,8 @@
 "internacional"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Dos jóvenes de Salamanca se disputan el premio al mejor emprendedor menor de 20 años de España",
@@ -316,7 +351,8 @@
 "emprendimiento-joven"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Dos jóvenes salmantinos, finalistas al mejor emprendedor menor de 20 años de España",
@@ -344,7 +380,8 @@
 "emprendimiento-joven"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Startup Olé Salamanca cierra con un nuevo éxito internacional",
@@ -358,7 +395,8 @@
 "emprendimiento-joven"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Startup OLÉ Salamanca 2026 cierra su decimotercera edición con un nuevo éxito internacional",
@@ -372,6 +410,7 @@
 "emprendimiento-joven"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 }
 ]

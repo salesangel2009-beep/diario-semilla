@@ -273,6 +273,7 @@ aside li .pic{flex:0 0 92px;aspect-ratio:1}aside li a:not(:has(.pic)){padding-le
 aside ul{list-style:none;margin:0;padding:0}
 footer{border-top:3px solid var(--ink);padding:20px 0 40px;font:14px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}
 footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}footer nav a{padding:10px 0;color:var(--ink)}
+.story .body p{font-size:19px;line-height:1.65;max-width:68ch}.dek{font:italic 21px/1.45 Georgia,serif;margin:6px 0 12px;max-width:62ch}.fig{margin:20px 0}.fig figcaption{margin-top:6px}.src{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;margin:28px 0 12px;font:15px/1.5 'Libre Franklin',Arial,sans-serif;max-width:68ch}.src a{text-decoration:underline}
 .prose{max-width:70ch;padding:28px 0 48px}.prose h1{font:700 44px/1.05 'Playfair Display',Georgia,serif}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}main>div{padding:0;border:0}aside{padding:28px 0 0}}
 """
@@ -331,30 +332,38 @@ def masthead(day, current=""):
 def footer(day):
     links = "".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)
     return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/aviso-legal/">Aviso legal</a></nav>
-<p>{E(NOMBRE)} recopila cada día las noticias de startups y emprendimiento más relevantes. Cada titular enlaza a su medio original, que conserva todos los derechos sobre su contenido. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}</body></html>'''
+<p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}</body></html>'''
 
 
 def kicker(a):
     return next((t for s, t, _, _ in TEMAS if s in a.get("temas", [])), "Startups")
 
 
+def ext(a):
+    return ' rel="noopener" target="_blank"' if a["u"].startswith("http") else ""
+
+
 def card(a):
     s = f'<p>{E(a["s"])}</p>' if a["s"] else ""
-    return (f'<article><a href="{E(a["u"])}" rel="noopener" target="_blank">{pic(a)}<h3>{E(a["t"])}</h3>{s}'
+    return (f'<article><a href="{E(a["u"])}"{ext(a)}>{pic(a)}<h3>{E(a["t"])}</h3>{s}'
             f'<div class="meta"><b>{E(a["m"])}</b> · {when_txt(a)}</div></a></article>')
 
 
 def side_list(title, items):
     if not items:
         return ""
-    li = "".join(f'<li><a href="{E(a["u"])}" rel="noopener" target="_blank">{pic(a)}<span><span class="t">{E(a["t"])}</span>'
+    li = "".join(f'<li><a href="{E(a["u"])}"{ext(a)}>{pic(a)}<span><span class="t">{E(a["t"])}</span>'
                  f'<br><span class="meta"><b>{E(a["m"])}</b></span></span></a></li>' for a in items)
     return f'<section><h2>{E(title)}</h2><ul>{li}</ul></section>'
 
 
+def abs_url(u):
+    return URL + u if u.startswith("/") else u
+
+
 def itemlist(items, name):
     return {"@context": "https://schema.org", "@type": "ItemList", "name": name,
-            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": a["u"], "name": a["t"]}
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": abs_url(a["u"]), "name": a["t"]}
                                 for i, a in enumerate(items[:30])]}
 
 
@@ -372,7 +381,7 @@ def front(day, items, store, path, current="", h1=None, intro=None):
         top = f'<h1 style="position:absolute;left:-9999px">Noticias de startups del {E(fecha_corta(day))}</h1>'
     if lead:
         s = f'<p>{E(lead["s"])}</p>' if lead["s"] else ""
-        lead_html = (f'<article class="lead"><a href="{E(lead["u"])}" rel="noopener" target="_blank">{pic(lead)}'
+        lead_html = (f'<article class="lead"><a href="{E(lead["u"])}"{ext(lead)}>{pic(lead)}'
                      f'<h2>{E(lead["t"])}</h2>{s}<div class="meta"><b>{E(lead["m"])}</b> · {when_txt(lead)}</div></a></article>')
     else:
         lead_html = "<p>Todavía no hay noticias en esta sección.</p>"
@@ -380,6 +389,59 @@ def front(day, items, store, path, current="", h1=None, intro=None):
             + f'<div class="w"><main><div>{top}<p class="kick">{E(kicker(lead) if lead else "")}</p>{lead_html}'
             + f'<div class="grid">{"".join(card(a) for a in rest)}</div></div>'
             + f'<aside>{side_list("Emprendimiento joven", joven)}{side_list("Últimas rondas", rondas)}</aside></main></div>' + footer(day))
+
+
+def as_item(art):
+    """Artículo propio -> formato de tarjeta."""
+    a = {"t": art["titulo"], "u": f"/noticias/{art['slug']}/", "s": art["entradilla"], "img": art.get("img"),
+         "m": f"Con información de {art['fuente']}", "when": art.get("publicado") or art["when"], "art": art}
+    a["temas"] = temas_de(a)
+    return a
+
+
+def ld_tag(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+def article_page(day, a, items):
+    art = a["art"]
+    path = a["u"]
+    pub = art.get("publicado") or art["when"]
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": art["titulo"][:110],
+          "description": art["meta"], "datePublished": pub, "dateModified": pub, "inLanguage": "es",
+          "mainEntityOfPage": URL + path,
+          "author": {"@type": "Organization", "name": f"Redacción {NOMBRE}", "url": URL + "/"},
+          "publisher": {"@type": "NewsMediaOrganization", "name": NOMBRE,
+                        "logo": {"@type": "ImageObject", "url": URL + "/favicon.svg"}},
+          "isBasedOn": art["fuente_url"], "keywords": ", ".join(art.get("etiquetas", []))}
+    if art.get("img"):
+        ld["image"] = [art["img"]]
+    sec = a["temas"][0] if a["temas"] else ""
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Portada", "item": URL + "/"},
+        {"@type": "ListItem", "position": 2, "name": kicker(a), "item": URL + "/" + (sec + "/" if sec else "")},
+        {"@type": "ListItem", "position": 3, "name": art["titulo"]}]}
+    fig = ""
+    if art.get("img"):
+        fig = (f'<figure class="fig"><div class="pic"><img src="{E(art["img"])}" alt="{E(art["titulo"])}" '
+               f'referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></div>'
+               f'<figcaption class="meta">Imagen: {E(art["fuente"])}</figcaption></figure>')
+    body = "".join(f"<p>{E(p)}</p>" for p in art["cuerpo"])
+    tags = " · ".join(E(t) for t in art.get("etiquetas", []))
+    tags_html = f'<p class="meta">Temas: {tags}</p>' if tags else ""
+    rel = [x for x in items if x is not a and set(x["temas"]) & set(a["temas"])][:4] or [x for x in items if x is not a][:4]
+    top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path, art.get("img"), ld).replace(
+        '<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
+    top = top.replace("</head>", ld_tag(crumbs) + "</head>")
+    return (top + masthead(day)
+            + f'<div class="w"><main><article class="story"><p class="kick">{E(kicker(a))}</p>'
+            + f'<h1 class="sec">{E(art["titulo"])}</h1><p class="dek">{E(art["entradilla"])}</p>'
+            + f'<p class="meta">Redacción {E(NOMBRE)} · {when_txt(a)}</p>{fig}<div class="body">{body}</div>'
+            + f'<div class="src"><b>Fuente:</b> esta noticia se ha elaborado a partir de la información publicada por {E(art["fuente"])}. '
+            + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
+            + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
+            + '</div>'
+            + f'{tags_html}</article><aside>{side_list("Más noticias", rel)}</aside></main></div>' + footer(day))
 
 
 def write(path, text):
@@ -394,7 +456,16 @@ def main():
     day = dt.datetime.now().date()
     print("Recogiendo noticias...")
     store = collect(now)
-    recent = [a for a in store if (now - d_of(a)).total_seconds() < FRONT_H * 3600][:24] or store[:24]
+    import articles
+    arts = articles.run(store)
+    DATA.write_text(json.dumps(store, ensure_ascii=False, indent=0), encoding="utf-8")
+    items = sorted((as_item(x) for x in arts), key=lambda a: a["when"], reverse=True)
+    store = items  # la web solo muestra artículos propios
+    recent = [a for a in items if (now - d_of(a)).total_seconds() < FRONT_H * 3600][:24]
+    if len(recent) < 8:
+        recent = items[:24]
+    for a in items:
+        write(a["u"].strip("/") + "/index.html", article_page(day, a, items))
 
     write("index.html", front(day, recent, store, "/"))
     write(f"archivo/{day.isoformat()}/index.html",
@@ -413,7 +484,7 @@ def main():
     write("aviso-legal/index.html", head(f"Aviso legal · {NOMBRE}", f"Aviso legal de {NOMBRE}.", "/aviso-legal/", noindex=True)
           + masthead(day) + f'''<div class="w prose"><h1>Aviso legal</h1>
 <p><b>Responsable del sitio:</b> {E(SITE.get("responsable") or pend)}<br><b>Contacto:</b> {E(SITE.get("contacto") or pend)}<br><b>Domicilio:</b> {E(SITE.get("domicilio") or pend)}</p>
-<h2>Contenidos</h2><p>{E(NOMBRE)} es un agregador de noticias: muestra titulares y extractos breves que otros medios publican en sus canales RSS y enlaza siempre a la noticia original. Los derechos de cada noticia e imagen pertenecen a su medio. Si eres titular de un contenido y quieres que lo retiremos, escríbenos.</p>
+<h2>Contenidos</h2><p>Las noticias de {E(NOMBRE)} se redactan a partir de informaciones publicadas por otros medios, que se citan y enlazan al final de cada pieza. Las imágenes pertenecen a los medios indicados en su pie. Si eres titular de un contenido y quieres que lo retiremos, escríbenos.</p>
 <h2>Cookies</h2><p>Este sitio no usa cookies. Solo guarda en tu navegador si prefieres el modo claro u oscuro.</p></div>''' + footer(day))
 
     write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
@@ -422,9 +493,16 @@ def main():
     urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5")] \
         + [(f"/archivo/{d}/", "never", "0.4") for d in days]
     sm = "".join(f"<url><loc>{URL}{u}</loc><lastmod>{day.isoformat()}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
+    pubd = lambda a: a["art"].get("publicado") or a["when"]
+    sm += "".join(f"<url><loc>{URL}{a['u']}</loc><lastmod>{pubd(a)[:10]}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>" for a in items)
+    news = "".join(f"<url><loc>{URL}{a['u']}</loc><news:news><news:publication><news:name>{E(NOMBRE)}</news:name><news:language>es</news:language>"
+                   f"</news:publication><news:publication_date>{pubd(a)}</news:publication_date><news:title>{E(a['t'])}</news:title></news:news></url>"
+                   for a in items if (now - dt.datetime.fromisoformat(pubd(a))).total_seconds() < 48 * 3600)
+    write("news-sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+          f'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">{news}</urlset>')
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
-    rss = "".join(f"<item><title>{E(a['t'])}</title><link>{E(a['u'])}</link><guid isPermaLink=\"false\">{a['id']}</guid>"
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/news-sitemap.xml\n")
+    rss = "".join(f"<item><title>{E(a['t'])}</title><link>{URL}{E(a['u'])}</link><guid>{URL}{E(a['u'])}</guid>"
                   f"<pubDate>{email.utils.format_datetime(d_of(a))}</pubDate><description>{E(a['s'])}</description></item>" for a in store[:50])
     write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{E(NOMBRE)}</title><link>{URL}/</link>'
           f'<description>{E(SITE["lema"])}</description><language>es</language>{rss}</channel></rss>')
