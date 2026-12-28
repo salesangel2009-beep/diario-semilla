@@ -1,7 +1,8 @@
 name: Edición diaria
 on:
   schedule:
-    - cron: "0 6 * * *"   # 06:00 UTC = 07:00 en España
+    - cron: "0 6 * * *"   # 07:00 en España
+    - cron: "0 16 * * *"  # 17:00 en España
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,6 +23,6 @@ jobs:
           git config user.name "weblym-bot"
           git config user.email "weblym-bot@users.noreply.github.com"
           git add docs data
-          git diff --cached --quiet || git commit -m "Edición $(TZ=Europe/Madrid date +%F)"
+          git diff --cached --quiet || git commit -m "Edición $(TZ=Europe/Madrid date '+%F %H:%M')"
           git push
       - run: sleep 150 && python indexnow.py   # espera al despliegue de Cloudflare y avisa a los buscadores

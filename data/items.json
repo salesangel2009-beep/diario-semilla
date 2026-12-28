@@ -1,5 +1,17 @@
 [
 {
+"t": "Valencia cierra 2026 con 1.852 startups y el efecto iPronics",
+"u": "https://ecosistemastartup.com/valencia-cierra-2026-con-1-852-startups-y-el-efecto-ipronics/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/valencia-startups-ipronics-2026-1200x675.jpg",
+"when": "2026-12-28T22:06:34+00:00",
+"id": "8b9b84a43f",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
+},
+{
 "t": "SAP negocia comprar Pigment, startup de planificación IA",
 "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQc3lSM1prUi1hMWlxUVFDdXItRktlaGtubjVaa3RfUmlrVzFsQlZuT0pNeXliSkt0OHZwMmtJb3pVQmNIRWgwTWlIRHhKOTJra29rSmJwcFZMZlJEd0xXYWJhN1BZRlVtZG1MczRUZURfaDU1aWFtckhSdXE0V25KcTZSc2U5Uk9QNmZuVk03WQ?oc=5",
 "s": "",
@@ -8,6 +20,34 @@
 "when": "2026-12-28T21:51:27+00:00",
 "id": "939ea5dff1",
 "gn_tried": true,
+"temas": [
+"inteligencia-artificial"
+]
+},
+{
+"t": "OpenAI copia tu roadmap: 5 lecciones para founders",
+"u": "https://ecosistemastartup.com/openai-copia-tu-roadmap-5-lecciones-para-founders/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/lecciones-founders-defensa-startup-ia-1200x675.jpg",
+"when": "2026-12-28T20:54:25+00:00",
+"id": "30b41c99de",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"inteligencia-artificial"
+]
+},
+{
+"t": "Swipet, la insurtech española de mascotas, llega a ChatGPT",
+"u": "https://ecosistemastartup.com/swipet-la-insurtech-espanola-de-mascotas-llega-a-chatgpt/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/swipet-insurtech-chatgpt-ia-1200x675.jpg",
+"when": "2026-12-28T20:24:23+00:00",
+"id": "1b53fa15b3",
+"gn_tried": true,
+"img_tried": true,
 "temas": [
 "inteligencia-artificial"
 ]
@@ -42,6 +82,18 @@
 "skip": true
 },
 {
+"t": "El IES ‘La Albuera’ acerca al alumnado la realidad empresarial y laboral de Segovia en sus IV Jornadas de Emprendimiento, Empleo e Innovación",
+"u": "https://segoviadirecto.com/art/56797/el-ies-la-albuera-acerca-al-alumnado-la-realidad-empresarial-y-laboral-de-segovia-en-sus-iv-jornadas-de-emprendimiento-empleo-e-innovacion",
+"s": "",
+"m": "Segoviadirecto.com",
+"img": "https://segoviadirecto.com/upload/images/12_2026/5753_iv-jornadas-de-emprendimiento-empleo-e-innovacion-en-el-ies-la-albuera-1.jpg",
+"when": "2026-12-28T18:14:49+00:00",
+"id": "ac6c7956b3",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
+},
+{
 "t": "Cinco startups latinoamericanas de Santander X que transforman problemas en oportunidades de negocio",
 "u": "https://forbes.com.mx/ad-cinco-startups-latinoamericanos-de-santander-x-que-transforman-problemas-en-oportunidades-de-negocio/",
 "s": "",
@@ -55,6 +107,18 @@
 "gn_tried": true,
 "img_tried": true,
 "skip": true
+},
+{
+"t": "Madrid crea un hub con 4,5M€ para startups y pymes",
+"u": "https://ecosistemastartup.com/madrid-crea-un-hub-con-45me-para-startups-y-pymes/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/madrid-venture-client-hub-startups-1200x675.jpg",
+"when": "2026-12-28T18:09:43+00:00",
+"id": "876a0833b5",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
 },
 {
 "t": "IDEAS UPV marca la vanguardia del emprendimiento universitario en 2026",
@@ -72,6 +136,44 @@
 "skip": true
 },
 {
+"t": "SumUp, fintech de pagos, nombra CFO para las Américas",
+"u": "https://ecosistemastartup.com/sumup-fintech-de-pagos-nombra-cfo-para-las-americas/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/sumup-nombramiento-cfo-americas-1200x675.jpg",
+"when": "2026-12-28T14:21:24+00:00",
+"id": "d935b05a84",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
+},
+{
+"t": "La Diputación de Jaén destina 1,2 millones de euros a impulsar proyectos empresariales en 45 municipios",
+"u": "https://cronicadeandalucia.com/andalucia/proyectos-empresariales-jaen/",
+"s": "",
+"m": "Crónica de Andalucía",
+"img": "https://cronicadeandalucia.com/wp-content/uploads/2026/12/entradas-cronica-2-1.webp",
+"when": "2026-12-28T13:30:00+00:00",
+"id": "def3efba3a",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+]
+},
+{
+"t": "Una plataforma para gobernarlas a todas: la startup española que quiere acabar con el caos tecnológico de las agencias de marketing digital",
+"u": "https://metropoliabierta.elespanol.com/recomendados/20261228/plataforma-gobernarlas-todas-startup-espanola-quiere-acabar-caos-tecnologico-agencias-marketing-digital/1003742823808_0.html",
+"s": "",
+"m": "Metrópoli Abierta",
+"img": "https://a2.elespanol.com/k/imgp/cms/asociados/583954.jpg?p=f:jpeg/w:1706/h:960&h=5lJn7Ure",
+"when": "2026-12-28T13:25:49+00:00",
+"id": "730b02a8ba",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
+},
+{
 "t": "La UPNA forma a quince startups y a nueve emprendedores dentro del proyecto IMPACTWHEEL",
 "u": "https://www.diariodenavarra.es/noticias/negocios/dn-management/emprendedores/2026/12/28/upna-forma-quince-startups-nueve-emprendedores-proyecto-impactwheel-847411-91.html",
 "s": "",
@@ -83,6 +185,20 @@
 "gn_tried": true,
 "img_tried": true,
 "skip": true
+},
+{
+"t": "Monashees, Valor y Kaszek: quién apuesta antes en Brasil",
+"u": "https://ecosistemastartup.com/monashees-valor-y-kaszek-quien-apuesta-antes-en-brasil/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/monashees-valor-kaszek-vc-brasil-1200x675.jpg",
+"when": "2026-12-28T12:51:30+00:00",
+"id": "067c75d85d",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"internacional"
+]
 },
 {
 "t": "Récord 2026: US$800B en venture y mayor IPO de la historia",
@@ -110,6 +226,18 @@
 "gn_tried": true,
 "img_tried": true,
 "skip": true
+},
+{
+"t": "Sipay, la fintech española de pagos, supera 15.000M€",
+"u": "https://ecosistemastartup.com/sipay-la-fintech-espanola-de-pagos-supera-15-000me/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/sipay-fintech-euro-digital-crecimiento-1200x675.jpg",
+"when": "2026-12-28T10:24:24+00:00",
+"id": "a3c4392818",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
 },
 {
 "t": "Sipay supera los 15.000 millones de euros en pagos procesados y crece más de un 20 % en 2026",
@@ -212,6 +340,18 @@
 "skip": true
 },
 {
+"t": "IDPH, la startup que hará pólvora con eucalipto español",
+"u": "https://ecosistemastartup.com/idph-la-startup-que-hara-polvora-con-eucalipto-espanol/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/idph-nitrocelulosa-eucalipto-defensa-1200x675.jpg",
+"when": "2026-12-28T06:06:27+00:00",
+"id": "7b717e7414",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
+},
+{
 "t": "Kintai consigue una línea de deuda de hasta 250 millones para financiar a pymes",
 "u": "https://emprendedores.es/startups/kintai-financiacion-pymes/",
 "s": "",
@@ -238,6 +378,20 @@
 "skip": true
 },
 {
+"t": "Cantabria presenta el I Plan de Relevo Generacional para Autónomos y Pymes dotado con 22,5 millones de euros",
+"u": "https://industrytalks.es/cantabria-presenta-el-i-plan-de-relevo-generacional-para-autonomos-y-pymes-dotado-con-225-millones-de-euros/",
+"s": "",
+"m": "Industry Talks",
+"img": null,
+"when": "2026-12-28T05:59:47+00:00",
+"id": "3781d5d718",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+]
+},
+{
 "t": "Producir pólvora a partir de los bosques de eucalipto de España: el plan de una startup para que Europa ya no dependa de China",
 "u": "https://www.elespanol.com/observatorio-defensa/20261228/producir-polvora-partir-bosques-eucalipto-espana-plan-startup-europa-no-dependa-china/1003744504298_0.html",
 "s": "IDPH diseña un proceso industrial para sustituir el línter de algodón chino. Producirá 5.000 t de nitrocelulosa, principal componente de la pólvora. Más información: La innovación en la industria de defensa será clave para mejorar la autonomía de Europa",
@@ -251,6 +405,20 @@
 "skip": true
 },
 {
+"t": "Jonatan, dueño de Welpay: \"Esperamos facturar 2 millones y obtener 700.000 euros de beneficio en 2026\"",
+"u": "https://cronicavasca.elespanol.com/sociedad/20261228/jonatan-welpay-esperamos-facturar-millones-obtener-beneficio/1003742822484_0.html",
+"s": "",
+"m": "Crónica Vasca",
+"img": "https://a2.elespanol.com/k/imgp/cms/asociados/575981.jpg?p=f:jpeg/w:1706/h:960&h=Tmb_zvbe",
+"when": "2026-12-28T04:00:00+00:00",
+"id": "c1c7832a19",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+]
+},
+{
 "t": "Asesoría, formación e innovación: la fórmula de Valladolid para evitar la despoblación rural",
 "u": "https://www.elespanol.com/invertia/disruptores/autonomias/castilla-leon/20261228/asesoria-formacion-innovacion-formula-valladolid-evitar-despoblacion-rural/1003744499980_0.html",
 "s": "",
@@ -262,6 +430,20 @@
 "gn_tried": true,
 "img_tried": true,
 "skip": true
+},
+{
+"t": "Las aceleradoras viran el foco ante la IA: cuando la barrera de entrada desaparece, el reto para las startups es escalar con éxito",
+"u": "https://www.elespanol.com/invertia/disruptores/ecosistema-startup/aceleradoras/20261228/aceleradoras-viran-foco-ia-barrera-entrada-desaparece-reto-startups-escalar-exito/1003744503268_0.html",
+"s": "",
+"m": "El Español",
+"img": "https://s3.elespanol.com/k/imgp/cms/elespanol/11429959.jpg?p=f:jpeg/w:1706/h:960&h=hzXUc6A0",
+"when": "2026-12-28T01:30:14+00:00",
+"id": "b9ae41cedd",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"inteligencia-artificial"
+]
 },
 {
 "t": "Michael Moritz avisa de un 2027 más duro: cómo blindar tu ronda de financiación IA",
@@ -280,6 +462,32 @@
 "skip": true
 },
 {
+"t": "Elixrbio, biotech israelí, levanta US$15M contra las canas",
+"u": "https://ecosistemastartup.com/elixrbio-biotech-israeli-levanta-us15m-contra-las-canas/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/elixrbio-biotech-inversion-canas-1-1200x675.jpg",
+"when": "2026-12-27T15:06:30+00:00",
+"id": "19b561f3a9",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+]
+},
+{
+"t": "El fundador tipo: 39 años, posgrado y ex empleado",
+"u": "https://www.larazon.es/emergente/fundador-tipo-39-anos-posgrado-empleado_202612276b309b67ca3ee244ee0ccf8e.html",
+"s": "",
+"m": "La Razón",
+"img": "https://fotografias-2.larazon.es/clipping/cmsimages02/2025/11/29/07C067A3-B5EA-4842-A1B4-A8729AF73C11/startups-sector-asegurador-viven-momento-auge_98.jpg?crop=6000,3376,x0,y316&width=1900&height=1069&optimize=low&format=webply",
+"when": "2026-12-27T05:00:23+00:00",
+"id": "84c9679350",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
+},
+{
 "t": "AUMdrive, la startup que predice los flujos en fondos, augura que State Street y Mutua guiarán las ventas hasta verano",
 "u": "https://www.elespanol.com/invertia/mis-finanzas/fondos-de-inversion/20261227/aumdrive-startup-predice-flujos-fondos-augura-state-street-mutua-guiaran-ventas-verano/1003744506777_0.html",
 "s": "",
@@ -291,6 +499,33 @@
 "gn_tried": true,
 "img_tried": true,
 "skip": true
+},
+{
+"t": "\"Tenemos la obligación de salir a la provincia y ser útiles\"",
+"u": "https://www.latribunadealbacete.es/noticia/zb65de0ff-5eac-426a-b9a9020c06514863/202612/tenemos-la-obligacion-de-salir-a-la-provincia-y-ser-utiles",
+"s": "",
+"m": "La Tribuna de Albacete",
+"img": "https://www.latribunadealbacete.es/media/IMG/2026/AD142433-0176-4F68-870A1284E3805A74.JPG",
+"when": "2026-12-27T04:00:00+00:00",
+"id": "5cdc8d1914",
+"gn_tried": true,
+"img_tried": true,
+"temas": []
+},
+{
+"t": "Goodfire, la startup que audita la IA, levanta US$200M",
+"u": "https://ecosistemastartup.com/goodfire-la-startup-que-audita-la-ia-levanta-us200m/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/goodfire-auditoria-ia-alineacion-1200x675.jpg",
+"when": "2026-12-26T23:51:23+00:00",
+"id": "d7ad74a628",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas",
+"inteligencia-artificial"
+]
 },
 {
 "t": "Una falsa startup nos quiere dar una lección: no puedes delegar tu vida amorosa a la IA",
@@ -306,6 +541,20 @@
 "skip": true
 },
 {
+"t": "De la inteligencia artificial a las motos eléctricas: así son los dos nuevos unicornios españoles de 2026",
+"u": "https://www.marca.com/tecnologia/2026/12/26/inteligencia-artificial-motos-electricas-asi-son-dos-nuevos-unicornios-espanoles-2026.html",
+"s": "",
+"m": "MARCA",
+"img": "https://objetos-xlk.estaticos-marca.com/files/article_main_microformat/uploads/2026/12/26/6b2fca3dcb81d.jpeg",
+"when": "2026-12-26T14:08:06+00:00",
+"id": "6c25e3e6fd",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"inteligencia-artificial"
+]
+},
+{
 "t": "Nalba desembarca en Latinoamérica y firma su primer proyecto con uno de los tres mayores bancos de México",
 "u": "https://www.elespanol.com/invertia/disruptores-americas/20261226/nalba-desembarca-latinoamerica-firma-primer-proyecto-mayores-bancos-mexico/1003744499778_0.html",
 "s": "La consultora española, especializada en el sector financiero y los medios de pago, se marca como objetivo que América Latina aporte el 30% de su facturación en menos de dos años Más información: El boom 'fintech' impulsa a México como destino clave para el capital riesgo",
@@ -318,6 +567,21 @@
 "internacional"
 ],
 "skip": true
+},
+{
+"t": "Europa suma 57 nuevos unicornios en 2026, con cripto, IA y defensa entre los motores",
+"u": "https://www.diariobitcoin.com/startups-verticales/europa-suma-57-nuevos-unicornios-en-2026-con-cripto-ia-y-defensa-entre-los-motores/",
+"s": "",
+"m": "DiarioBitcoin",
+"img": "https://diariobitcoin.b-cdn.net/wp-content/uploads/2026/12/canuto-imagine-195231-1798242794191363395.jpg",
+"when": "2026-12-25T23:54:10+00:00",
+"id": "4cd2a91410",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"inteligencia-artificial",
+"internacional"
+]
 },
 {
 "t": "Este joven de 21 años recaudó US$47 millones para mantener refrigerados los centros de datos de IA",

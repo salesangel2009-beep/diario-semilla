@@ -44,6 +44,13 @@ FEEDS = [
     ("Google News", GN + "startup+ronda+financiaci%C3%B3n+when:2d", 5, False, 3),
     ("Google News", "https://news.google.com/rss/search?q=startups+emprendedores+when:2d&hl=es-419&gl=MX&ceid=MX:es-419", 5, False, 3),
     ("Google News", GN + "joven+emprendedor+startup+when:7d", 4, False, 8),
+    ("Google News", GN + "startup+espa%C3%B1ola+when:2d", 6, False, 3),
+    ("Google News", GN + "fintech+startup+when:2d", 4, False, 3),
+    ("Google News", GN + "startup+inteligencia+artificial+inversi%C3%B3n+when:2d", 5, False, 3),
+    ("Google News", GN + "emprendedores+j%C3%B3venes+empresa+when:3d", 4, False, 4),
+    ("Google News", GN + "unicornio+startup+when:3d", 3, False, 4),
+    ("Google News", GN + "aceleradora+startups+when:3d", 3, False, 4),
+    ("Google News", "https://news.google.com/rss/search?q=startup+levanta+millones+when:2d&hl=es-419&gl=US&ceid=US:es-419", 5, False, 3),
     # Cobertura real de otros medios sobre Weblym (se enlaza a la fuente original)
     ("Google News", GN + "weblym", 10, False, 400),
 ]
@@ -279,6 +286,7 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}footer nav a{padding:10px 0;
 .nlf button{font:600 15px 'Libre Franklin',Arial,sans-serif;background:var(--ink);color:var(--bg);border:0;padding:0 18px;min-height:44px;cursor:pointer}
 .chk{flex-basis:100%;font:13px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}.chk a{text-decoration:underline}.nlmsg{flex-basis:100%;font:600 14px 'Libre Franklin',Arial,sans-serif;margin:0}
 .vh{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rel{margin:24px 0}.rel h2{font:700 13px 'Libre Franklin',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;border-top:3px solid var(--ink);padding-top:8px}.rel ul{margin:0;padding-left:18px}.rel li{margin:8px 0;font-size:17px}.rel a{text-decoration:underline;text-underline-offset:3px}
 .prose{max-width:70ch;padding:28px 0 48px}.prose h1{font:700 44px/1.05 'Playfair Display',Georgia,serif}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}main>div{padding:0;border:0}aside{padding:28px 0 0}}
 """
@@ -336,7 +344,7 @@ def masthead(day, current=""):
 
 def footer(day):
     links = "".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)
-    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav>
+    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/noticias/">Todas las noticias</a><a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav>
 <p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}{NL_JS}</body></html>'''
 
 
@@ -460,9 +468,15 @@ def article_page(day, a, items):
     tags = " · ".join(f'<a href="/tema/{_sl(t)}/" style="text-decoration:underline">{E(t)}</a>' for t in art.get("etiquetas", []))
     tags_html = f'<p class="meta">Temas: {tags}</p>' if tags else ""
     rel = [x for x in items if x is not a and set(x["temas"]) & set(a["temas"])][:4] or [x for x in items if x is not a][:4]
+    latest = [x for x in items if x is not a and x not in rel][:6]
+    rel_html = ("<div class=\"rel\"><h2>Noticias relacionadas</h2><ul>"
+                + "".join(f'<li><a href="{E(x["u"])}">{E(x["t"])}</a></li>' for x in rel) + "</ul></div>") if rel else ""
     top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path, art.get("img"), ld).replace(
         '<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
-    top = top.replace("</head>", ld_tag(crumbs) + "</head>")
+    meta_art = (f'<meta property="article:published_time" content="{E(pub)}"><meta property="article:modified_time" content="{E(pub)}">'
+                f'<meta property="article:section" content="{E(kicker(a))}">'
+                + "".join(f'<meta property="article:tag" content="{E(t)}">' for t in art.get("etiquetas", [])))
+    top = top.replace("</head>", ld_tag(crumbs) + meta_art + "</head>")
     return (top + masthead(day)
             + f'<div class="w"><main><article class="story"><p class="kick">{E(kicker(a))}</p>'
             + f'<h1 class="sec">{E(art["titulo"])}</h1><p class="dek">{E(art["entradilla"])}</p>'
@@ -471,7 +485,7 @@ def article_page(day, a, items):
             + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
             + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
             + '</div>'
-            + f'{tags_html}{nl_box(path)}</article><aside>{side_list("Más noticias", rel)}</aside></main></div>' + footer(day))
+            + f'{tags_html}{rel_html}{nl_box(path)}</article><aside>{side_list("Últimas noticias", latest)}</aside></main></div>' + footer(day))
 
 
 def write(path, text):
@@ -500,9 +514,14 @@ def main():
         write(a["u"].strip("/") + "/index.html", article_page(day, a, items))
 
     write("index.html", front(day, recent, store, "/"))
-    write(f"archivo/{day.isoformat()}/index.html",
-          front(day, recent, store, f"/archivo/{day.isoformat()}/", h1=f"Noticias de startups del {fecha_corta(day)}",
-                intro=f"Edición del {fecha_larga(day).lower()}: las noticias de startups y emprendimiento del día."))
+    by_day = {}
+    for a in items:
+        by_day.setdefault(d_of(a).astimezone().date().isoformat(), []).append(a)
+    for dstr, its in by_day.items():
+        dd = dt.date.fromisoformat(dstr)
+        write(f"archivo/{dstr}/index.html",
+              front(day, its, store, f"/archivo/{dstr}/", h1=f"Noticias de startups del {fecha_corta(dd)}",
+                    intro=f"Edición del {fecha_larga(dd).lower()}: las noticias de startups y emprendimiento publicadas ese día."))
     for slug, t, intro, _ in TEMAS:
         its = [a for a in store if slug in a["temas"]][:30]
         write(f"{slug}/index.html", front(day, its, store, f"/{slug}/", current=f"{slug}/", h1=t, intro=intro))
@@ -512,14 +531,37 @@ def main():
         for tg in a["art"].get("etiquetas", []):
             tags.setdefault(_a.slugify(tg), [tg, []])[1].append(a)
     for ts, (tname, its) in tags.items():
-        write(f"tema/{ts}/index.html", front(day, its[:30], store, f"/tema/{ts}/", h1=tname,
-              intro=f"Todas las noticias de {NOMBRE} sobre {tname}."))
-    tag_urls = [(f"/tema/{ts}/", "daily", "0.6") for ts in tags]
+        html_ = front(day, its[:40], store, f"/tema/{ts}/", h1=tname, intro=f"Todas las noticias de {NOMBRE} sobre {tname}.")
+        if len(its) < 2:
+            html_ = html_.replace("index,follow,max-image-preview:large,max-snippet:-1", "noindex,follow", 1)
+        write(f"tema/{ts}/index.html", html_)
+    tag_urls = [(f"/tema/{ts}/", "daily", "0.6") for ts, (_, its) in tags.items() if len(its) >= 2]
 
-    days = sorted({p.parent.name for p in (OUT / "archivo").glob("????-??-??/index.html")}, reverse=True)
+    days = sorted(by_day, reverse=True)
     rows = "".join(f'<li><a href="/archivo/{d}/"><span class="t">{E(fecha_larga(dt.date.fromisoformat(d)))}</span></a></li>' for d in days)
     write("archivo/index.html", head(f"Archivo de ediciones · {NOMBRE}", f"Todas las ediciones diarias de {NOMBRE}.", "/archivo/")
           + masthead(day, "archivo/") + f'<div class="w prose"><h1>Archivo</h1><aside style="padding:0"><ul>{rows}</ul></aside></div>' + footer(day))
+
+    PER = 40
+    pages = [items[i:i + PER] for i in range(0, len(items), PER)] or [[]]
+    all_urls = []
+    for n, chunk in enumerate(pages, 1):
+        path = "/noticias/" if n == 1 else f"/noticias/pagina/{n}/"
+        all_urls.append(path)
+        rows = "".join(f'<li><a href="{E(a["u"])}"><span><span class="t">{E(a["t"])}</span><br>'
+                       f'<span class="meta">{when_txt(a)} · {E(a["m"])}</span></span></a></li>' for a in chunk)
+        nav = ""
+        if n > 1:
+            prev = "/noticias/" if n == 2 else f"/noticias/pagina/{n - 1}/"
+            nav += f'<a href="{prev}" rel="prev">← Más recientes</a> '
+        if n < len(pages):
+            nav += f'<a href="/noticias/pagina/{n + 1}/" rel="next">Más antiguas →</a>'
+        t = f"Todas las noticias de startups" + (f" (página {n})" if n > 1 else "")
+        write(path.strip("/") + "/index.html",
+              head(f"{t} · {NOMBRE}", f"Todas las noticias de startups y emprendimiento publicadas en {NOMBRE}" + (f", página {n}." if n > 1 else "."), path,
+                   None, itemlist(chunk, t))
+              + masthead(day) + f'<div class="w prose"><h1>{E(t)}</h1><aside style="padding:0"><ul>{rows}</ul></aside>'
+              + f'<p class="meta" style="margin-top:20px;font-size:16px">{nav}</p></div>' + footer(day))
 
     pend = "Pendiente de completar"
     write("aviso-legal/index.html", head(f"Aviso legal · {NOMBRE}", f"Aviso legal de {NOMBRE}.", "/aviso-legal/", noindex=True)
@@ -542,7 +584,7 @@ def main():
     write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
           + masthead(day) + '<div class="w prose"><h1>Esta página no existe</h1><p><a href="/">Volver a la portada</a></p></div>' + footer(day))
 
-    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5")] + tag_urls \
+    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5")] + tag_urls + [(u, "daily", "0.6") for u in all_urls] \
         + [(f"/archivo/{d}/", "never", "0.4") for d in days]
     sm = "".join(f"<url><loc>{URL}{u}</loc><lastmod>{day.isoformat()}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
     pubd = lambda a: a["art"].get("publicado") or a["when"]

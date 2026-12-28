@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ART = ROOT / "data" / "articles.json"
-MAX_PER_RUN = int(os.environ.get("MAX_ARTICULOS", "12"))
+MAX_PER_RUN = int(os.environ.get("MAX_ARTICULOS", "20"))
 MODEL = os.environ.get("MODELO", "claude-opus-5-5")
 UA = "Mozilla/5.0 (compatible; DiarioSemilla/1.0)"
 
@@ -132,6 +132,19 @@ def write_one(client, item, text):
     return json.loads(txt)
 
 
+STOP = set("de la el los las un una y o en a por para con del al que se su sus es lo como mas más ya sobre tras ante".split())
+
+
+def words(t):
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return {w for w in re.findall(r"[a-z0-9]{3,}", t) if w not in STOP}
+
+
+def similar(a, b):
+    wa, wb = words(a), words(b)
+    return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
+
+
 def priority(a):
     score = 0
     if "emprendimiento-joven" in a.get("temas", []):
@@ -163,6 +176,9 @@ def run(store):
     for item in pending:
         if written >= MAX_PER_RUN:
             break
+        if any(similar(item["t"], x.get("fuente_titulo") or "") or similar(item["t"], x["titulo"]) for x in arts):
+            item["skip"] = True  # la misma historia ya está publicada
+            continue
         try:
             text = source_text(item["u"])
         except Exception as e:
