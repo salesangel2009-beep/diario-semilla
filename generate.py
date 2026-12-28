@@ -1,72 +1,117 @@
-"""Diario Semilla: genera la edición del día con noticias reales de startups.
+"""Diario Semilla: periódico diario de noticias de startups (agregador con enlaces a la fuente).
 
-Solo usa la librería estándar. Ejecuta:  python generate.py
-Escribe docs/index.html, docs/archivo/AAAA-MM-DD.html y docs/archivo/index.html
+Solo librería estándar.  python generate.py
+- Recoge titulares de varias fuentes RSS y los acumula en data/items.json
+- Genera docs/: portada, secciones, archivo diario, aviso legal,
+  sitemap.xml, robots.txt, feed.xml, 404.html, favicon, manifest, _headers
 """
 import datetime as dt
 import email.utils
+import hashlib
 import html
 import json
+import os
 import re
+import sys
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs"
-ARCH = OUT / "archivo"
-
-FEEDS = [
-    ("El Referente", "https://www.elreferente.es/feed/", 5),
-    ("Xataka", "https://www.xataka.com/tag/startups/rss2.xml", 3),
-    ("EU-Startups", "https://www.eu-startups.com/feed/", 3),
-    ("Google News", "https://news.google.com/rss/search?q=startup+ronda+financiaci%C3%B3n+when:2d&hl=es&gl=ES&ceid=ES:es", 4),
-    ("Google News", "https://news.google.com/rss/search?q=startups+emprendedores+when:2d&hl=es-419&gl=MX&ceid=MX:es-419", 4),
-]
-MAX_AGE_H = 60
+DATA = ROOT / "data" / "items.json"
+SITE = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+NOMBRE = SITE["nombre"]
+URL = os.environ.get("SITE_URL", SITE["url"]).rstrip("/")
+LAUNCH = dt.date(2026, 12, 28)
 UA = "Mozilla/5.0 (compatible; DiarioSemilla/1.0)"
 MEDIA = "{http://search.yahoo.com/mrss/}"
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}"
+KEEP = 1500          # artículos guardados en el histórico
+FRONT_H = 60         # horas que una noticia puede estar en portada
+STARTUP_RX = r"startup|emprend|ronda|financiaci|inversi|fundador|venture|capital riesgo|unicornio|y combinator|aceleradora|incubadora"
+
+# (fuente, url, máximo, filtrar por palabras clave, antigüedad máxima en días)
+GN = "https://news.google.com/rss/search?hl=es&gl=ES&ceid=ES:es&q="
+FEEDS = [
+    ("El Referente", "https://www.elreferente.es/feed/", 8, False, 3),
+    ("EU-Startups", "https://www.eu-startups.com/feed/", 5, False, 3),
+    ("Xataka", "https://www.xataka.com/feedburner.xml", 4, True, 3),
+    ("Wired", "https://es.wired.com/feed/rss", 3, True, 3),
+    ("Expansión", "https://www.expansion.com/rss/emprendedores-empleo.xml", 4, True, 3),
+    ("El Español", "https://www.elespanol.com/rss/invertia/", 3, True, 3),
+    ("Google News", GN + "startup+ronda+financiaci%C3%B3n+when:2d", 5, False, 3),
+    ("Google News", "https://news.google.com/rss/search?q=startups+emprendedores+when:2d&hl=es-419&gl=MX&ceid=MX:es-419", 5, False, 3),
+    ("Google News", GN + "joven+emprendedor+startup+when:7d", 4, False, 8),
+    # Cobertura real de otros medios sobre Weblym (se enlaza a la fuente original)
+    ("Google News", GN + "weblym", 10, False, 400),
+]
+
+TEMAS = [
+    ("rondas", "Rondas de financiación", "Rondas de inversión, capital riesgo y startups que levantan dinero.",
+     r"ronda|financiaci|levanta|raises|funding|millones|inversi|capital riesgo|seed|serie [abc]"),
+    ("inteligencia-artificial", "Inteligencia artificial", "Startups y novedades de inteligencia artificial.",
+     r"\bIA\b|\bAI\b|inteligencia artificial|openai|anthropic|chatgpt|\bLLM"),
+    ("emprendimiento-joven", "Emprendimiento joven", "Jóvenes emprendedores, premios, universidades y primeras startups.",
+     r"joven|jóvenes|universi|estudiante|menor de|premio|weblym|startup ol[eé]|talento"),
+    ("internacional", "Internacional", "El ecosistema startup en Europa, Latinoamérica y el resto del mundo.",
+     r"europ|latam|latinoam|méxico|argentin|colombia|chile|brasil|estados unidos|silicon|london|berlin|paris|-based"),
+]
 
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
-LAUNCH = dt.date(2026, 12, 28)
-NOMBRE = "Diario Semilla"  # cambia aquí el nombre del periódico
+E = html.escape
 
 
 def fecha_larga(d):
     return f"{DIAS[d.weekday()].capitalize()}, {d.day} de {MESES[d.month - 1]} de {d.year}"
 
 
+def fecha_corta(d):
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
 def clean(s, n=None):
     s = html.unescape(re.sub(r"<[^>]+>", " ", s or ""))
     s = re.sub(r"\s+", " ", s).strip()
-    s = re.sub(r"The post .* appeared first on .*$", "", s).strip()
+    s = re.sub(r"(The post|La entrada) .* (appeared first on|se publicó primero en) .*$", "", s).strip()
     if n and len(s) > n:
         s = s[:n].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
     return s
 
 
-def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=20) as r:
+def fetch(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "es-ES,es;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
 
 def image_of(item, desc_raw):
     for tag in (MEDIA + "content", MEDIA + "thumbnail"):
-        el = item.find(tag)
-        if el is not None and el.get("url"):
-            return el.get("url")
+        for el in item.iter(tag):
+            u = el.get("url")
+            if u and (el.get("medium") in (None, "image") or re.search(r"\.(jpe?g|png|webp)", u, re.I)):
+                return u
     enc = item.find("enclosure")
     if enc is not None and (enc.get("type") or "").startswith("image"):
         return enc.get("url")
     m = re.search(r'<img[^>]+src="([^"]+)"', desc_raw or "")
-    return m.group(1) if m else None
+    return html.unescape(m.group(1)) if m else None
 
 
-def parse(source, url, limit, now):
+def og_image(url):
+    """Busca la imagen og:image de la noticia original (no aplica a Google News)."""
+    try:
+        page = fetch(url, timeout=8)[:300_000].decode("utf-8", "ignore")
+    except Exception:
+        return None
+    m = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)', page) \
+        or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']og:image', page)
+    return html.unescape(m.group(1)) if m and m.group(1).startswith("http") else None
+
+
+def parse(source, url, limit, filt, max_days, now):
     try:
         root = ET.fromstring(fetch(url))
     except Exception as e:  # una fuente caída no rompe la edición
@@ -82,149 +127,297 @@ def parse(source, url, limit, now):
             when = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
         except Exception:
             when = now
-        if (now - when).total_seconds() > MAX_AGE_H * 3600:
+        if (now - when).total_seconds() > max_days * 86400:
             continue
-        desc_raw = it.findtext("description") or it.findtext(CONTENT + "encoded") or ""
+        desc_raw = it.findtext(CONTENT + "encoded") or it.findtext("description") or ""
         medio = source
         src = it.find("source")
-        if src is not None and src.text:  # Google News: medio real
+        if src is not None and src.text:  # Google News: el medio real
             medio = src.text.strip()
             title = re.sub(r"\s+-\s+" + re.escape(medio) + r"$", "", title)
-        summary = clean(desc_raw, 260)
-        if source == "Google News" or summary.startswith(title[:40]):
+        summary = "" if source == "Google News" else clean(desc_raw, 280)
+        if summary.startswith(title[:40]):
             summary = ""
+        if filt and not re.search(STARTUP_RX, title + " " + summary, re.I):
+            continue
         out.append({"t": title, "u": link, "s": summary, "m": medio,
-                    "img": image_of(it, desc_raw), "when": when})
+                    "img": image_of(it, desc_raw), "when": when.astimezone(dt.timezone.utc).isoformat()})
         if len(out) >= limit:
             break
     print(f"  {source}: {len(out)}")
     return out
 
 
-def norm(t):
-    return re.sub(r"[^a-z0-9]", "", t.lower())[:50]
+def key(t):
+    return re.sub(r"[^a-z0-9]", "", t.lower())[:60]
+
+
+def temas_de(a):
+    txt = a["t"] + " " + a["s"]
+    ts = [slug for slug, _, _, rx in TEMAS if re.search(rx, txt, re.I)]
+    if a["m"] == "EU-Startups" and "internacional" not in ts:
+        ts.append("internacional")
+    return ts
 
 
 def collect(now):
-    seen, items = set(), []
-    for source, url, limit in FEEDS:
-        for a in parse(source, url, limit, now):
-            k = norm(a["t"])
-            if k in seen:
+    store = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
+    seen = {key(a["t"]) for a in store}
+    new = 0
+    for args in FEEDS:
+        for a in parse(*args, now):
+            if key(a["t"]) in seen:
                 continue
-            seen.add(k)
-            items.append(a)
-    items.sort(key=lambda a: (a["img"] is None, -a["when"].timestamp()))
-    lead = items[0] if items else None
-    rest = sorted(items[1:], key=lambda a: -a["when"].timestamp())
-    return lead, rest
+            seen.add(key(a["t"]))
+            a["id"] = hashlib.sha1(a["u"].encode()).hexdigest()[:10]
+            store.append(a)
+            new += 1
+    tries = 0  # imágenes que faltan: og:image de la web original
+    for a in store:
+        if not a.get("img") and "news.google.com" not in a["u"] and not a.get("img_tried") and tries < 15:
+            a["img"] = og_image(a["u"])
+            a["img_tried"] = True
+            tries += 1
+    for a in store:
+        a["temas"] = temas_de(a)
+    store.sort(key=lambda a: a["when"], reverse=True)
+    store = store[:KEEP]
+    DATA.parent.mkdir(exist_ok=True)
+    DATA.write_text(json.dumps(store, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"  nuevas: {new}, histórico: {len(store)}")
+    return store
 
 
-E = html.escape
-CSS = """
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf2);--mut:light-dark(#5d6168,#a3a6b4);--line:light-dark(#d9dbe0,#2a2c3c);--acc:light-dark(#1d2bd8,#8d96ff);--box:light-dark(#1d2bd8,#1b2170);--boxink:#fff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration:none}a:hover h2,a:hover h3{text-decoration:underline;text-decoration-thickness:1px}
-.w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
-header{border-bottom:3px double var(--ink);padding:22px 0 14px;text-align:center}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:10px}
-.mast{font:600 clamp(44px,9vw,96px)/1 Spectral,Georgia,serif;letter-spacing:-.02em;margin:14px 0 6px}
-.tag{font:italic 17px Spectral,Georgia,serif;color:var(--mut);margin:0}
-nav{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-nav a{padding:10px 4px}nav a:hover{color:var(--acc)}
-main{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:40px;padding:28px 0 48px}
-.lead img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--line)}
-.lead h2{font:600 clamp(30px,4.2vw,48px)/1.05 Spectral,Georgia,serif;margin:16px 0 10px}
-.lead p{font-size:17px;max-width:68ch}
-.meta{font-size:13px;color:var(--mut)}.meta b{color:var(--acc);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px;margin-top:28px;border-top:1px solid var(--ink)}
-.grid a{display:block;padding:18px 0;border-bottom:1px solid var(--line)}
-.grid h3{font:600 21px/1.2 Spectral,Georgia,serif;margin:6px 0}
-.grid p{margin:0;font-size:15px;color:var(--mut)}
-aside{border-left:1px solid var(--line);padding-left:32px}
-.box{background:var(--box);color:var(--boxink);padding:24px}
-.box small{font-size:13px;opacity:.85}
-.box h2{font:600 28px/1.1 Spectral,Georgia,serif;margin:8px 0 12px}
-.box p{margin:0 0 16px}
-.btn{display:inline-block;background:#fff;color:#1d2bd8;font-weight:600;padding:12px 16px;min-height:44px}
-.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.list{margin-top:28px}.list h4{font:600 18px Spectral,Georgia,serif;margin:0 0 6px;border-bottom:1px solid var(--ink);padding-bottom:6px}
-.list a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-footer{border-top:3px double var(--ink);padding:22px 0 40px;font-size:14px;color:var(--mut)}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{border:0;padding:0}}
-"""
-FONTS = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:ital,wght@0,600;1,400&display=swap" rel="stylesheet">'
+# ---------- HTML ----------
+GRAYS = ["#111", "#2b2b2b", "#444", "#1c1c1c", "#353535"]
 
 
-def img(a):
+def cover_svg(a):
+    """Ilustración en blanco y negro para noticias sin foto: iniciales del medio."""
+    h = int(hashlib.md5((a["m"] + a["t"]).encode()).hexdigest(), 16)
+    words = [w for w in re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]+", a["m"]) if len(w) > 1][:2]
+    ini = "".join(w[0] for w in words).upper() or "DS"
+    cx, cy, r = 380 + h % 220, 40 + h % 140, 120 + h % 90
+    lines = "".join(f'<line x1="0" y1="{y}" x2="640" y2="{y - 120}" stroke="#fff" stroke-width="1" opacity=".07"/>' for y in range(0, 520, 14))
+    return (f'<svg class="cov" viewBox="0 0 640 360" role="img" aria-label="{E(a["m"])}" preserveAspectRatio="xMidYMid slice">'
+            f'<rect width="640" height="360" fill="{GRAYS[h % len(GRAYS)]}"/>{lines}'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff" opacity=".1"/>'
+            f'<text x="40" y="300" fill="#fff" font-family="Playfair Display,Georgia,serif" font-size="150" font-weight="700">{E(ini)}</text>'
+            f'<text x="44" y="334" fill="#fff" opacity=".8" font-family="Georgia,serif" font-size="22" font-style="italic">{E(a["m"])}</text></svg>')
+
+
+def pic(a, cls=""):
+    cov = cover_svg(a)
     if not a.get("img"):
-        return ""
-    return f'<img src="{E(a["img"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+        return f'<div class="pic {cls}">{cov}</div>'
+    return (f'<div class="pic {cls}">{cov}<img src="{E(a["img"])}" alt="{E(a["t"])}" loading="lazy" decoding="async" '
+            f'referrerpolicy="no-referrer" onerror="this.remove()"></div>')
 
 
-def page(day, lead, rest, wb, archive_links, base=""):
-    n = (day - LAUNCH).days + 1
-    col = wb["columnas"][(day.toordinal()) % len(wb["columnas"])]
-    hora = lambda a: a["when"].astimezone().strftime("%H:%M")
-    if lead:
-        lead_html = f'''<a class="lead" href="{E(lead["u"])}" rel="noopener">{img(lead)}
-<h2>{E(lead["t"])}</h2>{f'<p>{E(lead["s"])}</p>' if lead["s"] else ''}
-<div class="meta"><b>{E(lead["m"])}</b> · {hora(lead)}</div></a>'''
-    else:
-        lead_html = '<p>Hoy no hemos podido cargar noticias. Vuelve en unas horas.</p>'
-    cards = "".join(
-        f'<a href="{E(a["u"])}" rel="noopener"><div class="meta"><b>{E(a["m"])}</b> · {hora(a)}</div>'
-        f'<h3>{E(a["t"])}</h3>{f"<p>{E(a["s"])}</p>" if a["s"] else ""}</a>'
-        for a in rest)
-    arch = "".join(f'<a href="{base}archivo/{d}.html">{E(fecha_larga(dt.date.fromisoformat(d)))}</a>'
-                   for d in archive_links[:7])
-    desc = f"{NOMBRE}: las noticias de startups y emprendimiento del {fecha_larga(day).lower()}."
+CSS = """
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--line:#cfcfcf;--soft:#f2f2f2}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111;--ink:#f2f2f2;--mut:#a8a8a8;--line:#3a3a3a;--soft:#1c1c1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,'Times New Roman',serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}a:hover h2,a:hover h3,a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.sans{font-family:'Libre Franklin',Arial,sans-serif}
+header{text-align:center;padding:14px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:13px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}
+#tema{font:600 13px 'Libre Franklin',Arial,sans-serif;color:var(--ink);background:none;border:1px solid var(--ink);padding:0 14px;min-height:44px;cursor:pointer}
+.mast{font:700 clamp(46px,10vw,108px)/1 'Playfair Display',Georgia,serif;letter-spacing:-.01em;margin:10px 0 4px}
+.tag{font:italic 16px Georgia,serif;color:var(--mut);margin:0 0 12px}
+.rule{border-top:1px solid var(--ink);border-bottom:3px solid var(--ink);height:6px}
+.dl{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font:13px 'Libre Franklin',Arial,sans-serif;padding:6px 0;border-bottom:1px solid var(--ink)}
+nav.sec{display:flex;gap:4px 22px;justify-content:center;flex-wrap:wrap;font:600 14px 'Libre Franklin',Arial,sans-serif;border-bottom:1px solid var(--ink)}
+nav.sec a{padding:12px 2px;display:inline-block}nav.sec a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+main{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:0;padding:24px 0 48px}
+main>div{padding-right:32px;border-right:1px solid var(--line)}aside{padding-left:32px}
+.pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--soft)}
+.pic img,.pic .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic img{filter:grayscale(1) contrast(1.05)}
+.lead h2{font:700 clamp(32px,4.4vw,52px)/1.05 'Playfair Display',Georgia,serif;margin:14px 0 10px}
+.lead p{font-size:18px;max-width:68ch;margin:0 0 10px}
+.meta{font:13px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}.meta b{color:var(--ink);font-weight:600}
+.kick{font:600 12px 'Libre Franklin',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+h1.sec{font:700 clamp(34px,5vw,52px)/1.05 'Playfair Display',Georgia,serif;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:26px;border-top:3px solid var(--ink)}
+.grid article{padding:18px 0;border-bottom:1px solid var(--line)}
+.grid article a{display:block}
+.grid h3{font:700 21px/1.2 'Playfair Display',Georgia,serif;margin:10px 0 6px}
+.grid p{margin:0 0 6px;font-size:15px;color:var(--mut)}
+@media(min-width:560px){.grid{gap:0 28px}}
+aside section{margin-bottom:32px}
+aside h2{font:700 13px 'Libre Franklin',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0;border-top:3px solid var(--ink);padding:8px 0}
+aside li a{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.3}
+aside li .pic{flex:0 0 92px;aspect-ratio:1}
+aside ul{list-style:none;margin:0;padding:0}
+footer{border-top:3px solid var(--ink);padding:20px 0 40px;font:14px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}
+footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}footer nav a{padding:10px 0;color:var(--ink)}
+.prose{max-width:70ch;padding:28px 0 48px}.prose h1{font:700 44px/1.05 'Playfair Display',Georgia,serif}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}main>div{padding:0;border:0}aside{padding:28px 0 0}}
+"""
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">')
+THEME_HEAD = "<script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>"
+THEME_JS = """<script>{const b=document.getElementById('tema'),r=document.documentElement;
+const set=d=>{r.dataset.theme=d?'dark':'light';b.textContent=d?'Modo claro':'Modo oscuro';b.setAttribute('aria-pressed',d)};
+set(r.dataset.theme==='dark');b.addEventListener('click',()=>{const d=r.dataset.theme!=='dark';set(d);try{localStorage.setItem('tema',d?'dark':'light')}catch(e){}})}</script>"""
+
+
+def d_of(a):
+    return dt.datetime.fromisoformat(a["when"])
+
+
+def when_txt(a):
+    d = d_of(a).astimezone()
+    return f'<time datetime="{E(a["when"])}">{E(fecha_corta(d.date()))}, {d.strftime("%H:%M")}</time>'
+
+
+def head(title, desc, path, image=None, extra_ld=None, noindex=False):
+    canon = URL + "/" + path.lstrip("/")
+    ld = [{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": NOMBRE,
+           "url": URL + "/", "logo": URL + "/favicon.svg", "inLanguage": "es"},
+          {"@context": "https://schema.org", "@type": "WebSite", "name": NOMBRE, "url": URL + "/", "inLanguage": "es"}]
+    if extra_ld:
+        ld.append(extra_ld)
+    og = f'<meta property="og:image" content="{E(image)}"><meta name="twitter:image" content="{E(image)}">' if image else ""
     return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{NOMBRE}</title>
-<meta name="claude:search" content="Periódico digital diario de noticias sobre startups y emprendimiento, con titulares enlazados a sus medios originales. Diseño de diario clásico con cabecera en serif, noticia principal, rejilla de titulares y una columna patrocinada en azul. También conocido como boletín o newsletter de startups.">
+<title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<meta property="og:title" content="{NOMBRE} · {E(fecha_larga(day))}"><meta property="og:description" content="{E(desc)}">
-{FONTS}<style>{CSS}</style></head><body>
-<header><div class="w"><div class="top"><span>{E(fecha_larga(day))}</span><span>Edición nº {n}</span><span>Noticias de startups</span></div>
-<h1 class="mast">{NOMBRE}</h1><p class="tag">Lo que pasa en el mundo startup, cada mañana</p></div></header>
-<nav class="w"><a href="{base}index.html">Hoy</a><a href="#titulares">Titulares</a><a href="#weblym">Historias</a><a href="{base}archivo/index.html">Archivo</a></nav>
-<div class="w"><main><section>{lead_html}<div class="grid" id="titulares">{cards}</div></section>
-<aside><div class="box" id="weblym"><small>Patrocinado · Weblym</small><h2>{E(col["titulo"])}</h2><p>{E(col["texto"])}</p>
-<a class="btn" href="{E(wb["instagram"])}" rel="noopener">{E(col["cta"])}</a></div>
-<div class="list"><h4>Quién patrocina esta sección</h4><p>{E(wb["about"])}</p></div>
-<div class="list"><h4>Ediciones anteriores</h4>{arch or '<p class="meta">Esta es la primera edición.</p>'}</div></aside></main></div>
-<footer><div class="w">{NOMBRE} selecciona cada día las noticias de startups más relevantes. Los titulares enlazan a sus medios originales, que conservan todos los derechos sobre sus contenidos. Este periódico está editado por el equipo de Weblym ({E(wb["handle"])}); la columna patrocinada es contenido propio de Weblym. Actualizado automáticamente: {E(fecha_larga(day))}.</div></footer>
-</body></html>'''
+<link rel="canonical" href="{E(canon)}">
+<meta name="robots" content="{'noindex,follow' if noindex else 'index,follow,max-image-preview:large,max-snippet:-1'}">
+<meta property="og:site_name" content="{E(NOMBRE)}"><meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canon)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}">{og}
+<link rel="alternate" type="application/rss+xml" title="{E(NOMBRE)}" href="{URL}/feed.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
+{THEME_HEAD}{FONTS}<style>{CSS}</style></head><body>'''
 
 
-def archive_index(dates, wb):
-    rows = "".join(f'<a href="{d}.html">{E(fecha_larga(dt.date.fromisoformat(d)))}</a>' for d in dates)
-    return f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archivo de {NOMBRE}</title>{FONTS}<style>{CSS}</style></head><body>
-<header><div class="w"><h1 class="mast">{NOMBRE}</h1><p class="tag">Archivo de ediciones</p></div></header>
-<nav class="w"><a href="../index.html">Hoy</a></nav>
-<div class="w"><div class="list">{rows}</div></div>
-<footer><div class="w">{NOMBRE} · editado por el equipo de Weblym ({E(wb["handle"])}).</div></footer></body></html>'''
+def masthead(day, current=""):
+    n = (day - LAUNCH).days + 1
+    links = [("", "Portada")] + [(f"{s}/", t) for s, t, _, _ in TEMAS] + [("archivo/", "Archivo")]
+    nav = "".join(f'<a href="/{p}"{" aria-current=page" if p == current else ""}>{E(t)}</a>' for p, t in links)
+    return f'''<header><div class="w"><div class="top"><span>Año I · Edición nº {n}</span>
+<button id="tema" type="button" aria-pressed="false">Modo oscuro</button></div>
+<div class="mast"><a href="/">{E(NOMBRE)}</a></div><p class="tag">{E(SITE["lema"])}</p>
+<div class="rule"></div><div class="dl"><time datetime="{day.isoformat()}">{E(fecha_larga(day))}</time><span>Edición digital</span></div></div></header>
+<nav class="sec w" aria-label="Secciones">{nav}</nav>'''
+
+
+def footer(day):
+    links = "".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)
+    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/aviso-legal/">Aviso legal</a></nav>
+<p>{E(NOMBRE)} recopila cada día las noticias de startups y emprendimiento más relevantes. Cada titular enlaza a su medio original, que conserva todos los derechos sobre su contenido. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}</body></html>'''
+
+
+def kicker(a):
+    return next((t for s, t, _, _ in TEMAS if s in a.get("temas", [])), "Startups")
+
+
+def card(a):
+    s = f'<p>{E(a["s"])}</p>' if a["s"] else ""
+    return (f'<article><a href="{E(a["u"])}" rel="noopener" target="_blank">{pic(a)}<h3>{E(a["t"])}</h3>{s}'
+            f'<div class="meta"><b>{E(a["m"])}</b> · {when_txt(a)}</div></a></article>')
+
+
+def side_list(title, items):
+    if not items:
+        return ""
+    li = "".join(f'<li><a href="{E(a["u"])}" rel="noopener" target="_blank">{pic(a)}<span><span class="t">{E(a["t"])}</span>'
+                 f'<br><span class="meta"><b>{E(a["m"])}</b></span></span></a></li>' for a in items)
+    return f'<section><h2>{E(title)}</h2><ul>{li}</ul></section>'
+
+
+def itemlist(items, name):
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": name,
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": a["u"], "name": a["t"]}
+                                for i, a in enumerate(items[:30])]}
+
+
+def front(day, items, store, path, current="", h1=None, intro=None):
+    lead = next((a for a in items if a.get("img")), items[0] if items else None)
+    rest = [a for a in items if a is not lead]
+    joven = [a for a in store if "emprendimiento-joven" in a["temas"] and a not in items][:6]
+    rondas = [a for a in store if "rondas" in a["temas"] and a not in items][:5]
+    if h1:
+        title, desc = f"{h1} · {NOMBRE}", intro
+        top = f'<h1 class="sec">{E(h1)}</h1><p class="meta">{E(intro)}</p>'
+    else:
+        title = f"{NOMBRE}: noticias de startups y emprendimiento hoy, {fecha_corta(day)}"
+        desc = clean(f"Las noticias de startups del {fecha_corta(day)}: " + "; ".join(a["t"] for a in items[:3]), 155)
+        top = f'<h1 style="position:absolute;left:-9999px">Noticias de startups del {E(fecha_corta(day))}</h1>'
+    if lead:
+        s = f'<p>{E(lead["s"])}</p>' if lead["s"] else ""
+        lead_html = (f'<article class="lead"><a href="{E(lead["u"])}" rel="noopener" target="_blank">{pic(lead)}'
+                     f'<h2>{E(lead["t"])}</h2>{s}<div class="meta"><b>{E(lead["m"])}</b> · {when_txt(lead)}</div></a></article>')
+    else:
+        lead_html = "<p>Todavía no hay noticias en esta sección.</p>"
+    return (head(title, desc, path, lead.get("img") if lead else None, itemlist(items, title)) + masthead(day, current)
+            + f'<div class="w"><main><div>{top}<p class="kick">{E(kicker(lead) if lead else "")}</p>{lead_html}'
+            + f'<div class="grid">{"".join(card(a) for a in rest)}</div></div>'
+            + f'<aside>{side_list("Emprendimiento joven", joven)}{side_list("Últimas rondas", rondas)}</aside></main></div>' + footer(day))
+
+
+def write(path, text):
+    p = OUT / path
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text, encoding="utf-8")
 
 
 def main():
-    import sys; sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     now = dt.datetime.now(dt.timezone.utc)
     day = dt.datetime.now().date()
-    wb = json.loads((ROOT / "weblym.json").read_text(encoding="utf-8"))
     print("Recogiendo noticias...")
-    lead, rest = collect(now)
-    ARCH.mkdir(parents=True, exist_ok=True)
-    prev = sorted((p.stem for p in ARCH.glob("????-??-??.html") if p.stem != day.isoformat()), reverse=True)
-    (OUT / "index.html").write_text(page(day, lead, rest, wb, prev), encoding="utf-8")
-    (ARCH / f"{day.isoformat()}.html").write_text(page(day, lead, rest, wb, prev, base="../"), encoding="utf-8")
-    alld = sorted((p.stem for p in ARCH.glob("????-??-??.html")), reverse=True)
-    (ARCH / "index.html").write_text(archive_index(alld, wb), encoding="utf-8")
-    (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Edición del {day}: {1 if lead else 0} principal + {len(rest)} titulares -> {OUT / 'index.html'}")
+    store = collect(now)
+    recent = [a for a in store if (now - d_of(a)).total_seconds() < FRONT_H * 3600][:24] or store[:24]
+
+    write("index.html", front(day, recent, store, "/"))
+    write(f"archivo/{day.isoformat()}/index.html",
+          front(day, recent, store, f"/archivo/{day.isoformat()}/", h1=f"Noticias de startups del {fecha_corta(day)}",
+                intro=f"Edición del {fecha_larga(day).lower()}: las noticias de startups y emprendimiento del día."))
+    for slug, t, intro, _ in TEMAS:
+        its = [a for a in store if slug in a["temas"]][:30]
+        write(f"{slug}/index.html", front(day, its, store, f"/{slug}/", current=f"{slug}/", h1=t, intro=intro))
+
+    days = sorted({p.parent.name for p in (OUT / "archivo").glob("????-??-??/index.html")}, reverse=True)
+    rows = "".join(f'<li><a href="/archivo/{d}/"><span class="t">{E(fecha_larga(dt.date.fromisoformat(d)))}</span></a></li>' for d in days)
+    write("archivo/index.html", head(f"Archivo de ediciones · {NOMBRE}", f"Todas las ediciones diarias de {NOMBRE}.", "/archivo/")
+          + masthead(day, "archivo/") + f'<div class="w prose"><h1>Archivo</h1><aside style="padding:0"><ul>{rows}</ul></aside></div>' + footer(day))
+
+    pend = "Pendiente de completar"
+    write("aviso-legal/index.html", head(f"Aviso legal · {NOMBRE}", f"Aviso legal de {NOMBRE}.", "/aviso-legal/", noindex=True)
+          + masthead(day) + f'''<div class="w prose"><h1>Aviso legal</h1>
+<p><b>Responsable del sitio:</b> {E(SITE.get("responsable") or pend)}<br><b>Contacto:</b> {E(SITE.get("contacto") or pend)}<br><b>Domicilio:</b> {E(SITE.get("domicilio") or pend)}</p>
+<h2>Contenidos</h2><p>{E(NOMBRE)} es un agregador de noticias: muestra titulares y extractos breves que otros medios publican en sus canales RSS y enlaza siempre a la noticia original. Los derechos de cada noticia e imagen pertenecen a su medio. Si eres titular de un contenido y quieres que lo retiremos, escríbenos.</p>
+<h2>Cookies</h2><p>Este sitio no usa cookies. Solo guarda en tu navegador si prefieres el modo claro u oscuro.</p></div>''' + footer(day))
+
+    write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
+          + masthead(day) + '<div class="w prose"><h1>Esta página no existe</h1><p><a href="/">Volver a la portada</a></p></div>' + footer(day))
+
+    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5")] \
+        + [(f"/archivo/{d}/", "never", "0.4") for d in days]
+    sm = "".join(f"<url><loc>{URL}{u}</loc><lastmod>{day.isoformat()}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n")
+    rss = "".join(f"<item><title>{E(a['t'])}</title><link>{E(a['u'])}</link><guid isPermaLink=\"false\">{a['id']}</guid>"
+                  f"<pubDate>{email.utils.format_datetime(d_of(a))}</pubDate><description>{E(a['s'])}</description></item>" for a in store[:50])
+    write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{E(NOMBRE)}</title><link>{URL}/</link>'
+          f'<description>{E(SITE["lema"])}</description><language>es</language>{rss}</channel></rss>')
+    write("manifest.webmanifest", json.dumps({"name": NOMBRE, "short_name": NOMBRE, "start_url": "/", "display": "standalone",
+                                              "background_color": "#ffffff", "theme_color": "#111111",
+                                              "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, ensure_ascii=False))
+    write("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#111"/>'
+          '<text x="32" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="700" fill="#fff">S</text></svg>')
+    write("_headers", "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n"
+          "/*.html\n  Cache-Control: public, max-age=600\n")
+    print(f"Edición del {day}: {len(recent)} noticias en portada, {len(days)} días en archivo")
 
 
 if __name__ == "__main__":

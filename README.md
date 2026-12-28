@@ -1,15 +1,10 @@
 # Diario Semilla
 
-Periódico diario de noticias de startups, editado por el equipo de Weblym (nombre configurable en NOMBRE, generate.py).
+Periódico diario de noticias de startups (agregador: cada titular enlaza a su medio original).
 
-- `generate.py` recoge titulares reales (El Referente, Xataka, EU-Startups, Google News) y genera `docs/`.
-- `weblym.json` contiene la columna patrocinada de Weblym (rota cada día). Edítala para añadir textos propios.
-- `.github/workflows/daily.yml` lo ejecuta cada día a las 07:00 (hora de España) y publica en GitHub Pages.
+- `generate.py`: recoge noticias RSS, las guarda en `data/items.json` y genera la web en `docs/`.
+- `site.json`: nombre, lema, URL del sitio y datos del aviso legal (obligatorio por la LSSI).
+- `.github/workflows/daily.yml`: genera la edición cada día a las 07:00 (hora de España) y hace commit.
+- Cloudflare Pages: conectar este repositorio, sin comando de build, carpeta de salida `docs`.
 
-## Puesta en marcha (una vez)
-1. Crea un repositorio público en GitHub (p. ej. `diario-semilla`) y sube esta carpeta.
-2. Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/docs`.
-3. Settings → Actions → General → Workflow permissions: "Read and write".
-4. Actions → "Edición diaria" → Run workflow (para la primera edición).
-
-La web quedará en `https://TU_USUARIO.github.io/diario-semilla/`.
+Al comprar el dominio: cambia `url` en `site.json` y añade el dominio en Cloudflare Pages → Custom domains.

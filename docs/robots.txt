@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://diario-semilla.pages.dev/sitemap.xml
