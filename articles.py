@@ -169,6 +169,9 @@ def run(store):
             print(f"    ! no se pudo leer {item['u'][:60]}: {e}")
             item["skip"] = True
             continue
+        site = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+        if any(t.lower() in (item["t"] + " " + text).lower() for t in site.get("excluir", [])):
+            continue  # tema aplazado: se queda pendiente para más adelante
         if len(text) < 600:
             item["skip"] = True
             continue

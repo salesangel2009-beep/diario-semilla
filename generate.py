@@ -489,7 +489,9 @@ def main():
     import articles
     arts = articles.run(store)
     DATA.write_text(json.dumps(store, ensure_ascii=False, indent=0), encoding="utf-8")
-    items = sorted((as_item(x) for x in arts), key=lambda a: a["when"], reverse=True)
+    excl = [t.lower() for t in SITE.get("excluir", [])]
+    visible = [x for x in arts if not any(t in json.dumps(x, ensure_ascii=False).lower() for t in excl)]
+    items = sorted((as_item(x) for x in visible), key=lambda a: a["when"], reverse=True)
     store = items  # la web solo muestra artículos propios
     recent = [a for a in items if (now - d_of(a)).total_seconds() < FRONT_H * 3600][:24]
     if len(recent) < 8:

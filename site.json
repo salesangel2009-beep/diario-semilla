@@ -5,5 +5,8 @@
   "responsable": "",
   "contacto": "",
   "domicilio": "",
-  "indexnow_key": "dcdd08f1cdede92aa2ce956f425240d2"
+  "indexnow_key": "dcdd08f1cdede92aa2ce956f425240d2",
+  "excluir": [
+    "weblym"
+  ]
 }
