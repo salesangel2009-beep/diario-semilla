@@ -9,7 +9,8 @@
 "id": "8b9b84a43f",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "SAP negocia comprar Pigment, startup de planificación IA",
@@ -36,7 +37,8 @@
 "img_tried": true,
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Swipet, la insurtech española de mascotas, llega a ChatGPT",
@@ -50,7 +52,8 @@
 "img_tried": true,
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Swipet, la startup española que lleva los seguros de mascotas a ChatGPT",
@@ -64,6 +67,19 @@
 "temas": [
 "inteligencia-artificial"
 ]
+},
+{
+"t": "Quiénes han sido los protagonistas del ecosistema emprendedor valenciano en 2026",
+"u": "https://www.lasprovincias.es/economia/startups/protagonistas-ecosistema-emprendedor-valenciano-2026-20261228090646-nt.html",
+"s": "",
+"m": "Las Provincias",
+"img": "https://s2.ppllstatics.com/lasprovincias/www/multimedia/economia/2026/12/28/e692919e8287b0a00367400210c3acb5_4_1000x563-RjfLoJLa67Qus1eH4fJoM2O-1200x840@Las%20Provincias.jpg",
+"when": "2026-12-28T19:09:24+00:00",
+"id": "a5fde1d5c5",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
 },
 {
 "t": "Ualá, 4ª mayor ronda de LATAM en 2026 con US$195M",
@@ -91,7 +107,8 @@
 "id": "ac6c7956b3",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Cinco startups latinoamericanas de Santander X que transforman problemas en oportunidades de negocio",
@@ -118,7 +135,8 @@
 "id": "876a0833b5",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "IDEAS UPV marca la vanguardia del emprendimiento universitario en 2026",
@@ -145,7 +163,8 @@
 "id": "d935b05a84",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "La Diputación de Jaén destina 1,2 millones de euros a impulsar proyectos empresariales en 45 municipios",
@@ -159,7 +178,8 @@
 "img_tried": true,
 "temas": [
 "rondas"
-]
+],
+"skip": true
 },
 {
 "t": "Una plataforma para gobernarlas a todas: la startup española que quiere acabar con el caos tecnológico de las agencias de marketing digital",
@@ -171,7 +191,8 @@
 "id": "730b02a8ba",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "La UPNA forma a quince startups y a nueve emprendedores dentro del proyecto IMPACTWHEEL",
@@ -198,7 +219,8 @@
 "img_tried": true,
 "temas": [
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Récord 2026: US$800B en venture y mayor IPO de la historia",
@@ -237,7 +259,8 @@
 "id": "a3c4392818",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Sipay supera los 15.000 millones de euros en pagos procesados y crece más de un 20 % en 2026",
@@ -349,7 +372,8 @@
 "id": "7b717e7414",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Kintai consigue una línea de deuda de hasta 250 millones para financiar a pymes",
@@ -389,7 +413,8 @@
 "img_tried": true,
 "temas": [
 "rondas"
-]
+],
+"skip": true
 },
 {
 "t": "Producir pólvora a partir de los bosques de eucalipto de España: el plan de una startup para que Europa ya no dependa de China",
@@ -416,7 +441,8 @@
 "img_tried": true,
 "temas": [
 "rondas"
-]
+],
+"skip": true
 },
 {
 "t": "Asesoría, formación e innovación: la fórmula de Valladolid para evitar la despoblación rural",
@@ -443,7 +469,8 @@
 "img_tried": true,
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Michael Moritz avisa de un 2027 más duro: cómo blindar tu ronda de financiación IA",
@@ -473,7 +500,8 @@
 "img_tried": true,
 "temas": [
 "rondas"
-]
+],
+"skip": true
 },
 {
 "t": "El fundador tipo: 39 años, posgrado y ex empleado",
@@ -485,7 +513,8 @@
 "id": "84c9679350",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "AUMdrive, la startup que predice los flujos en fondos, augura que State Street y Mutua guiarán las ventas hasta verano",
@@ -510,7 +539,8 @@
 "id": "5cdc8d1914",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Goodfire, la startup que audita la IA, levanta US$200M",
@@ -525,7 +555,8 @@
 "temas": [
 "rondas",
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Una falsa startup nos quiere dar una lección: no puedes delegar tu vida amorosa a la IA",
@@ -552,7 +583,8 @@
 "img_tried": true,
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Nalba desembarca en Latinoamérica y firma su primer proyecto con uno de los tres mayores bancos de México",
@@ -581,7 +613,8 @@
 "temas": [
 "inteligencia-artificial",
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Este joven de 21 años recaudó US$47 millones para mantener refrigerados los centros de datos de IA",
