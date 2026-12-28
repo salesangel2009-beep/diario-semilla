@@ -302,7 +302,8 @@
 "id": "beda7ed34c",
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Nalba desembarca en Latinoamérica y firma su primer proyecto con uno de los tres mayores bancos de México",
@@ -390,7 +391,8 @@
 "emprendimiento-joven"
 ],
 "gn_tried": true,
-"img_tried": true
+"img_tried": true,
+"skip": true
 },
 {
 "t": "Dos jóvenes emprendedores de Salamanca ganan en Startup OLÉ 2026",
