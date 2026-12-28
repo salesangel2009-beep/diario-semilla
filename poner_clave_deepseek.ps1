@@ -1,6 +1,7 @@
 # Guarda tu clave de DeepSeek como secreto del repositorio diario-semilla en GitHub
 # y lanza la edicion del dia. La clave no se muestra ni se guarda en este PC.
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"   # los avisos de gh por stderr no deben cortar el script
+trap { Write-Host ""; Write-Host "ERROR: $_" -ForegroundColor Red; Read-Host "Pulsa Enter para cerrar"; exit 1 }
 $repo = "salesangel2009-beep/diario-semilla"
 
 function Find-Gh {
@@ -24,7 +25,7 @@ if (-not $gh) {
     if (-not $gh) { throw "No se pudo instalar GitHub CLI. Instalalo desde https://cli.github.com y vuelve a abrir este archivo." }
 }
 
-& $gh auth status 2>$null | Out-Null
+cmd /c "`"$gh`" auth status >nul 2>&1"
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Ahora se abrira el navegador para que inicies sesion en GitHub." -ForegroundColor Yellow
     & $gh auth login --hostname github.com --git-protocol https --web
