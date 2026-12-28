@@ -274,6 +274,11 @@ aside ul{list-style:none;margin:0;padding:0}
 footer{border-top:3px solid var(--ink);padding:20px 0 40px;font:14px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}
 footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}footer nav a{padding:10px 0;color:var(--ink)}
 .story .body p{font-size:19px;line-height:1.65;max-width:68ch}.dek{font:italic 21px/1.45 Georgia,serif;margin:6px 0 12px;max-width:62ch}.fig{margin:20px 0}.fig figcaption{margin-top:6px}.src{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;margin:28px 0 12px;font:15px/1.5 'Libre Franklin',Arial,sans-serif;max-width:68ch}.src a{text-decoration:underline}
+.nl{border:3px solid var(--ink);padding:18px;margin:0 0 32px}.nl h2{font:700 22px/1.15 'Playfair Display',Georgia,serif;margin:0 0 6px;border:0;padding:0;text-transform:none;letter-spacing:0}
+.nl p{margin:0 0 10px;font-size:15px}.nlf{display:flex;flex-wrap:wrap;gap:8px}.nlf input[type=email]{flex:1 1 180px;font:16px Georgia,serif;padding:10px 12px;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.nlf button{font:600 15px 'Libre Franklin',Arial,sans-serif;background:var(--ink);color:var(--bg);border:0;padding:0 18px;min-height:44px;cursor:pointer}
+.chk{flex-basis:100%;font:13px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}.chk a{text-decoration:underline}.nlmsg{flex-basis:100%;font:600 14px 'Libre Franklin',Arial,sans-serif;margin:0}
+.vh{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .prose{max-width:70ch;padding:28px 0 48px}.prose h1{font:700 44px/1.05 'Playfair Display',Georgia,serif}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}main>div{padding:0;border:0}aside{padding:28px 0 0}}
 """
@@ -331,8 +336,32 @@ def masthead(day, current=""):
 
 def footer(day):
     links = "".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)
-    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/aviso-legal/">Aviso legal</a></nav>
-<p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}</body></html>'''
+    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav>
+<p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}{NL_JS}</body></html>'''
+
+
+def nl_box(origen=""):
+    """Recuadro de suscripción a la newsletter."""
+    return (f'<section class="nl" aria-labelledby="nl-t"><h2 id="nl-t">La newsletter de {E(NOMBRE)}</h2>'
+            '<p>Las noticias de startups y emprendimiento más importantes, en tu correo. Gratis.</p>'
+            f'<form class="nlf" data-origen="{E(origen)}" novalidate>'
+            '<label class="vh" for="nl-email">Correo electrónico</label>'
+            '<input id="nl-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>'
+            '<input name="web" tabindex="-1" autocomplete="off" class="vh" aria-hidden="true">'
+            '<button type="submit">Suscribirme</button>'
+            '<label class="chk"><input type="checkbox" name="consentimiento" required> '
+            'Acepto la <a href="/privacidad/">política de privacidad</a>.</label>'
+            '<p class="nlmsg" role="status"></p></form></section>')
+
+
+NL_JS = """<script>{for(const f of document.querySelectorAll('.nlf')){f.addEventListener('submit',async e=>{e.preventDefault();
+const m=f.querySelector('.nlmsg'),b=f.querySelector('button');
+const d={email:f.email.value,consentimiento:f.consentimiento.checked,web:f.web.value,origen:f.dataset.origen||location.pathname};
+if(!d.consentimiento){m.textContent='Marca la casilla de privacidad para continuar.';return}
+b.disabled=true;m.textContent='Enviando...';
+try{const r=await fetch('/api/suscribir',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});
+const j=await r.json();m.textContent=j.ok?(j.ya?'Ya estabas suscrito. ¡Gracias!':'¡Listo! Te has suscrito a la newsletter.'):(j.error||'No se pudo completar.');
+if(j.ok)f.reset()}catch(err){m.textContent='No se pudo conectar. Inténtalo de nuevo.'}b.disabled=false})}}</script>"""
 
 
 def kicker(a):
@@ -388,7 +417,7 @@ def front(day, items, store, path, current="", h1=None, intro=None):
     return (head(title, desc, path, lead.get("img") if lead else None, itemlist(items, title)) + masthead(day, current)
             + f'<div class="w"><main><div>{top}<p class="kick">{E(kicker(lead) if lead else "")}</p>{lead_html}'
             + f'<div class="grid">{"".join(card(a) for a in rest)}</div></div>'
-            + f'<aside>{side_list("Emprendimiento joven", joven)}{side_list("Últimas rondas", rondas)}</aside></main></div>' + footer(day))
+            + f'<aside>{nl_box(path)}{side_list("Emprendimiento joven", joven)}{side_list("Últimas rondas", rondas)}</aside></main></div>' + footer(day))
 
 
 def as_item(art):
@@ -442,7 +471,7 @@ def article_page(day, a, items):
             + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
             + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
             + '</div>'
-            + f'{tags_html}</article><aside>{side_list("Más noticias", rel)}</aside></main></div>' + footer(day))
+            + f'{tags_html}{nl_box(path)}</article><aside>{side_list("Más noticias", rel)}</aside></main></div>' + footer(day))
 
 
 def write(path, text):
@@ -496,6 +525,17 @@ def main():
 <p><b>Responsable del sitio:</b> {E(SITE.get("responsable") or pend)}<br><b>Contacto:</b> {E(SITE.get("contacto") or pend)}<br><b>Domicilio:</b> {E(SITE.get("domicilio") or pend)}</p>
 <h2>Contenidos</h2><p>Las noticias de {E(NOMBRE)} se redactan a partir de informaciones publicadas por otros medios, que se citan y enlazan al final de cada pieza. Las imágenes pertenecen a los medios indicados en su pie. Si eres titular de un contenido y quieres que lo retiremos, escríbenos.</p>
 <h2>Cookies</h2><p>Este sitio no usa cookies. Solo guarda en tu navegador si prefieres el modo claro u oscuro.</p></div>''' + footer(day))
+
+    pend = "Pendiente de completar"
+    write("privacidad/index.html", head(f"Política de privacidad · {NOMBRE}", f"Política de privacidad de {NOMBRE}.", "/privacidad/", noindex=True)
+          + masthead(day) + f'''<div class="w prose"><h1>Política de privacidad</h1>
+<p><b>Responsable del tratamiento:</b> {E(SITE.get("responsable") or pend)}. <b>Contacto:</b> {E(SITE.get("contacto") or pend)}.</p>
+<h2>Qué datos tratamos y para qué</h2><p>Si te suscribes a la newsletter, guardamos tu correo electrónico, la fecha de alta y la página desde la que te suscribiste, con la única finalidad de enviarte la newsletter de {E(NOMBRE)}.</p>
+<h2>Base legal</h2><p>Tu consentimiento, que das al marcar la casilla del formulario. Puedes retirarlo cuando quieras.</p>
+<h2>Cuánto tiempo los guardamos</h2><p>Hasta que te des de baja. Cada envío incluirá un enlace para darte de baja, y también puedes pedirlo escribiendo al contacto indicado.</p>
+<h2>Con quién se comparten</h2><p>Con nadie para fines comerciales. Los datos se alojan en Cloudflare, proveedor de alojamiento de esta web, y en el servicio de envío de correos que se utilice.</p>
+<h2>Tus derechos</h2><p>Puedes acceder, rectificar, suprimir u oponerte al tratamiento de tus datos escribiendo al contacto indicado. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+<h2>Cookies</h2><p>Esta web no usa cookies. Solo guarda en tu navegador si prefieres el modo claro u oscuro.</p></div>''' + footer(day))
 
     write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
           + masthead(day) + '<div class="w prose"><h1>Esta página no existe</h1><p><a href="/">Volver a la portada</a></p></div>' + footer(day))
