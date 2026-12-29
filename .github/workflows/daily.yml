@@ -26,3 +26,6 @@ jobs:
           git diff --cached --quiet || git commit -m "Edición $(TZ=Europe/Madrid date '+%F %H:%M')"
           git push
       - run: sleep 150 && python indexnow.py   # espera al despliegue de Cloudflare y avisa a los buscadores
+      - name: Enviar la newsletter (solo la edición de la mañana)
+        if: github.event.schedule == '0 6 * * *' || github.event_name == 'workflow_dispatch'
+        run: curl -s -X POST https://diariosemilla.es/api/enviar || true

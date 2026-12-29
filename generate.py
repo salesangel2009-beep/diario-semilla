@@ -239,7 +239,7 @@ def pic(a, cls=""):
             f'referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>')
 
 
-CSS = """
+CSS = """.share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0;font:14px var(--sans,Arial),sans-serif}.share a,.share button{border:1px solid currentColor;padding:6px 12px;text-decoration:none;color:inherit;background:none;font:inherit;cursor:pointer}.share a:hover,.share button:hover{background:var(--ink,#111);color:var(--bg,#fff)}
 :root{color-scheme:light;--bg:#fff;--ink:#111;--mut:#555;--line:#cfcfcf;--soft:#f2f2f2}
 :root[data-theme=dark]{color-scheme:dark;--bg:#111;--ink:#f2f2f2;--mut:#a8a8a8;--line:#3a3a3a;--soft:#1c1c1c}
 *{box-sizing:border-box;min-width:0}
@@ -371,8 +371,11 @@ const d={email:f.email.value,consentimiento:f.consentimiento.checked,web:f.web.v
 if(!d.consentimiento){m.textContent='Marca la casilla de privacidad para continuar.';return}
 b.disabled=true;m.textContent='Enviando...';
 try{const r=await fetch('/api/suscribir',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});
-const j=await r.json();m.textContent=j.ok?(j.ya?'Ya estabas suscrito. ¡Gracias!':'¡Listo! Te has suscrito a la newsletter.'):(j.error||'No se pudo completar.');
-if(j.ok)f.reset()}catch(err){m.textContent='No se pudo conectar. Inténtalo de nuevo.'}b.disabled=false})}}</script>"""
+const j=await r.json();m.textContent=j.ok?(j.ya?'Ya estabas suscrito. ¡Gracias!':'¡Casi listo! Te hemos enviado un correo: pulsa el botón de confirmar (mira también en spam o promociones).'):(j.error||'No se pudo completar.');
+if(j.ok)f.reset()}catch(err){m.textContent='No se pudo conectar. Inténtalo de nuevo.'}b.disabled=false})}
+for(const c of document.querySelectorAll('.cp')){c.addEventListener('click',async()=>{const u=c.dataset.u;
+try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,url:u});return}
+await navigator.clipboard.writeText(u);c.textContent='¡Copiado!'}catch(e){}})}}</script>"""
 
 
 def kicker(a):
@@ -481,6 +484,14 @@ def article_page(day, a, items):
     gsl = next((sl for k, sl in gmap if k in txt and sl in gs), "glosario-startups-terminos-explicados" if "glosario-startups-terminos-explicados" in gs else None)
     guide_html = (f'<p class="src" style="border-width:1px 0"><b>Para entender mejor esta noticia:</b> '
                   f'<a href="/guias/{gsl}/">{E(gs[gsl]["titulo"])}</a></p>') if gsl else ""
+    from urllib.parse import quote as _q
+    _u, _t = _q(URL + path, safe=""), _q(art["titulo"], safe="")
+    share_html = ('<div class="share" aria-label="Compartir"><b>Compartir:</b> '
+                  f'<a href="https://wa.me/?text={_t}%20{_u}" rel="noopener nofollow" target="_blank">WhatsApp</a>'
+                  f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={_u}" rel="noopener nofollow" target="_blank">LinkedIn</a>'
+                  f'<a href="https://twitter.com/intent/tweet?text={_t}&url={_u}" rel="noopener nofollow" target="_blank">X</a>'
+                  f'<a href="https://t.me/share/url?url={_u}&text={_t}" rel="noopener nofollow" target="_blank">Telegram</a>'
+                  f'<button type="button" class="cp" data-u="{E(URL + path)}">Copiar enlace</button></div>')
     rel_html = ("<div class=\"rel\"><h2>Noticias relacionadas</h2><ul>"
                 + "".join(f'<li><a href="{E(x["u"])}">{E(x["t"])}</a></li>' for x in rel) + "</ul></div>") if rel else ""
     top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path, art.get("img"), ld).replace(
@@ -492,7 +503,7 @@ def article_page(day, a, items):
     return (top + masthead(day)
             + f'<div class="w"><main><article class="story"><p class="kick">{E(kicker(a))}</p>'
             + f'<h1 class="sec">{E(art["titulo"])}</h1><p class="dek">{E(art["entradilla"])}</p>'
-            + f'<p class="meta">Redacción {E(NOMBRE)} · {when_txt(a)}</p>{fig}<div class="body">{body}</div>'
+            + f'<p class="meta">Redacción {E(NOMBRE)} · {when_txt(a)}</p>{fig}<div class="body">{body}</div>{share_html}'
             + f'<div class="src"><b>Fuente:</b> esta noticia se ha elaborado a partir de la información publicada por {E(art["fuente"])}. '
             + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
             + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
@@ -651,6 +662,31 @@ def main():
     import shutil as _sh
     for f in (ROOT / "static").glob("*"):
         _sh.copy(f, OUT / f.name)
+
+    # --- newsletter del día (la envía /api/enviar) ---
+    hoy_arts = [a for a in items if (now - d_of(a)).total_seconds() < 26 * 3600][:10] or items[:8]
+    def _nl_item(a):
+        return (f'<tr><td style="padding:14px 0;border-bottom:1px solid #ddd"><p style="margin:0 0 4px;font:bold 11px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#555">{E(kicker(a))}</p>'
+                f'<a href="{URL}{E(a["u"])}" style="font:bold 20px Georgia,serif;color:#111;text-decoration:none">{E(a["t"])}</a>'
+                f'<p style="margin:6px 0 0;font:16px/1.5 Georgia,serif;color:#333">{E(a["s"])}</p></td></tr>')
+    nl_html = (f'<div style="background:#fff;padding:16px"><table role="presentation" width="100%" style="max-width:600px;margin:auto;border-collapse:collapse">'
+               f'<tr><td style="text-align:center;border-bottom:3px double #111;padding-bottom:10px"><a href="{URL}/" style="font:bold 34px Georgia,serif;color:#111;text-decoration:none">{E(NOMBRE)}</a>'
+               f'<p style="margin:4px 0 0;font:13px Arial,sans-serif;color:#555">{E(fecha_larga(day))} · Las noticias de startups del día</p></td></tr>'
+               + "".join(_nl_item(a) for a in hoy_arts)
+               + f'<tr><td style="padding:18px 0;font:15px Georgia,serif"><a href="{URL}/" style="color:#111">Lee todas las noticias en diariosemilla.es</a></td></tr>'
+               f'<tr><td style="font:12px/1.5 Arial,sans-serif;color:#777;border-top:1px solid #ddd;padding-top:12px">Recibes este correo porque te suscribiste en {E(NOMBRE)}. '
+               f'{E(SITE.get("responsable") or "")} {E(SITE.get("domicilio") or "")} <a href="{{{{BAJA}}}}" style="color:#777">Darme de baja</a></td></tr></table></div>')
+    nl_txt = (f"{NOMBRE} · {fecha_larga(day)}\n\n" + "\n\n".join(f"{a['t']}\n{a['s']}\n{URL}{a['u']}" for a in hoy_arts)
+              + "\n\nDarme de baja: {{BAJA}}\n")
+    write("newsletter.json", json.dumps({"fecha": day.isoformat(), "asunto": f"{hoy_arts[0]['t'][:90]} y más noticias · {NOMBRE}" if hoy_arts else NOMBRE,
+                                         "html": nl_html, "texto": nl_txt}, ensure_ascii=False))
+    write("suscripcion/index.html", head(f"Newsletter · {NOMBRE}", f"Suscríbete a la newsletter de {NOMBRE}.", "/suscripcion/", noindex=True)
+          + masthead(day) + '''<div class="w prose"><h1 id="st">La newsletter de Diario Semilla</h1><p id="sm">Recibe cada mañana las noticias de startups más importantes.</p></div>
+<script>{const q=new URLSearchParams(location.search),h=document.getElementById('st'),m=document.getElementById('sm');
+if(q.has('ok')){h.textContent='¡Suscripción confirmada!';m.textContent='Desde mañana recibirás la newsletter cada mañana. Gracias por leernos.'}
+else if(q.has('baja')){h.textContent='Te has dado de baja';m.textContent='Hemos borrado tu correo y no recibirás más envíos.'}
+else if(q.has('error')){h.textContent='Enlace no válido';m.textContent='El enlace ha caducado o ya se usó. Puedes volver a suscribirte abajo.'}}</script>'''
+          + f'<div class="w">{nl_box("/suscripcion/")}</div>' + footer(day))
 
     write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
           + masthead(day) + '<div class="w prose"><h1>Esta página no existe</h1><p><a href="/">Volver a la portada</a></p></div>' + footer(day))

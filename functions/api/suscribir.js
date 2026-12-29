@@ -1,7 +1,7 @@
-// Alta en la newsletter de Diario Semilla. Guarda el correo en el KV "NEWSLETTER".
+// Alta en la newsletter con doble confirmación.
 // POST /api/suscribir  {email, consentimiento, origen, web (trampa anti-bots)}
-const json = (data, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8" } });
+// Guarda sub:<email> (estado "pendiente") y tok:<token> -> email, y manda el correo de confirmación.
+import { json, token, enviar, correoConfirmacion } from "../../lib/newsletter.js";
 
 export async function onRequestPost({ request, env }) {
   if (!env.NEWSLETTER) return json({ ok: false, error: "Suscripciones no disponibles ahora mismo." }, 503);
@@ -11,7 +11,7 @@ export async function onRequestPost({ request, env }) {
   } catch {
     return json({ ok: false, error: "Petición no válida." }, 400);
   }
-  if (body.web) return json({ ok: true }); // campo trampa relleno: bot
+  if (body.web) return json({ ok: true, pendiente: true }); // campo trampa relleno: bot
   const email = String(body.email || "").trim().toLowerCase();
   if (!/^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/.test(email)) {
     return json({ ok: false, error: "Revisa el correo electrónico." }, 400);
@@ -20,14 +20,20 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "Tienes que aceptar la política de privacidad." }, 400);
   }
   const key = "sub:" + email;
-  if (await env.NEWSLETTER.get(key)) return json({ ok: true, ya: true });
-  await env.NEWSLETTER.put(key, JSON.stringify({
+  const prev = await env.NEWSLETTER.getWithMetadata(key);
+  if (prev.metadata?.estado === "activo") return json({ ok: true, ya: true });
+
+  const t = prev.metadata?.token || token();
+  const enviado = await enviar(env, [correoConfirmacion(env, email, t)]);
+  const dato = {
     email,
     alta: new Date().toISOString(),
     origen: String(body.origen || "").slice(0, 200),
     consentimiento: "politica-privacidad-v1",
-  }));
-  return json({ ok: true });
+  };
+  await env.NEWSLETTER.put(key, JSON.stringify(dato), { metadata: { estado: "pendiente", token: t, aviso: enviado } });
+  await env.NEWSLETTER.put("tok:" + t, email);
+  return json({ ok: true, pendiente: true });
 }
 
 export const onRequest = () => json({ ok: false, error: "Método no permitido." }, 405);
