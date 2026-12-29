@@ -472,6 +472,15 @@ def article_page(day, a, items):
     tags_html = f'<p class="meta">Temas: {tags}</p>' if tags else ""
     rel = [x for x in items if x is not a and set(x["temas"]) & set(a["temas"])][:4] or [x for x in items if x is not a][:4]
     latest = [x for x in items if x is not a and x not in rel][:6]
+    txt = (art["titulo"] + " " + " ".join(art["cuerpo"])).lower()
+    gmap = [("business angel", "que-es-un-business-angel-como-encontrarlo"), ("valoraci", "como-se-valora-una-startup-metodos"),
+            ("ronda", "fases-financiacion-startup-pre-seed-seed-serie-a"), ("serie a", "fases-financiacion-startup-pre-seed-seed-serie-a"),
+            ("pitch", "como-hacer-un-pitch-deck-startup"), ("enisa", "como-crear-una-startup-en-espana-pasos"),
+            ("emprend", "como-crear-una-startup-en-espana-pasos")]
+    gs = {x["slug"]: x for x in load_guias()}
+    gsl = next((sl for k, sl in gmap if k in txt and sl in gs), "glosario-startups-terminos-explicados" if "glosario-startups-terminos-explicados" in gs else None)
+    guide_html = (f'<p class="src" style="border-width:1px 0"><b>Para entender mejor esta noticia:</b> '
+                  f'<a href="/guias/{gsl}/">{E(gs[gsl]["titulo"])}</a></p>') if gsl else ""
     rel_html = ("<div class=\"rel\"><h2>Noticias relacionadas</h2><ul>"
                 + "".join(f'<li><a href="{E(x["u"])}">{E(x["t"])}</a></li>' for x in rel) + "</ul></div>") if rel else ""
     top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path, art.get("img"), ld).replace(
@@ -488,7 +497,7 @@ def article_page(day, a, items):
             + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
             + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
             + '</div>'
-            + f'{tags_html}{rel_html}{nl_box(path)}</article><aside>{side_list("Últimas noticias", latest)}{guias_box()}</aside></main></div>' + footer(day))
+            + f'{tags_html}{guide_html}{rel_html}{nl_box(path)}</article><aside>{side_list("Últimas noticias", latest)}{guias_box()}</aside></main></div>' + footer(day))
 
 
 def load_guias():

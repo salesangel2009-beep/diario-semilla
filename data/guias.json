@@ -1,47 +1,361 @@
 [
-  {
-    "slug": "fases-financiacion-startup-pre-seed-seed-serie-a",
-    "titulo": "Fases de financiación de una startup: de pre-seed a Serie C explicado fácil",
-    "entradilla": "Qué significa cada ronda, quién suele invertir en ella, cuánto dinero se mueve y qué tiene que demostrar la startup para pasar a la siguiente.",
-    "meta": "Guía de las rondas de financiación de una startup: FFF, pre-seed, seed, Serie A, B y C. Quién invierte, cuánto y qué hay que demostrar en cada fase.",
-    "actualizado": "2026-12-29",
-    "secciones": [
-      ["Por qué una startup levanta rondas", ["Una startup suele gastar dinero antes de ganarlo: necesita desarrollar el producto, contratar y conseguir clientes. Para financiar ese periodo vende participaciones de la empresa a inversores a cambio de capital. Cada venta de participaciones se llama ronda, y cada ronda corresponde a una fase de madurez distinta.", "Las cifras que aparecen en esta guía son orientativas: varían mucho según el país, el sector y el momento del mercado. En España las rondas suelen ser más pequeñas que en Estados Unidos."]],
-      ["Friends, family and fools (FFF)", ["Es el primer dinero externo, que suele venir del entorno cercano de los fundadores: familia, amigos y conocidos que confían en ellos. Son cantidades pequeñas, normalmente de unos pocos miles a decenas de miles de euros.", "Sirve para dar los primeros pasos: un prototipo, constituir la sociedad o validar la idea con los primeros usuarios."]],
-      ["Pre-seed", ["La startup tiene una idea validada o un primer producto, pero todavía pocos ingresos. Invierten business angels, aceleradoras y algunos fondos especializados en fases muy tempranas. En España son habituales rondas de entre 100.000 y 500.000 euros.", "Lo que se valora sobre todo es el equipo, el tamaño del problema que resuelve y las primeras señales de que alguien quiere el producto."]],
-      ["Seed (semilla)", ["Con el producto en el mercado y los primeros clientes, la startup busca dinero para encontrar un modelo que funcione y repetible. Entran fondos de capital riesgo de fase semilla y business angels con más experiencia. Las rondas seed en España suelen ir de unos cientos de miles de euros a pocos millones.", "En esta fase los inversores miran métricas: crecimiento de usuarios o ventas, retención y coste de conseguir cada cliente."]],
-      ["Serie A", ["Es la primera gran ronda institucional. La empresa ya ha demostrado que su producto encaja en el mercado y necesita capital para escalar: más equipo comercial, más marketing, nuevos mercados. Lideran fondos de capital riesgo y las cifras suelen moverse entre varios millones y decenas de millones.", "El salto de seed a Serie A es de los más difíciles. Muchos fundadores lo llaman el valle de la muerte, porque no todas las startups consiguen las métricas que exigen los fondos y el tiempo entre ambas rondas se ha alargado."]],
-      ["Serie B, C y siguientes", ["A partir de la Serie B el objetivo es crecer rápido y consolidarse: expansión internacional, adquisiciones de otras empresas o nuevas líneas de negocio. Entran fondos de crecimiento, corporaciones y, en rondas muy grandes, inversores institucionales.", "Cada ronda posterior suele hacerse a una valoración mayor. Cuando una startup no cotizada supera los 1.000 millones de dólares de valoración, se la llama unicornio."]],
-      ["Otras formas de financiarse", ["No todo es vender participaciones. Muchas startups combinan las rondas con préstamos participativos públicos como los de ENISA en España, subvenciones a la innovación, financiación de deuda, crowdfunding o, simplemente, los ingresos de sus propios clientes.", "Crecer sin inversores, lo que se conoce como bootstrapping, es más lento pero permite a los fundadores conservar todo el control de la empresa."]],
-      ["Términos que conviene conocer", ["Valoración pre-money: lo que vale la empresa antes de entrar el dinero de la ronda. Valoración post-money: la pre-money más el dinero invertido. Dilución: el porcentaje que pierden los socios anteriores al entrar nuevos inversores. Ronda puente: financiación entre dos rondas para ganar tiempo. Nota convertible: préstamo que se convierte en participaciones en la siguiente ronda."]]
+ {
+  "slug": "fases-financiacion-startup-pre-seed-seed-serie-a",
+  "titulo": "Fases de financiación de una startup: de pre-seed a Serie C explicado fácil",
+  "entradilla": "Qué significa cada ronda, quién suele invertir en ella, cuánto dinero se mueve y qué tiene que demostrar la startup para pasar a la siguiente.",
+  "meta": "Guía de las rondas de financiación de una startup: FFF, pre-seed, seed, Serie A, B y C. Quién invierte, cuánto y qué hay que demostrar en cada fase.",
+  "actualizado": "2026-12-29",
+  "secciones": [
+   [
+    "Por qué una startup levanta rondas",
+    [
+     "Una startup suele gastar dinero antes de ganarlo: necesita desarrollar el producto, contratar y conseguir clientes. Para financiar ese periodo vende participaciones de la empresa a inversores a cambio de capital. Cada venta de participaciones se llama ronda, y cada ronda corresponde a una fase de madurez distinta.",
+     "Las cifras que aparecen en esta guía son orientativas: varían mucho según el país, el sector y el momento del mercado. En España las rondas suelen ser más pequeñas que en Estados Unidos."
     ]
-  },
-  {
-    "slug": "glosario-startups-terminos-explicados",
-    "titulo": "Glosario de startups: 30 términos que tienes que conocer",
-    "entradilla": "Del MVP al cap table: las palabras que más se repiten en las noticias de emprendimiento, explicadas en una frase.",
-    "meta": "Glosario de términos de startups explicados en español: MVP, pivotar, runway, burn rate, cap table, vesting, business angel, unicornio y más.",
-    "actualizado": "2026-12-29",
-    "secciones": [
-      ["Producto y negocio", ["Startup: empresa joven con un modelo de negocio escalable, normalmente basado en la tecnología, que busca crecer muy rápido.", "MVP (producto mínimo viable): la versión más simple de un producto que permite comprobar si hay clientes interesados.", "Product-market fit: el momento en que el producto encaja con lo que el mercado necesita y los clientes lo usan y lo recomiendan sin empujarles.", "Pivotar: cambiar de forma importante el producto o el modelo de negocio tras comprobar que el plan original no funciona.", "SaaS (software como servicio): software que se usa a través de internet a cambio de una suscripción.", "B2B y B2C: negocios que venden a otras empresas (business to business) o a consumidores finales (business to consumer).", "Escalabilidad: capacidad de crecer en ingresos sin que los costes crezcan al mismo ritmo."]],
-      ["Métricas", ["MRR y ARR: ingresos recurrentes mensuales y anuales, típicos de los negocios de suscripción.", "CAC (coste de adquisición de cliente): lo que cuesta, de media, conseguir un cliente nuevo.", "LTV (valor del tiempo de vida del cliente): lo que deja un cliente durante toda su relación con la empresa.", "Churn: porcentaje de clientes que se dan de baja en un periodo.", "Burn rate: dinero que la startup gasta cada mes por encima de lo que ingresa.", "Runway: meses que la empresa puede aguantar con la caja que tiene al ritmo de gasto actual."]],
-      ["Inversión", ["Business angel: persona que invierte su propio dinero en startups en fases tempranas y suele aportar experiencia y contactos.", "Capital riesgo (venture capital): fondos que invierten en startups con alto potencial a cambio de participaciones.", "Ronda de financiación: cada operación en la que la startup vende participaciones a inversores para conseguir capital.", "Valoración: lo que se considera que vale la empresa en una ronda.", "Dilución: reducción del porcentaje de los socios existentes cuando entran nuevos inversores.", "Cap table: tabla que recoge quién es dueño de qué porcentaje de la empresa.", "Term sheet: documento con las condiciones principales de una inversión antes de firmar los contratos definitivos.", "Exit (salida): venta de la empresa o salida a bolsa, el momento en que los inversores recuperan su dinero.", "Unicornio: startup no cotizada valorada en más de 1.000 millones de dólares."]],
-      ["Equipo y ecosistema", ["Cofundador: cada una de las personas que crean la startup y comparten su propiedad.", "Vesting: sistema por el que los fundadores o empleados consolidan sus participaciones poco a poco, normalmente durante cuatro años.", "Stock options: derecho a comprar participaciones de la empresa en el futuro a un precio fijado.", "Aceleradora: programa de pocos meses que ayuda a startups con formación, mentores y, a veces, inversión.", "Incubadora: entidad que acompaña a proyectos muy tempranos, a menudo con espacio de trabajo y asesoramiento.", "Pitch: presentación breve de la startup ante inversores, jurados o clientes.", "Demo day: jornada en la que las startups de una aceleradora presentan sus proyectos ante inversores.", "Ecosistema emprendedor: conjunto de startups, inversores, universidades, administraciones y empresas de una zona que se relacionan entre sí."]]
+   ],
+   [
+    "Friends, family and fools (FFF)",
+    [
+     "Es el primer dinero externo, que suele venir del entorno cercano de los fundadores: familia, amigos y conocidos que confían en ellos. Son cantidades pequeñas, normalmente de unos pocos miles a decenas de miles de euros.",
+     "Sirve para dar los primeros pasos: un prototipo, constituir la sociedad o validar la idea con los primeros usuarios."
     ]
-  },
-  {
-    "slug": "como-crear-una-startup-en-espana-pasos",
-    "titulo": "Cómo crear una startup en España: pasos, forma jurídica y ventajas de la Ley de Startups",
-    "entradilla": "Una guía práctica para pasar de la idea a la empresa: qué sociedad elegir, cuánto capital hace falta y qué beneficios ofrece la ley a las empresas emergentes.",
-    "meta": "Pasos para crear una startup en España: sociedad limitada desde 1 euro, certificación de ENISA, ventajas fiscales de la Ley de Startups y financiación pública.",
-    "actualizado": "2026-12-29",
-    "secciones": [
-      ["Antes de constituir la empresa", ["El primer paso no es legal, sino validar la idea: hablar con posibles clientes, construir un producto mínimo y comprobar que alguien está dispuesto a pagar por él. Constituir una sociedad tiene costes y obligaciones, así que conviene hacerlo cuando el proyecto empieza a tener tracción o cuando hace falta para cobrar, contratar o recibir inversión.", "Si hay varios fundadores, es recomendable firmar desde el principio un pacto de socios que regule el reparto de participaciones, el vesting, la toma de decisiones y qué ocurre si alguien se va."]],
-      ["Qué forma jurídica elegir", ["La mayoría de las startups en España se constituyen como sociedad limitada (SL). Limita la responsabilidad de los socios al capital aportado y es la forma que esperan los inversores.", "Desde la Ley Crea y Crece de 2022, una SL puede constituirse con un capital mínimo de 1 euro. Mientras el capital no llegue a 3.000 euros, la sociedad debe destinar al menos el 20% de sus beneficios a reservas, y en caso de liquidación los socios responden solidariamente de la diferencia hasta esa cifra.", "La constitución puede hacerse de forma telemática a través del sistema CIRCE y los Puntos de Atención al Emprendedor (PAE), con escritura ante notario, inscripción en el Registro Mercantil y obtención del NIF."]],
-      ["La Ley de Startups", ["La Ley 28/2022, de fomento del ecosistema de las empresas emergentes, conocida como Ley de Startups, ofrece ventajas a las empresas que consigan la certificación de empresa emergente, que concede ENISA.", "Para obtenerla, en líneas generales, la empresa debe tener menos de cinco años de antigüedad (siete en sectores como biotecnología, energía o industria), tener su sede o establecimiento permanente en España, tener al menos el 60% de la plantilla con contrato en España, no haber repartido dividendos, no cotizar en bolsa, facturar menos de 10 millones de euros al año y desarrollar un proyecto innovador y escalable."]],
-      ["Ventajas de la certificación", ["Entre los beneficios principales están un tipo reducido del 15% en el impuesto sobre sociedades durante los primeros años con base imponible positiva, un tratamiento fiscal más favorable de las stock options para los empleados, el aplazamiento de deudas tributarias en los primeros años y facilidades de visado para atraer talento y nómadas digitales.", "Las condiciones concretas pueden cambiar con el tiempo: antes de tomar decisiones conviene consultar la normativa vigente o a un asesor."]],
-      ["Dónde conseguir apoyo y financiación", ["Además de business angels y fondos de capital riesgo, en España hay financiación pública pensada para startups: los préstamos participativos de ENISA, las ayudas a la innovación del CDTI, programas autonómicos y líneas de entidades como el ICO.", "Las aceleradoras, incubadoras y centros europeos de empresas e innovación (CEEI) ofrecen formación, mentores y contactos. Los eventos de emprendimiento, como South Summit en Madrid, Startup OLÉ en Salamanca o el ecosistema de Valencia, son buenos lugares para conocer inversores y otros fundadores."]],
-      ["Resumen de pasos", ["1. Validar la idea con clientes reales. 2. Formar el equipo y firmar un pacto de socios. 3. Constituir la sociedad limitada. 4. Darse de alta en Hacienda y Seguridad Social. 5. Solicitar la certificación de empresa emergente a ENISA si se cumplen los requisitos. 6. Buscar financiación acorde a la fase del proyecto."]]
+   ],
+   [
+    "Pre-seed",
+    [
+     "La startup tiene una idea validada o un primer producto, pero todavía pocos ingresos. Invierten business angels, aceleradoras y algunos fondos especializados en fases muy tempranas. En España son habituales rondas de entre 100.000 y 500.000 euros.",
+     "Lo que se valora sobre todo es el equipo, el tamaño del problema que resuelve y las primeras señales de que alguien quiere el producto."
     ]
-  }
+   ],
+   [
+    "Seed (semilla)",
+    [
+     "Con el producto en el mercado y los primeros clientes, la startup busca dinero para encontrar un modelo que funcione y repetible. Entran fondos de capital riesgo de fase semilla y business angels con más experiencia. Las rondas seed en España suelen ir de unos cientos de miles de euros a pocos millones.",
+     "En esta fase los inversores miran métricas: crecimiento de usuarios o ventas, retención y coste de conseguir cada cliente."
+    ]
+   ],
+   [
+    "Serie A",
+    [
+     "Es la primera gran ronda institucional. La empresa ya ha demostrado que su producto encaja en el mercado y necesita capital para escalar: más equipo comercial, más marketing, nuevos mercados. Lideran fondos de capital riesgo y las cifras suelen moverse entre varios millones y decenas de millones.",
+     "El salto de seed a Serie A es de los más difíciles. Muchos fundadores lo llaman el valle de la muerte, porque no todas las startups consiguen las métricas que exigen los fondos y el tiempo entre ambas rondas se ha alargado."
+    ]
+   ],
+   [
+    "Serie B, C y siguientes",
+    [
+     "A partir de la Serie B el objetivo es crecer rápido y consolidarse: expansión internacional, adquisiciones de otras empresas o nuevas líneas de negocio. Entran fondos de crecimiento, corporaciones y, en rondas muy grandes, inversores institucionales.",
+     "Cada ronda posterior suele hacerse a una valoración mayor. Cuando una startup no cotizada supera los 1.000 millones de dólares de valoración, se la llama unicornio."
+    ]
+   ],
+   [
+    "Otras formas de financiarse",
+    [
+     "No todo es vender participaciones. Muchas startups combinan las rondas con préstamos participativos públicos como los de ENISA en España, subvenciones a la innovación, financiación de deuda, crowdfunding o, simplemente, los ingresos de sus propios clientes.",
+     "Crecer sin inversores, lo que se conoce como bootstrapping, es más lento pero permite a los fundadores conservar todo el control de la empresa."
+    ]
+   ],
+   [
+    "Términos que conviene conocer",
+    [
+     "Valoración pre-money: lo que vale la empresa antes de entrar el dinero de la ronda. Valoración post-money: la pre-money más el dinero invertido. Dilución: el porcentaje que pierden los socios anteriores al entrar nuevos inversores. Ronda puente: financiación entre dos rondas para ganar tiempo. Nota convertible: préstamo que se convierte en participaciones en la siguiente ronda."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "glosario-startups-terminos-explicados",
+  "titulo": "Glosario de startups: 30 términos que tienes que conocer",
+  "entradilla": "Del MVP al cap table: las palabras que más se repiten en las noticias de emprendimiento, explicadas en una frase.",
+  "meta": "Glosario de términos de startups explicados en español: MVP, pivotar, runway, burn rate, cap table, vesting, business angel, unicornio y más.",
+  "actualizado": "2026-12-29",
+  "secciones": [
+   [
+    "Producto y negocio",
+    [
+     "Startup: empresa joven con un modelo de negocio escalable, normalmente basado en la tecnología, que busca crecer muy rápido.",
+     "MVP (producto mínimo viable): la versión más simple de un producto que permite comprobar si hay clientes interesados.",
+     "Product-market fit: el momento en que el producto encaja con lo que el mercado necesita y los clientes lo usan y lo recomiendan sin empujarles.",
+     "Pivotar: cambiar de forma importante el producto o el modelo de negocio tras comprobar que el plan original no funciona.",
+     "SaaS (software como servicio): software que se usa a través de internet a cambio de una suscripción.",
+     "B2B y B2C: negocios que venden a otras empresas (business to business) o a consumidores finales (business to consumer).",
+     "Escalabilidad: capacidad de crecer en ingresos sin que los costes crezcan al mismo ritmo."
+    ]
+   ],
+   [
+    "Métricas",
+    [
+     "MRR y ARR: ingresos recurrentes mensuales y anuales, típicos de los negocios de suscripción.",
+     "CAC (coste de adquisición de cliente): lo que cuesta, de media, conseguir un cliente nuevo.",
+     "LTV (valor del tiempo de vida del cliente): lo que deja un cliente durante toda su relación con la empresa.",
+     "Churn: porcentaje de clientes que se dan de baja en un periodo.",
+     "Burn rate: dinero que la startup gasta cada mes por encima de lo que ingresa.",
+     "Runway: meses que la empresa puede aguantar con la caja que tiene al ritmo de gasto actual."
+    ]
+   ],
+   [
+    "Inversión",
+    [
+     "Business angel: persona que invierte su propio dinero en startups en fases tempranas y suele aportar experiencia y contactos.",
+     "Capital riesgo (venture capital): fondos que invierten en startups con alto potencial a cambio de participaciones.",
+     "Ronda de financiación: cada operación en la que la startup vende participaciones a inversores para conseguir capital.",
+     "Valoración: lo que se considera que vale la empresa en una ronda.",
+     "Dilución: reducción del porcentaje de los socios existentes cuando entran nuevos inversores.",
+     "Cap table: tabla que recoge quién es dueño de qué porcentaje de la empresa.",
+     "Term sheet: documento con las condiciones principales de una inversión antes de firmar los contratos definitivos.",
+     "Exit (salida): venta de la empresa o salida a bolsa, el momento en que los inversores recuperan su dinero.",
+     "Unicornio: startup no cotizada valorada en más de 1.000 millones de dólares."
+    ]
+   ],
+   [
+    "Equipo y ecosistema",
+    [
+     "Cofundador: cada una de las personas que crean la startup y comparten su propiedad.",
+     "Vesting: sistema por el que los fundadores o empleados consolidan sus participaciones poco a poco, normalmente durante cuatro años.",
+     "Stock options: derecho a comprar participaciones de la empresa en el futuro a un precio fijado.",
+     "Aceleradora: programa de pocos meses que ayuda a startups con formación, mentores y, a veces, inversión.",
+     "Incubadora: entidad que acompaña a proyectos muy tempranos, a menudo con espacio de trabajo y asesoramiento.",
+     "Pitch: presentación breve de la startup ante inversores, jurados o clientes.",
+     "Demo day: jornada en la que las startups de una aceleradora presentan sus proyectos ante inversores.",
+     "Ecosistema emprendedor: conjunto de startups, inversores, universidades, administraciones y empresas de una zona que se relacionan entre sí."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "como-crear-una-startup-en-espana-pasos",
+  "titulo": "Cómo crear una startup en España: pasos, forma jurídica y ventajas de la Ley de Startups",
+  "entradilla": "Una guía práctica para pasar de la idea a la empresa: qué sociedad elegir, cuánto capital hace falta y qué beneficios ofrece la ley a las empresas emergentes.",
+  "meta": "Pasos para crear una startup en España: sociedad limitada desde 1 euro, certificación de ENISA, ventajas fiscales de la Ley de Startups y financiación pública.",
+  "actualizado": "2026-12-29",
+  "secciones": [
+   [
+    "Antes de constituir la empresa",
+    [
+     "El primer paso no es legal, sino validar la idea: hablar con posibles clientes, construir un producto mínimo y comprobar que alguien está dispuesto a pagar por él. Constituir una sociedad tiene costes y obligaciones, así que conviene hacerlo cuando el proyecto empieza a tener tracción o cuando hace falta para cobrar, contratar o recibir inversión.",
+     "Si hay varios fundadores, es recomendable firmar desde el principio un pacto de socios que regule el reparto de participaciones, el vesting, la toma de decisiones y qué ocurre si alguien se va."
+    ]
+   ],
+   [
+    "Qué forma jurídica elegir",
+    [
+     "La mayoría de las startups en España se constituyen como sociedad limitada (SL). Limita la responsabilidad de los socios al capital aportado y es la forma que esperan los inversores.",
+     "Desde la Ley Crea y Crece de 2022, una SL puede constituirse con un capital mínimo de 1 euro. Mientras el capital no llegue a 3.000 euros, la sociedad debe destinar al menos el 20% de sus beneficios a reservas, y en caso de liquidación los socios responden solidariamente de la diferencia hasta esa cifra.",
+     "La constitución puede hacerse de forma telemática a través del sistema CIRCE y los Puntos de Atención al Emprendedor (PAE), con escritura ante notario, inscripción en el Registro Mercantil y obtención del NIF."
+    ]
+   ],
+   [
+    "La Ley de Startups",
+    [
+     "La Ley 28/2022, de fomento del ecosistema de las empresas emergentes, conocida como Ley de Startups, ofrece ventajas a las empresas que consigan la certificación de empresa emergente, que concede ENISA.",
+     "Para obtenerla, en líneas generales, la empresa debe tener menos de cinco años de antigüedad (siete en sectores como biotecnología, energía o industria), tener su sede o establecimiento permanente en España, tener al menos el 60% de la plantilla con contrato en España, no haber repartido dividendos, no cotizar en bolsa, facturar menos de 10 millones de euros al año y desarrollar un proyecto innovador y escalable."
+    ]
+   ],
+   [
+    "Ventajas de la certificación",
+    [
+     "Entre los beneficios principales están un tipo reducido del 15% en el impuesto sobre sociedades durante los primeros años con base imponible positiva, un tratamiento fiscal más favorable de las stock options para los empleados, el aplazamiento de deudas tributarias en los primeros años y facilidades de visado para atraer talento y nómadas digitales.",
+     "Las condiciones concretas pueden cambiar con el tiempo: antes de tomar decisiones conviene consultar la normativa vigente o a un asesor."
+    ]
+   ],
+   [
+    "Dónde conseguir apoyo y financiación",
+    [
+     "Además de business angels y fondos de capital riesgo, en España hay financiación pública pensada para startups: los préstamos participativos de ENISA, las ayudas a la innovación del CDTI, programas autonómicos y líneas de entidades como el ICO.",
+     "Las aceleradoras, incubadoras y centros europeos de empresas e innovación (CEEI) ofrecen formación, mentores y contactos. Los eventos de emprendimiento, como South Summit en Madrid, Startup OLÉ en Salamanca o el ecosistema de Valencia, son buenos lugares para conocer inversores y otros fundadores."
+    ]
+   ],
+   [
+    "Resumen de pasos",
+    [
+     "1. Validar la idea con clientes reales. 2. Formar el equipo y firmar un pacto de socios. 3. Constituir la sociedad limitada. 4. Darse de alta en Hacienda y Seguridad Social. 5. Solicitar la certificación de empresa emergente a ENISA si se cumplen los requisitos. 6. Buscar financiación acorde a la fase del proyecto."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "como-hacer-un-pitch-deck-startup",
+  "titulo": "Cómo hacer un pitch deck para inversores: estructura diapositiva a diapositiva",
+  "entradilla": "Las 10 diapositivas que esperan ver los inversores, qué poner en cada una y los errores más comunes al presentar una startup.",
+  "meta": "Cómo hacer un pitch deck para inversores: estructura de 10 diapositivas (problema, solución, mercado, tracción, equipo, ronda) y errores que evitar.",
+  "actualizado": "2026-12-29",
+  "secciones": [
+   [
+    "Qué es un pitch deck",
+    [
+     "Un pitch deck es la presentación breve con la que una startup explica su proyecto a inversores. Suele tener entre 10 y 15 diapositivas y se usa de dos formas: como apoyo en una reunión o enviada por correo para que el inversor la lea por su cuenta. En el segundo caso tiene que entenderse sin que nadie la explique.",
+     "Su objetivo no es cerrar la inversión, sino conseguir la siguiente reunión. Por eso debe ser clara, corta y centrada en lo que más interesa a quien invierte: el tamaño de la oportunidad, la capacidad del equipo y las pruebas de que el negocio funciona."
+    ]
+   ],
+   [
+    "1. Problema",
+    [
+     "Describe el problema que resuelves, a quién le afecta y por qué es importante. Cuanto más concreto, mejor: un ejemplo real o un dato pesa más que una frase genérica."
+    ]
+   ],
+   [
+    "2. Solución",
+    [
+     "Explica tu producto y cómo resuelve el problema. Una captura, una demo o un esquema sencillo ayudan más que un párrafo largo."
+    ]
+   ],
+   [
+    "3. Mercado",
+    [
+     "Indica el tamaño de la oportunidad. Es habitual distinguir el mercado total, la parte a la que realmente puedes llegar y la cuota que esperas conseguir a medio plazo. Las cifras deben poder justificarse."
+    ]
+   ],
+   [
+    "4. Producto y por qué ahora",
+    [
+     "Cuenta en qué punto está el producto y qué cambio en la tecnología, la normativa o los hábitos hace que este sea el momento adecuado para lanzarlo."
+    ]
+   ],
+   [
+    "5. Modelo de negocio",
+    [
+     "Cómo ganas dinero: precio, quién paga, cada cuánto y con qué margen. Los inversores quieren entender cómo crecerán los ingresos si crecen los clientes."
+    ]
+   ],
+   [
+    "6. Tracción",
+    [
+     "Es la diapositiva más importante en cuanto hay datos: usuarios, ingresos, crecimiento mensual, clientes de referencia, acuerdos firmados o listas de espera. Un gráfico con la evolución suele ser lo más eficaz."
+    ]
+   ],
+   [
+    "7. Competencia",
+    [
+     "Muestra quién más intenta resolver el problema y qué te diferencia. Decir que no hay competencia suele restar credibilidad: casi siempre existe al menos una alternativa, aunque sea no hacer nada."
+    ]
+   ],
+   [
+    "8. Equipo",
+    [
+     "Quiénes sois y por qué sois las personas adecuadas para este proyecto: experiencia relevante, conocimientos técnicos y reparto de funciones. En fases muy tempranas, el equipo es a menudo lo que más pesa."
+    ]
+   ],
+   [
+    "9. Proyecciones financieras",
+    [
+     "Una previsión sencilla de ingresos y gastos a tres o cinco años, con las hipótesis principales a la vista. Se valora más que sea coherente que optimista."
+    ]
+   ],
+   [
+    "10. La ronda",
+    [
+     "Cuánto dinero buscas, en qué lo vas a gastar y qué objetivos esperas alcanzar con él antes de la siguiente ronda. Termina con tus datos de contacto."
+    ]
+   ],
+   [
+    "Errores frecuentes",
+    [
+     "Demasiado texto en cada diapositiva. Cifras de mercado enormes sin explicar de dónde salen. Esconder las métricas o presentar solo las que salen bien. No decir cuánto dinero se pide. Diseño descuidado o lleno de jerga técnica. Y, sobre todo, no adaptar la presentación al tipo de inversor que la va a leer."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "que-es-un-business-angel-como-encontrarlo",
+  "titulo": "Qué es un business angel, qué busca y cómo encontrar uno en España",
+  "entradilla": "Los business angels son a menudo los primeros inversores de una startup. Te explicamos cómo invierten, qué aportan, qué ventajas fiscales tienen y dónde encontrarlos.",
+  "meta": "Qué es un business angel, cuánto invierte, qué busca en una startup, deducción fiscal en el IRPF y cómo encontrar business angels en España.",
+  "actualizado": "2026-12-29",
+  "secciones": [
+   [
+    "Qué es un business angel",
+    [
+     "Un business angel, o inversor ángel, es una persona que invierte su propio dinero en startups en fases tempranas a cambio de una participación en la empresa. A diferencia de los fondos de capital riesgo, no gestiona dinero de terceros, por lo que decide con más rapidez y flexibilidad.",
+     "Suelen ser emprendedores que han vendido su empresa, directivos o profesionales con experiencia en un sector. Además del dinero, muchos aportan contactos, consejo y credibilidad ante otros inversores, lo que se conoce como smart money."
+    ]
+   ],
+   [
+    "Cuánto invierten y en qué fase",
+    [
+     "Las cantidades varían mucho, desde unos pocos miles de euros hasta cientos de miles. Es habitual que varios business angels inviertan juntos en una misma ronda, en fases como la pre-seed o la seed, cuando todavía es pronto para la mayoría de fondos.",
+     "Como invierten en empresas muy jóvenes, asumen un riesgo alto: saben que muchas no saldrán adelante y esperan que unas pocas compensen al resto."
+    ]
+   ],
+   [
+    "Qué busca en una startup",
+    [
+     "Un equipo comprometido y capaz de ejecutar, un problema relevante con un mercado grande, primeras señales de tracción y una valoración razonable. Muchos prefieren invertir en sectores que conocen, para poder ayudar con algo más que dinero.",
+     "También valoran la transparencia y la forma de comunicar de los fundadores, porque la relación suele durar años."
+    ]
+   ],
+   [
+    "Ventajas fiscales en España",
+    [
+     "La normativa del IRPF permite a quien invierte en empresas de nueva o reciente creación aplicar una deducción en su declaración. Tras la Ley de Startups de 2022, la deducción es del 50% de lo invertido con una base máxima de 100.000 euros al año, siempre que se cumplan requisitos como mantener la inversión durante al menos tres años y que la empresa cumpla ciertas condiciones.",
+     "Algunas comunidades autónomas añaden deducciones propias. Antes de invertir conviene revisar las condiciones exactas vigentes con un asesor fiscal."
+    ]
+   ],
+   [
+    "Dónde encontrar business angels",
+    [
+     "Las redes de business angels reúnen a inversores que analizan proyectos juntos. En España existen redes vinculadas a escuelas de negocio, asociaciones empresariales y comunidades autónomas, y la Asociación Española de Business Angels Networks (AEBAN) agrupa a muchas de ellas.",
+     "Otras vías son las aceleradoras y sus demo days, las plataformas de inversión colectiva, los eventos de emprendimiento y, sobre todo, las presentaciones a través de alguien que conozca al inversor. Un contacto en común suele abrir más puertas que un correo en frío."
+    ]
+   ],
+   [
+    "Cómo acercarse a ellos",
+    [
+     "Investiga antes en qué sectores y fases invierte cada uno. Prepara un pitch deck breve y unas métricas claras. Explica cuánto dinero buscas y para qué. Y ten presente que un no hoy puede ser un sí más adelante si mantienes al inversor informado de vuestros avances."
+    ]
+   ]
+  ]
+ },
+ {
+  "slug": "como-se-valora-una-startup-metodos",
+  "titulo": "Cómo se valora una startup: los métodos que usan los inversores",
+  "entradilla": "Una empresa sin beneficios puede valer millones. Repasamos cómo se calcula la valoración de una startup en sus primeras rondas y qué la hace subir o bajar.",
+  "meta": "Cómo valorar una startup: método Berkus, scorecard, método del capital riesgo, comparables y flujos de caja. Valoración pre-money y post-money explicadas.",
+  "actualizado": "2026-12-29",
+  "secciones": [
+   [
+    "Por qué es difícil valorar una startup",
+    [
+     "Las empresas maduras se valoran a partir de sus beneficios, pero una startup en sus primeros años suele perder dinero. Su valor depende de lo que pueda llegar a ser, no de lo que es hoy. Por eso la valoración en fases tempranas es, en buena parte, una negociación entre fundadores e inversores.",
+     "Aun así, existen métodos que ayudan a poner cifras sobre la mesa y a que ambas partes razonen con criterios comunes."
+    ]
+   ],
+   [
+    "Pre-money y post-money",
+    [
+     "La valoración pre-money es lo que vale la empresa antes de recibir la inversión. La post-money es la pre-money más el dinero que entra en la ronda. Si una startup vale 2 millones antes de la ronda y recibe 500.000 euros, su valoración post-money es de 2,5 millones y el inversor obtiene el 20% de la empresa."
+    ]
+   ],
+   [
+    "Método Berkus",
+    [
+     "Pensado para empresas que aún no facturan, asigna un valor a cinco elementos que reducen el riesgo: una idea sólida, un prototipo, la calidad del equipo, las alianzas estratégicas y el inicio de ventas. La suma de esos importes da una valoración orientativa."
+    ]
+   ],
+   [
+    "Método scorecard",
+    [
+     "Parte de la valoración media de startups similares en la misma región y fase, y la ajusta al alza o a la baja comparando factores como el equipo, el tamaño del mercado, el producto, la competencia y la tracción."
+    ]
+   ],
+   [
+    "Método del capital riesgo",
+    [
+     "El inversor estima cuánto podría valer la empresa en el momento de su venta o salida a bolsa, aplica la rentabilidad que exige a una inversión de alto riesgo y calcula hacia atrás cuánto puede pagar hoy por su participación."
+    ]
+   ],
+   [
+    "Comparables y flujos de caja",
+    [
+     "En fases más avanzadas se usan múltiplos de empresas parecidas, por ejemplo cuántas veces sus ingresos anuales se pagan en el mercado, y el descuento de flujos de caja futuros, que proyecta el dinero que generará la empresa y lo trae a valor actual. Este último es más útil cuanto más estables y predecibles son los ingresos."
+    ]
+   ],
+   [
+    "Qué hace subir o bajar la valoración",
+    [
+     "Suben la valoración un crecimiento rápido de ingresos, buenos márgenes, clientes que se quedan, un equipo con experiencia, un mercado grande y que varios inversores compitan por entrar. La bajan la falta de tracción, un mercado pequeño, mucha dependencia de pocos clientes o un entorno de inversión más prudente, como el que han descrito este año varios inversores en el sector de la inteligencia artificial.",
+     "Una valoración muy alta no siempre es buena noticia: obliga a crecer mucho para justificar la siguiente ronda."
+    ]
+   ]
+  ]
+ }
 ]
