@@ -336,7 +336,7 @@ def head(title, desc, path, image=None, extra_ld=None, noindex=False):
 
 def masthead(day, current=""):
     n = (day - LAUNCH).days + 1
-    links = [("", "Portada")] + [(f"{s}/", t) for s, t, _, _ in TEMAS] + [("archivo/", "Archivo")]
+    links = [("", "Portada")] + [(f"{s}/", t) for s, t, _, _ in TEMAS] + [("guias/", "Guías"), ("archivo/", "Archivo")]
     nav = "".join(f'<a href="/{p}"{" aria-current=page" if p == current else ""}>{E(t)}</a>' for p, t in links)
     return f'''<header><div class="w"><div class="top"><span>Año I · Edición nº {n}</span>
 <button id="tema" type="button" aria-pressed="false">Modo oscuro</button></div>
@@ -428,7 +428,7 @@ def front(day, items, store, path, current="", h1=None, intro=None):
     return (head(title, desc, path, None, itemlist(items, title)) + masthead(day, current)
             + f'<div class="w"><main><div>{top}<p class="kick">{E(kicker(lead) if lead else "")}</p>{lead_html}'
             + f'<div class="grid">{"".join(card(a) for a in rest)}</div></div>'
-            + f'<aside>{nl_box(path)}{side_list("Emprendimiento joven", joven)}{side_list("Últimas rondas", rondas)}</aside></main></div>' + footer(day))
+            + f'<aside>{nl_box(path)}{side_list("Emprendimiento joven", joven)}{side_list("Últimas rondas", rondas)}{guias_box()}</aside></main></div>' + footer(day))
 
 
 def as_item(art):
@@ -488,7 +488,38 @@ def article_page(day, a, items):
             + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
             + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
             + '</div>'
-            + f'{tags_html}{rel_html}{nl_box(path)}</article><aside>{side_list("Últimas noticias", latest)}</aside></main></div>' + footer(day))
+            + f'{tags_html}{rel_html}{nl_box(path)}</article><aside>{side_list("Últimas noticias", latest)}{guias_box()}</aside></main></div>' + footer(day))
+
+
+def load_guias():
+    f = ROOT / "data" / "guias.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+
+def guias_box():
+    gs = load_guias()
+    if not gs:
+        return ""
+    li = "".join(f'<li><a href="/guias/{E(g["slug"])}/"><span class="t">{E(g["titulo"])}</span></a></li>' for g in gs)
+    return f'<section><h2>Guías</h2><ul>{li}</ul></section>'
+
+
+def guide_page(day, g, items):
+    path = f"/guias/{g['slug']}/"
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"][:110], "description": g["meta"],
+          "datePublished": g["actualizado"], "dateModified": g["actualizado"], "inLanguage": "es", "mainEntityOfPage": URL + path,
+          "author": {"@type": "Organization", "name": f"Redacción {NOMBRE}", "url": URL + "/quienes-somos/"},
+          "publisher": {"@type": "NewsMediaOrganization", "name": NOMBRE, "logo": {"@type": "ImageObject", "url": URL + "/icon-512.png"}}}
+    toc = "".join(f'<li><a href="#s{i}">{E(t)}</a></li>' for i, (t, _) in enumerate(g["secciones"]))
+    body = "".join(f'<h2 id="s{i}">{E(t)}</h2>' + "".join(f"<p>{E(x)}</p>" for x in ps) for i, (t, ps) in enumerate(g["secciones"]))
+    others = [x for x in load_guias() if x["slug"] != g["slug"]]
+    more = "".join(f'<li><a href="/guias/{E(x["slug"])}/">{E(x["titulo"])}</a></li>' for x in others)
+    return (head(f"{g['titulo']} · {NOMBRE}", g["meta"], path, None, ld) + masthead(day, "guias/")
+            + f'<div class="w"><main><article class="story"><p class="kick">Guía</p><h1 class="sec">{E(g["titulo"])}</h1>'
+            + f'<p class="dek">{E(g["entradilla"])}</p><p class="meta">Redacción {E(NOMBRE)} · Actualizada el {E(fecha_corta(dt.date.fromisoformat(g["actualizado"])))}</p>'
+            + f'<div class="rel"><h2>En esta guía</h2><ul>{toc}</ul></div><div class="body">{body}</div>'
+            + (f'<div class="rel"><h2>Más guías</h2><ul>{more}</ul></div>' if more else "")
+            + f'{nl_box(path)}</article><aside>{side_list("Últimas noticias", items[:6])}</aside></main></div>' + footer(day))
 
 
 def write(path, text):
@@ -546,6 +577,14 @@ def main():
     rows = "".join(f'<li><a href="/archivo/{d}/"><span class="t">{E(fecha_larga(dt.date.fromisoformat(d)))}</span></a></li>' for d in days)
     write("archivo/index.html", head(f"Archivo de ediciones · {NOMBRE}", f"Todas las ediciones diarias de {NOMBRE}.", "/archivo/")
           + masthead(day, "archivo/") + f'<div class="w prose"><h1>Archivo</h1><aside style="padding:0"><ul>{rows}</ul></aside></div>' + footer(day))
+
+    guias = load_guias()
+    for g in guias:
+        write(f"guias/{g['slug']}/index.html", guide_page(day, g, items))
+    gl = "".join(f'<li><a href="/guias/{E(g["slug"])}/"><span><span class="t">{E(g["titulo"])}</span><br><span class="meta">{E(g["entradilla"])}</span></span></a></li>' for g in guias)
+    write("guias/index.html", head(f"Guías para emprendedores · {NOMBRE}", "Guías prácticas sobre startups: financiación, términos clave y cómo crear una empresa emergente en España.", "/guias/")
+          + masthead(day, "guias/") + f'<div class="w prose"><h1>Guías para emprendedores</h1><p>Explicaciones claras sobre cómo funciona el mundo startup.</p><aside style="padding:0"><ul>{gl}</ul></aside></div>' + footer(day))
+    guide_urls = [("/guias/", "weekly", "0.7")] + [(f"/guias/{g['slug']}/", "monthly", "0.8") for g in guias]
 
     PER = 40
     pages = [items[i:i + PER] for i in range(0, len(items), PER)] or [[]]
@@ -607,7 +646,7 @@ def main():
     write("404.html", head(f"Página no encontrada · {NOMBRE}", "Página no encontrada.", "/404.html", noindex=True)
           + masthead(day) + '<div class="w prose"><h1>Esta página no existe</h1><p><a href="/">Volver a la portada</a></p></div>' + footer(day))
 
-    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + [("/archivo/", "daily", "0.5"), ("/quienes-somos/", "monthly", "0.3"), ("/politica-editorial/", "monthly", "0.3")] + tag_urls + [(u, "daily", "0.6") for u in all_urls] \
+    urls = [("/", "hourly", "1.0")] + [(f"/{s}/", "daily", "0.8") for s, *_ in TEMAS] + guide_urls + [("/archivo/", "daily", "0.5"), ("/quienes-somos/", "monthly", "0.3"), ("/politica-editorial/", "monthly", "0.3")] + tag_urls + [(u, "daily", "0.6") for u in all_urls] \
         + [(f"/archivo/{d}/", "never", "0.4") for d in days]
     sm = "".join(f"<url><loc>{URL}{u}</loc><lastmod>{day.isoformat()}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
     pubd = lambda a: a["art"].get("publicado") or a["when"]
