@@ -1240,7 +1240,27 @@
 "fuente_url": "https://ecosistemastartup.com/openai-copia-tu-roadmap-5-lecciones-para-founders/",
 "fuente_titulo": "OpenAI copia tu roadmap: 5 lecciones para founders",
 "when": "2026-12-28T20:54:25+00:00",
-"publicado": "2026-12-28T23:13:23+00:00"
+"publicado": "2026-12-28T23:13:23+00:00",
+"claves": [
+"Rob Toews, Linda Tong y Michel Tricot debatieron en TechCrunch Disrupt sobre startups de IA frente a OpenAI y Anthropic.",
+"ElevenLabs, valorada en 22.000 millones de dólares, cerró una venta secundaria de 300 millones en septiembre de 2026.",
+"El 55% de los ingresos de ElevenLabs proviene de clientes empresariales y sus agentes gestionan más de 15 millones de conversaciones semanales.",
+"Webflow integró Claude Code y Codex de Anthropic y OpenAI en lugar de competir contra ellas."
+],
+"preguntas": [
+{
+"p": "¿Cómo pueden las startups de IA competir con gigantes como OpenAI?",
+"r": "Según los expertos, la clave está en la ejecución sobresaliente y en enfocarse en una categoría concreta mientras los laboratorios se dispersan. También es crucial evaluar si el producto gana valor a medida que los modelos mejoran."
+},
+{
+"p": "¿Qué ejemplo exitoso se mencionó de una startup que compite con OpenAI?",
+"r": "ElevenLabs, que desarrolla modelos de voz generativa y está valorada en 22.000 millones de dólares. Su éxito se atribuye a una ejecución sobresaliente y a la contratación de un equipo de primer nivel."
+},
+{
+"p": "¿Qué papel juegan los datos propietarios en la ventaja competitiva?",
+"r": "Los datos propietarios dan una ventaja inicial, pero no protección permanente, ya que los modelos generales de próxima generación pueden superar a los especializados. Aun así, conseguir datos valiosos mediante relaciones con clientes y 'design partners' sigue siendo recomendable."
+}
+]
 },
 {
 "slug": "startup-ole-miami-marzo-entrada-gratuita-concurso",
@@ -1268,7 +1288,27 @@
 "fuente_url": "https://www.cibercuba.com/s/emprendedores/noticias/startup-ole-miami-marzo-2027-entrada-gratis",
 "fuente_titulo": "Startup OLÉ vuelve a Miami el 1 y 2 de marzo con entrada gratuita y un concurso para negocios nuevos",
 "when": "2026-12-29T03:09:27+00:00",
-"publicado": "2026-12-29T14:14:10+00:00"
+"publicado": "2026-12-29T14:14:10+00:00",
+"claves": [
+"Startup OLÉ celebra su segunda edición en Miami el 1 y 2 de marzo en el James L. Knight Center.",
+"Las entradas para 2027 son gratuitas y el evento está dirigido por un profesor de la Universidad de Salamanca.",
+"Los ejes temáticos incluyen inteligencia artificial, finanzas, ciberseguridad, salud y tecnología inmobiliaria.",
+"El ganador del concurso de 'pitches' obtiene plaza en la semifinal de la Startup World Cup en San Francisco en noviembre de 2027."
+],
+"preguntas": [
+{
+"p": "¿Cuánto cuesta asistir a Startup OLÉ en Miami?",
+"r": "La organización ha anunciado que las entradas para 2027 son gratuitas."
+},
+{
+"p": "¿Cómo se presenta un proyecto al concurso de 'pitches'?",
+"r": "Las startups seleccionadas tienen tres minutos para presentar y dos para responder preguntas en inglés, con PowerPoint y la plantilla oficial; no se aceptan PDF."
+},
+{
+"p": "¿Qué participantes confirmados habrá en el evento?",
+"r": "Figuran representantes de la SBA, el Departamento de Comercio, Miami-Dade, la Universidad Internacional de la Florida y distintos grupos de inversores."
+}
+]
 },
 {
 "slug": "venture-capital-espanol-2026-fondos-especializacion-corporate-venture",
@@ -1297,7 +1337,27 @@
 "fuente_url": "https://elreferente.es/venture-capital/mapa-del-venture-capital-en-espana-2026-nuevos-fondos-especializacion-y-nuevas-formulas-de-inversion/",
 "fuente_titulo": "Mapa del Venture Capital en España 2026: nuevos fondos, especialización y nuevas fórmulas de inversión",
 "when": "2026-12-29T05:00:00+00:00",
-"publicado": "2026-12-29T14:14:15+00:00"
+"publicado": "2026-12-29T14:14:15+00:00",
+"claves": [
+"La XI Guía de Inversión para Startups de El Referente reúne más de 200 fondos y vehículos de inversión en España.",
+"Axon Partners lidera la clasificación de fondos por número de inversiones en empresas españolas, con 21 operaciones.",
+"Sabadell Venture Capital e Inveready le siguen con 18 inversiones cada uno, según el Informe Nacional de Empresas Tech 2026.",
+"Santalucía Venture s destina 30 millones de euros a unas 20 startups españolas y europeas en cinco años."
+],
+"preguntas": [
+{
+"p": "¿Qué fondos invierten más en startups españolas?",
+"r": "Axon Partners encabeza la clasificación con 21 operaciones, seguido de Sabadell Venture Capital e Inveready, con 18 cada uno."
+},
+{
+"p": "¿Qué papel juegan los family offices en el venture capital español?",
+"r": "Aportan una perspectiva de largo plazo y experiencia industrial, según la guía, junto a fondos tradicionales y vehículos corporativos."
+},
+{
+"p": "¿Qué sector ha crecido más en creación de empresas?",
+"r": "La inteligencia artificial, con un crecimiento del 210% según el Informe Nacional de Empresas Tech 2026."
+}
+]
 },
 {
 "slug": "ray-systems-seed-innovations-ronda-submarina",
@@ -1326,7 +1386,27 @@
 "fuente_url": "https://www.eu-startups.com/2026/12/uk-subsea-defencetech-firm-ray-systems-secures-e299-4k-via-a-safe-towards-its-e2-4-million-funding-target/",
 "fuente_titulo": "UK subsea DefenceTech firm Ray Systems secures €299.4k via a SAFE towards its €2.4 million funding target",
 "when": "2026-12-29T07:46:58+00:00",
-"publicado": "2026-12-29T14:14:20+00:00"
+"publicado": "2026-12-29T14:14:20+00:00",
+"claves": [
+"Ray Systems capta 299.400 euros de SEED Innovations mediante un acuerdo SAFE.",
+"La ronda aspira a 2,4 millones de euros y la lideran Twelve Below y blisce.",
+"Jim Mellon invierte otros 120.000 euros a través de Galloway Limited.",
+"RayDrive usa aletas oscilantes y NelsonOS, con hasta 30 días en el mar."
+],
+"preguntas": [
+{
+"p": "¿Qué es el acuerdo SAFE con el que SEED Innovations invierte?",
+"r": "Es un acuerdo de inversión futura en capital. Se convertirá previsiblemente en acciones en la próxima ronda con un descuento del 20%."
+},
+{
+"p": "¿Para qué servirá el vehículo submarino de Ray Systems?",
+"r": "Está orientado a protección de infraestructuras críticas, búsqueda de minas y guerra antisubmarina. Puede permanecer en el mar hasta 30 días."
+},
+{
+"p": "¿Qué ha logrado ya la empresa en el ámbito comercial y de defensa?",
+"r": "Tiamat Maritime la eligió como plataforma preferente tras pruebas en Alaska. También fue seleccionada para la promoción 2027 del acelerador DIANA de la OTAN."
+}
+]
 },
 {
 "slug": "glow-white-ronda-151565-euros-estudios-dentales",
@@ -1354,7 +1434,27 @@
 "fuente_url": "https://elreferente.es/inversiones/glow-white-capta-151-565-euros-para-impulsar-su-red-de-estudios-de-estetica-dental/",
 "fuente_titulo": "Glow White capta 151.565 euros para impulsar su red de estudios de estética dental",
 "when": "2026-12-29T11:43:32+00:00",
-"publicado": "2026-12-29T14:14:22+00:00"
+"publicado": "2026-12-29T14:14:22+00:00",
+"claves": [
+"Glow White capta 151.565 euros en Startupxplore con 25 inversores y Aticco como inversor de referencia",
+"La empresa de blanqueamiento dental fue fundada por María Fraile y Carles Geli",
+"Su primer estudio en Barcelona, abierto en noviembre de 2025, vendió unos 186.000 euros sin IVA hasta septiembre de 2026",
+"Planea abrir cinco estudios en Valencia, Madrid, Málaga, Sevilla y Zaragoza y llegar a 100 centros en cinco años"
+],
+"preguntas": [
+{
+"p": "¿Para qué usará Glow White el dinero de la ronda?",
+"r": "Para respaldar su expansión en España y desarrollar los procesos de atención, formación y gestión necesarios para operar la red."
+},
+{
+"p": "¿Cuántos estudios tiene ahora y cuántos quiere abrir?",
+"r": "Actualmente tiene un único centro en Barcelona y planea abrir cinco nuevos estudios, pasando a seis propios."
+},
+{
+"p": "¿Qué objetivo a largo plazo se ha marcado la compañía?",
+"r": "Contar con una red de 100 centros en España en un plazo de cinco años."
+}
+]
 },
 {
 "slug": "idph-amplia-ronda-nitrocelulosa-eucalipto",
@@ -1383,7 +1483,27 @@
 "fuente_url": "https://elreferente.es/inversiones/idph-amplia-a-750-000-euros-su-ronda-para-desarrollar-un-proyecto-industrial-de-nitrocelulosa-a-partir-de-eucalipto/",
 "fuente_titulo": "IDPH amplía a 750.000 euros su ronda para desarrollar un proyecto industrial de nitrocelulosa a partir de eucalipto",
 "when": "2026-12-29T12:44:50+00:00",
-"publicado": "2026-12-29T14:14:25+00:00"
+"publicado": "2026-12-29T14:14:25+00:00",
+"claves": [
+"IDPH amplía su ronda de financiación de 455.000 a 750.000 euros para desarrollar nitrocelulosa de pulpa de eucalipto.",
+"La startup madrileña, fundada por Álvaro Marín y constituida en 2026, planea una fábrica de 5.000 toneladas anuales.",
+"La planta podría estar operativa en 2031 y estudia ubicaciones en León, Extremadura y Castilla-La Mancha.",
+"IDPH prevé abrir en 2027 una ronda de entre 15 y 30 millones de euros tras el informe del CSIC."
+],
+"preguntas": [
+{
+"p": "¿Para qué servirá la nitrocelulosa que quiere producir IDPH?",
+"r": "Es un material empleado en propulsantes, y la empresa busca obtenerlo de pulpa de madera de eucalipto de origen europeo."
+},
+{
+"p": "¿Dónde se construirá la fábrica de IDPH?",
+"r": "Aún no está decidido: estudia León, Extremadura y Castilla-La Mancha, sin descartar emplazamientos fuera de España."
+},
+{
+"p": "¿En qué fase está la tecnología de IDPH?",
+"r": "Está en fase experimental; la primera campaña de investigación dio un resultado químico favorable y el siguiente paso es un demostrador preindustrial."
+}
+]
 },
 {
 "slug": "vietnam-foro-economico-privado-pham-gia-tuc-inversiones",
@@ -1413,7 +1533,27 @@
 "fuente_url": "https://www.vietnam.vn/es/khong-de-lo-co-hoi-dau-tu-do-su-cham-tre-cua-co-quan-nha-nuoc",
 "fuente_titulo": "No pierda oportunidades de inversión debido a retrasos por parte de las agencias gubernamentales.",
 "when": "2026-12-29T14:02:47+00:00",
-"publicado": "2026-12-29T14:14:30+00:00"
+"publicado": "2026-12-29T14:14:30+00:00",
+"claves": [
+"Pham Gia Tuc pidió agilizar trámites para evitar que empresas pierdan inversiones en Vietnam.",
+"La sesión de alto nivel del Foro Económico Privado de Vietnam 2026 se celebró el 29 de diciembre por la tarde.",
+"El viceprimer ministro admitió que el acceso al capital sigue siendo difícil y costoso en Vietnam.",
+"Bui Quang Huy destacó el papel de los jóvenes empresarios para el crecimiento económico nacional."
+],
+"preguntas": [
+{
+"p": "¿Qué obstáculo principal señaló Pham Gia Tuc para la economía privada?",
+"r": "Dijo que el principal obstáculo ya no está en las políticas ni en la falta de documentos, sino en el proceso de implementación."
+},
+{
+"p": "¿Qué preocupaciones tienen las empresas según el viceprimer ministro?",
+"r": "Les preocupa la seguridad jurídica, la coherencia, la estabilidad y la previsibilidad de las políticas, así como la aplicación del principio de no criminalizar las relaciones económicas civiles."
+},
+{
+"p": "¿Qué papel tendrá la Unión Central de la Juventud según Bui Quang Huy?",
+"r": "Seguirá actuando como puente entre los jóvenes emprendedores y los organismos estatales, inversores, científicos y el mercado."
+}
+]
 },
 {
 "slug": "rhytmo-startup-malaguena-musica-haptica-inversion",
@@ -1442,7 +1582,27 @@
 "fuente_url": "https://www.elespanol.com/malaga/economia/tecnologia/20261223/rhytmo-startup-malaguena-transforma-musica-sensaciones-fisicas-sentir-conciertos-cuerpo/1003744504639_0.html",
 "fuente_titulo": "Rhytmo, la startup malagueña que transforma la música en sensaciones físicas para sentir conciertos con todo el cuerpo",
 "when": "2026-12-23T05:00:00+00:00",
-"publicado": "2026-12-29T14:14:33+00:00"
+"publicado": "2026-12-29T14:14:33+00:00",
+"claves": [
+"Rhytmo, startup malagueña fundada por Josema Ezquerra y Laura Molina, busca una ronda de inversión de más de dos millones de euros.",
+"Su sistema combina inteligencia artificial y prendas hápticas para transmitir música en vivo como sensaciones físicas.",
+"El proyecto busca acercar la música en vivo a personas sordas y eliminar barreras de accesibilidad.",
+"Ya ha probado su propuesta en el festival Marenostrum Fuengirola y en conciertos sinfónicos en Madrid."
+],
+"preguntas": [
+{
+"p": "¿Cómo funciona la tecnología de Rhytmo?",
+"r": "Usa inteligencia artificial y prendas hápticas para analizar la música en tiempo real y transmitir sensaciones físicas a distintas zonas del cuerpo."
+},
+{
+"p": "¿Dónde se ha probado ya el sistema?",
+"r": "En escenarios reales como el festival Marenostrum Fuengirola y varios conciertos sinfónicos en Madrid."
+},
+{
+"p": "¿Cuál es su objetivo a corto plazo?",
+"r": "Consolidar alianzas estratégicas y pasar a despliegues de más de 200 usuarios simultáneos en festivales y eventos culturales."
+}
+]
 },
 {
 "slug": "santander-x-cinco-startups-latinoamericanas",
@@ -1470,7 +1630,27 @@
 "fuente_url": "https://www.tradingview.com/news/moodys:1a6ad5de1a1de:0/",
 "fuente_titulo": "Cinco startups latinoamericanas de Santander X que convierten problemas en oportunidades de negocio.",
 "when": "2026-12-29T00:39:00+00:00",
-"publicado": "2026-12-29T14:14:41+00:00"
+"publicado": "2026-12-29T14:14:41+00:00",
+"claves": [
+"Santander X de Banco Santander respalda a cinco startups latinoamericanas.",
+"Las startups operan en digitalización inmobiliaria, entretenimiento, biotecnología y tecnologías asistivas.",
+"Santander X es una iniciativa global que impulsa proyectos innovadores en América Latina.",
+"El programa conecta emprendedores, startups, scaleups y pymes con recursos para crecer."
+],
+"preguntas": [
+{
+"p": "¿Qué es Santander X?",
+"r": "Es una iniciativa global creada por Banco Santander para impulsar el crecimiento de proyectos innovadores. Conecta a emprendedores, startups, scaleups y pymes con los recursos que necesitan."
+},
+{
+"p": "¿En qué sectores trabajan las cinco startups respaldadas?",
+"r": "Desarrollan negocios en digitalización inmobiliaria, entretenimiento, biotecnología y tecnologías asistivas."
+},
+{
+"p": "¿A qué tipo de empresas acompaña Santander X?",
+"r": "Abarca desde emprendedores en fase inicial hasta scaleups y pymes consolidadas. No se limita a una única etapa del ciclo emprendedor."
+}
+]
 },
 {
 "slug": "polar-nanopharma-clinic-idibaps-vacunas-preventivas-cancer",
@@ -1499,7 +1679,27 @@
 "fuente_url": "https://www.elespanol.com/invertia/disruptores/ecosistema-startup/startups/20261229/puede-frenar-cancer-sufrirlo-polar-nanopharma-campus-clinic-idibaps-trabajan-lograrlo/1003744504011_0.html",
 "fuente_titulo": "¿Se puede frenar el cáncer antes de sufrirlo? Polar NanoPharma y el Campus Clínic - IDIBAPS ya trabajan para lograrlo",
 "when": "2026-12-29T04:00:00+00:00",
-"publicado": "2026-12-29T14:14:46+00:00"
+"publicado": "2026-12-29T14:14:46+00:00",
+"claves": [
+"Polar NanoPharma y Clínic-IDIBAPS desarrollan vacunas preventivas contra el cáncer en síndrome de Lynch.",
+"La startup con sede en l'Arboç busca 400.000 euros para financiar ensayos preclínicos finales.",
+"El proyecto usa nanocápsulas poliméricas para transportar neopéptidos y activar el sistema inmunitario.",
+"Los doctores Francesc Balaguer y Daniel Benitez-Ribas lideran la investigación clínica en Clínic-IDIBAPS."
+],
+"preguntas": [
+{
+"p": "¿Qué es el síndrome de Lynch?",
+"r": "Es una condición genética hereditaria que eleva el riesgo de cáncer colorrectal y ginecológico. Es la causa más frecuente de cáncer colorrectal y de endometrio."
+},
+{
+"p": "¿Cómo funcionan las vacunas que están desarrollando?",
+"r": "Usan nanocápsulas poliméricas para transportar neopéptidos que el sistema inmunitario reconoce. El objetivo es activar las defensas antes de que aparezcan lesiones tumorales."
+},
+{
+"p": "¿Cuánto dinero necesita la empresa y para qué?",
+"r": "Polar NanoPharma busca 400.000 euros en una ronda preseed. El dinero financiará los ensayos preclínicos finales en modelos animales."
+}
+]
 },
 {
 "slug": "convocatorias-startups-estados-unidos-2027",
@@ -1525,7 +1725,27 @@
 "fuente_url": "https://www.enter.co/convocatorias/estados-unidos/",
 "fuente_titulo": "Convocatorias para startups en EE. UU. 2027: fondos y aceleradoras",
 "when": "2026-12-29T08:19:26+00:00",
-"publicado": "2026-12-29T14:14:49+00:00"
+"publicado": "2026-12-29T14:14:49+00:00",
+"claves": [
+"ENTER.CO reúne 52 convocatorias para startups en Estados Unidos en su calendario 2027.",
+"De las 52 convocatorias, 29 tienen fecha de cierre publicada y 11 no tienen fecha límite.",
+"Las 12 restantes figuran como cerradas o pendientes de anuncio.",
+"El calendario incluye aceleradoras, fondos de inversión y concursos abiertos a fundadores."
+],
+"preguntas": [
+{
+"p": "¿Cuántas convocatorias tienen fecha de cierre publicada?",
+"r": "29 de las 52 convocatorias tienen una fecha de cierre publicada."
+},
+{
+"p": "¿Qué tipos de convocatorias incluye el calendario?",
+"r": "Incluye aceleradoras, fondos de inversión y concursos abiertos a fundadores."
+},
+{
+"p": "¿Cómo se ordenan las fichas del listado?",
+"r": "Se ordenan de forma aproximada según la cifra máxima publicada, comparada en dólares, aunque se indica también la moneda original."
+}
+]
 },
 {
 "slug": "otrium-consorcio-mayoritario-milan-daniels-martijn-hagman",
@@ -1554,7 +1774,27 @@
 "fuente_url": "https://www.eu-startups.com/2026/12/consortium-led-by-founder-milan-daniels-and-omoda-brands-co-ceo-to-take-majority-stake-in-amsterdams-otrium/",
 "fuente_titulo": "Consortium led by founder Milan Daniels and Omoda Brands co-CEO to take majority stake in Amsterdam’s Otrium",
 "when": "2026-12-29T09:02:04+00:00",
-"publicado": "2026-12-29T14:14:53+00:00"
+"publicado": "2026-12-29T14:14:53+00:00",
+"claves": [
+"Un consorcio liderado por Milan Daniels y Martijn Hagman adquiere una participación de control en Otrium.",
+"Otrium, outlet online de moda con sede en Ámsterdam, tiene más de 600.000 clientes activos y 300 marcas.",
+"La operación se cerrará a mediados de enero; no se reveló el importe de la inversión.",
+"Otrium registró un volumen de transacciones anualizado de 170 millones de euros y espera crecer un 35% en 2026."
+],
+"preguntas": [
+{
+"p": "¿Quiénes forman el consorcio que toma el control de Otrium?",
+"r": "El consorcio está liderado por Milan Daniels y Martijn Hagman, y reúne a emprendedores y family offices como Fred Gehring, Angelo Moratti, Victor Knaap y Pieter Schoen, en colaboración con Dutch Dragons."
+},
+{
+"p": "¿Qué pasará con la dirección de Otrium tras la operación?",
+"r": "Frank van Valderen seguirá como CEO y su equipo continuará al frente del negocio, mientras que Martijn Hagman presidirá el consejo de supervisión y Milan Daniels estará implicado como fundador e inversor."
+},
+{
+"p": "¿Cómo ha mejorado la tecnología la eficiencia de Otrium?",
+"r": "El centro de distribución automatizado en Almelo utiliza unos 100 robots que pueden procesar pedidos hasta cinco veces más rápido que antes, y la empresa emplea inteligencia artificial en precios, fotografía de producto y atención al cliente."
+}
+]
 },
 {
 "slug": "indra-compra-activos-tecnologicos-graphext-ia",
@@ -1582,7 +1822,27 @@
 "fuente_url": "https://elreferente.es/actualidad/indra-acuerda-la-compra-de-los-activos-tecnologicos-de-graphext-para-reforzar-su-division-de-inteligencia-artificial/",
 "fuente_titulo": "Indra acuerda la compra de los activos tecnológicos de Graphext para reforzar su división de inteligencia artificial",
 "when": "2026-12-29T09:05:39+00:00",
-"publicado": "2026-12-29T14:14:56+00:00"
+"publicado": "2026-12-29T14:14:56+00:00",
+"claves": [
+"Indra Group, a través de IndraMind, adquiere los activos tecnológicos de Graphext, compañía española de análisis y visualización de datos con IA.",
+"La operación incluye el software de Graphext (Graphext, Datoflow, Datocat y Achent), desarrollos y derechos de propiedad intelectual e industrial.",
+"Indra prevé incorporar talento especializado de Graphext; el importe de la adquisición no ha trascendido.",
+"Graphext fue impulsada por Victoriano Izquierdo y Miguel Cantón; en 2023 cerró una ronda seed de 4,6 millones de dólares liderada por Hoxton Ventures."
+],
+"preguntas": [
+{
+"p": "¿Qué herramientas de software incluye la compra de Graphext?",
+"r": "La operación incluye Graphext, Datoflow, Datocat y Achent, así como sus desarrollos y derechos de propiedad intelectual e industrial."
+},
+{
+"p": "¿Cuánto ha costado la adquisición de Graphext por parte de Indra?",
+"r": "El importe de la operación no ha trascendido."
+},
+{
+"p": "¿En qué ámbitos quiere IndraMind aplicar las capacidades de Graphext?",
+"r": "IndraMind quiere integrar estas capacidades en su plataforma para desarrollar soluciones en ámbitos empresariales, sociales, recursos estratégicos e inteligencia nacional, así como en protección de infraestructuras críticas, seguridad y defensa."
+}
+]
 },
 {
 "slug": "startups-cloud-contratacion-publica-europa",
@@ -1610,7 +1870,27 @@
 "fuente_url": "https://www.eu-startups.com/2026/12/can-europes-cloud-startups-win-public-contracts-in-2027/",
 "fuente_titulo": "Can Europe’s cloud startups win public contracts in 2027?",
 "when": "2026-12-29T10:00:51+00:00",
-"publicado": "2026-12-29T14:15:05+00:00"
+"publicado": "2026-12-29T14:15:05+00:00",
+"claves": [
+"Un análisis de 16 licitaciones cloud en Alemania, Francia, Países Bajos y la UE no halla adjudicaciones directas a startups.",
+"Solo Mistral AI aparece como subcontratista de Proximus en un contrato de la Comisión Europea.",
+"El aeropuerto de Catania adjudicó a Cubbit un contrato de 23.382 euros en febrero de 2026.",
+"Safespring y OpenCloud figuran como subcontratistas del consorcio Open Science Commons desde octubre de 2026."
+],
+"preguntas": [
+{
+"p": "¿Por qué no hay adjudicaciones directas a startups en la muestra?",
+"r": "El análisis no lo explica, pero señala que en cinco lotes los registros tenían información incompleta sobre subcontratistas y que la muestra es demasiado pequeña para estimar la frecuencia de victorias."
+},
+{
+"p": "¿Cuánto vale el contrato de la Comisión Europea en el que participa Mistral AI?",
+"r": "La Comisión fijó un techo conjunto de 180 millones de euros para cuatro contratos a lo largo de seis años, aunque el anuncio no detalla la parte de Mistral."
+},
+{
+"p": "¿Estar en un marco de contratación garantiza pedidos?",
+"r": "No. Safespring logró un lugar en el marco OCRE de GÉANT, pero los registros revisados no muestran órdenes individuales."
+}
+]
 },
 {
 "slug": "telara-pharma-capta-558357-euros-glaucoma",
@@ -1637,7 +1917,27 @@
 "fuente_url": "https://elreferente.es/inversiones/telara-pharma-capta-558-357-euros-para-avanzar-en-el-desarrollo-de-un-tratamiento-contra-el-glaucoma/",
 "fuente_titulo": "Telara Pharma capta 558.357 euros para avanzar en el desarrollo de un tratamiento contra el glaucoma",
 "when": "2026-12-29T11:17:06+00:00",
-"publicado": "2026-12-29T14:15:07+00:00"
+"publicado": "2026-12-29T14:15:07+00:00",
+"claves": [
+"Telara Pharma capta 558.357 euros vía Startupxplore para un colirio contra el glaucoma",
+"La ronda reúne a 51 inversores y supera el mínimo de 400.000 euros fijado",
+"Esade BAN actúa como inversor de referencia en la operación",
+"Telara Pharma, con sede en el Parc Científic de Barcelona, está dirigida por Teresa Tarragó"
+],
+"preguntas": [
+{
+"p": "¿En qué fase está el tratamiento?",
+"r": "El colirio está en fase preclínica y aún debe demostrar su seguridad y eficacia en personas."
+},
+{
+"p": "¿Qué compuesto utiliza el colirio?",
+"r": "Se basa en cilastatina, que según la empresa ha mostrado resultados prometedores en estudios preclínicos de neuroprotección retiniana."
+},
+{
+"p": "¿Cuál es el siguiente paso de la compañía?",
+"r": "Preparar la documentación necesaria para solicitar la autorización de su primer ensayo clínico en humanos."
+}
+]
 },
 {
 "slug": "motork-ampliacion-capital-bloquear-financiacion-bei",
@@ -1667,7 +1967,27 @@
 "fuente_url": "https://www.eu-startups.com/2026/12/milans-motork-announces-e4-625-million-share-issue-meets-key-condition-for-e10-million-first-tranche-of-eib-financing/",
 "fuente_titulo": "Milan’s MotorK announces €4.625 million share issue, meets key condition for €10 million first tranche of EIB financing",
 "when": "2026-12-29T11:43:05+00:00",
-"publicado": "2026-12-29T14:15:15+00:00"
+"publicado": "2026-12-29T14:15:15+00:00",
+"claves": [
+"MotorK emite 4.625.000 acciones a 1 euro, por 4,625 millones de euros.",
+"La ampliación cumple el requisito para recibir 10 millones del BEI.",
+"El BEI concedió hasta 40 millones en tres tramos a MotorK.",
+"Roy Toren suscribe 220.000 euros y tres vinculados a Anfield 2,28 millones."
+],
+"preguntas": [
+{
+"p": "¿Por qué MotorK amplía capital ahora?",
+"r": "Para cumplir la condición de una ampliación reservada de al menos 3 millones de euros exigida para recibir el primer tramo de 10 millones del BEI."
+},
+{
+"p": "¿Quién compra las nuevas acciones?",
+"r": "Inversores vinculados a un consejero representan cerca del 54% de la ampliación; Roy Toren suscribe 220.000 euros y tres personas relacionadas con Anfield Ltd invierten 2,28 millones."
+},
+{
+"p": "¿Qué restricciones tienen las nuevas acciones?",
+"r": "Tienen un período de bloqueo de seis meses, seguido de otros seis meses con restricciones de mercado ordenado."
+}
+]
 },
 {
 "slug": "foro-economico-vietnam-2026-jovenes-emprendedores-hanoi",
@@ -2393,5 +2713,52 @@
 }
 ],
 "publicado": "2026-12-29T21:59:00+00:00"
+},
+{
+"slug": "robbyant-ant-group-ronda-840-millones-robotica",
+"titulo": "Robbyant, la startup de robótica de Ant Group, levanta 840 millones en su primera ronda",
+"entradilla": "La empresa china de inteligencia artificial para robótica Robbyant, fundada por Ant Group, ha cerrado su primera ronda de financiación con 6.000 millones de yuanes (unos 840 millones de dólares), según Reuters.",
+"cuerpo": [
+"Robbyant, startup china de inteligencia artificial aplicada a la robótica, ha obtenido 6.000 millones de yuanes (aproximadamente 840 millones de dólares) en su primera ronda de financiación. La operación ha contado con la participación de más de 20 inversores estratégicos y financieros.",
+"Entre los inversores que han entrado en el capital figuran Lens Technology, fabricante de componentes para smartphones y relojes inteligentes, así como Legend Capital, Primavera Capital Group y Cathay Capital. La información ha sido difundida por Reuters.",
+"Tras la ronda, la compañía ha alcanzado una valoración superior a los 20.000 millones de yuanes, según la misma fuente. Robbyant fue fundada en diciembre de 2024 por la fintech Ant Group.",
+"La empresa centra su actividad en el desarrollo de inteligencia general para robots y en la construcción de un ecosistema abierto junto a socios del sector. Los fondos obtenidos se destinarán principalmente al desarrollo de sus modelos fundacionales de IA encarnada y a acelerar su despliegue comercial.",
+"La operación sitúa a Robbyant entre las startups de robótica e inteligencia artificial que han captado mayor volumen de capital en una ronda inicial en el mercado chino, en un contexto de interés creciente por la aplicación de modelos de IA a la robótica física."
+],
+"meta": "Robbyant, startup china de robótica fundada por Ant Group, cierra su primera ronda con 840 millones de dólares y una valoración superior a 20.000 millones de yuanes.",
+"etiquetas": [
+"Robbyant",
+"Ant Group",
+"robótica",
+"inteligencia artificial",
+"financiación",
+"startups"
+],
+"img": "https://s.tradingview.com/static/images/illustrations/news-story.jpg",
+"fuente": "TradingView",
+"fuente_url": "https://es.tradingview.com/news/seekingalpha:3f6ac4535094b:0-ant-group-backed-robbyant-raises-840m-in-maiden-funding-round/?mobileapp_new=true",
+"fuente_titulo": "Ant Group-backed Robbyant raises $840M in maiden funding round",
+"when": "2026-12-29T11:35:49+00:00",
+"claves": [
+"Robbyant, startup china de robótica fundada por Ant Group, levanta 840 millones de dólares en su primera ronda.",
+"La ronda de Robbyant atrae a más de 20 inversores estratégicos y financieros, según Reuters.",
+"Lens Technology, Legend Capital, Primavera Capital Group y Cathay Capital participan en la financiación de Robbyant.",
+"Robbyant alcanza una valoración superior a 20.000 millones de yuanes tras la ronda."
+],
+"preguntas": [
+{
+"p": "¿Quién fundó Robbyant y cuándo?",
+"r": "Robbyant fue fundada en diciembre de 2024 por la fintech Ant Group."
+},
+{
+"p": "¿A qué se destinará el dinero de la ronda?",
+"r": "Los fondos se usarán principalmente para desarrollar modelos fundacionales de IA encarnada y acelerar su despliegue comercial."
+},
+{
+"p": "¿Qué valoración alcanza Robbyant tras la financiación?",
+"r": "La compañía supera los 20.000 millones de yuanes de valoración tras la ronda, según Reuters."
+}
+],
+"publicado": "2026-12-29T22:03:34+00:00"
 }
 ]
