@@ -37,13 +37,14 @@ a{color:inherit}
 
 <section id="vLogin" class="login hide">
   <div class="card"><h2>Entrar</h2>
-  <p class="meta">Escribe tu correo autorizado y te enviaremos un enlace para entrar. Sin contraseñas.</p>
-  <form id="fLogin"><label for="em">Correo</label><input id="em" type="email" autocomplete="email" required>
-  <button class="btn" type="submit">Enviarme el enlace</button><p class="msg" id="mLogin" role="status"></p></form></div>
+  <form id="fLogin"><label for="em">Correo</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Entrar</button><p class="msg" id="mLogin" role="status"></p></form>
+  <p class="meta" style="margin-top:18px">¿Primera vez o has olvidado la contraseña? <button class="btn sec" id="bEnlace" type="button" style="margin:6px 0 0;padding:6px 12px">Enviarme un enlace al correo</button></p></div>
 </section>
 
 <div id="vApp" class="hide">
-<nav role="tablist"><button role="tab" data-t="stats" aria-selected="true">Estadísticas</button><button role="tab" data-t="nueva">Nueva noticia</button><button role="tab" data-t="mias">Noticias propias</button><button role="tab" id="salir" style="margin-left:auto">Salir</button></nav>
+<nav role="tablist"><button role="tab" data-t="stats" aria-selected="true">Estadísticas</button><button role="tab" data-t="nueva">Nueva noticia</button><button role="tab" data-t="mias">Noticias propias</button><button role="tab" data-t="cuenta">Contraseña</button><button role="tab" id="salir" style="margin-left:auto">Salir</button></nav>
 <main>
 <section id="t-stats">
   <p><select id="dias" style="width:auto"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Último año</option></select></p>
@@ -82,6 +83,15 @@ a{color:inherit}
   <p class="meta">La noticia aparece en la web en unos 15-20 minutos (la web se reconstruye sola) y entra en el sitemap para Google.</p>
 </div></section>
 
+<section id="t-cuenta" class="hide"><div class="card" style="max-width:480px">
+  <h2 id="hClave">Cambiar contraseña</h2>
+  <p class="meta" id="pClave"></p>
+  <form id="fClave"><input type="email" autocomplete="username" id="emC" class="hide" readonly>
+  <label for="pw1">Nueva contraseña <small>(mínimo 10 caracteres)</small></label><input id="pw1" type="password" autocomplete="new-password" minlength="10" required>
+  <label for="pw2">Repítela</label><input id="pw2" type="password" autocomplete="new-password" minlength="10" required>
+  <button class="btn" type="submit">Guardar contraseña</button><p class="msg" id="mClave" role="status"></p></form>
+</div></section>
+
 <section id="t-mias" class="hide"><div class="card"><h2>Noticias escritas en el panel</h2><ul class="list" id="lMias"></ul></div></section>
 </main></div>
 
@@ -95,16 +105,28 @@ async function inicio(){
   const y=await api('yo');
   if(!y.ok){$('#vLogin').classList.remove('hide');
     if(location.search.includes('caducado'))$('#mLogin').textContent='El enlace ha caducado o ya se usó. Pide otro.';return}
-  $('#who').textContent=y.email;$('#vApp').classList.remove('hide');stats();
+  $('#who').textContent=y.email;$('#emC').value=y.email;$('#vApp').classList.remove('hide');
+  if(!y.tieneClave){$('#hClave').textContent='Crea tu contraseña';$('#pClave').textContent='Así podrás entrar cuando quieras con tu correo y contraseña, sin esperar al enlace.';tab('cuenta')}
+  else stats();
 }
-$('#fLogin').onsubmit=async e=>{e.preventDefault();$('#mLogin').textContent='Enviando...';
-  await api('login',{method:'POST',body:JSON.stringify({email:$('#em').value})});
-  $('#mLogin').textContent='Si ese correo tiene acceso, te acaba de llegar un enlace (mira también en spam).'};
+$('#fLogin').onsubmit=async e=>{e.preventDefault();const m=$('#mLogin');m.className='msg';m.textContent='Entrando...';
+  const r=await api('login',{method:'POST',body:JSON.stringify({email:$('#em').value,clave:$('#pw').value})});
+  if(r.ok)location.replace('/admin/');else{m.className='msg err';m.textContent=r.error||'No se pudo entrar.'}};
+$('#bEnlace').onclick=async()=>{const m=$('#mLogin');m.className='msg';
+  if(!$('#em').checkValidity()){m.className='msg err';m.textContent='Escribe primero tu correo.';return}
+  m.textContent='Enviando...';await api('enlace',{method:'POST',body:JSON.stringify({email:$('#em').value})});
+  m.textContent='Si ese correo tiene acceso, te acaba de llegar un enlace (mira también en spam). Al entrar podrás crear tu contraseña.'};
+$('#fClave').onsubmit=async e=>{e.preventDefault();const m=$('#mClave');m.className='msg';
+  if($('#pw1').value!==$('#pw2').value){m.className='msg err';m.textContent='Las contraseñas no coinciden.';return}
+  const r=await api('clave',{method:'POST',body:JSON.stringify({clave:$('#pw1').value})});
+  if(r.ok){m.textContent='Contraseña guardada. Ya puedes entrar con ella cuando quieras.';e.target.reset();$('#hClave').textContent='Cambiar contraseña';$('#pClave').textContent=''}
+  else{m.className='msg err';m.textContent=r.error||'No se pudo guardar.'}};
 
-for(const b of document.querySelectorAll('nav [data-t]'))b.onclick=()=>{
-  for(const x of document.querySelectorAll('nav [data-t]'))x.setAttribute('aria-selected',x===b);
-  for(const s of ['stats','nueva','mias'])$('#t-'+s).classList.toggle('hide',s!==b.dataset.t);
-  if(b.dataset.t==='stats')stats();if(b.dataset.t==='mias')mias()};
+function tab(t){
+  for(const x of document.querySelectorAll('nav [data-t]'))x.setAttribute('aria-selected',x.dataset.t===t);
+  for(const s of ['stats','nueva','mias','cuenta'])$('#t-'+s).classList.toggle('hide',s!==t);
+  if(t==='stats')stats();if(t==='mias')mias()}
+for(const b of document.querySelectorAll('nav [data-t]'))b.onclick=()=>tab(b.dataset.t);
 $('#salir').onclick=async()=>{await api('salir',{method:'POST'});location.href='/admin/'};
 $('#dias').onchange=stats;
 

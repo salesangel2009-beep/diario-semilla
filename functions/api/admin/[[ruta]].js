@@ -1,5 +1,7 @@
 // API del panel: /api/admin/<ruta>
-//   POST login {email}       -> manda el enlace mágico (solo a correos de ADMINS)
+//   POST login {email,clave} -> entra con contraseña
+//   POST enlace {email}      -> manda el enlace mágico (primera vez / contraseña olvidada)
+//   POST clave {clave}       -> crea o cambia la contraseña (con sesión)
 //   GET  entrar?t=           -> abre sesión y vuelve a /admin/
 //   POST salir               -> cierra sesión
 //   GET  yo                  -> {email}
@@ -7,7 +9,8 @@
 //   GET  noticias            -> noticias hechas a mano
 //   POST noticias {...}      -> crea una noticia
 //   DELETE noticias?slug=    -> la retira
-import { json, admins, db, usuario, exigir, pedirEnlace, abrirSesion, cerrarSesion, slugify, hoy } from "../../../lib/admin.js";
+import { json, admins, db, usuario, exigir, pedirEnlace, abrirSesion, crearSesion, cerrarSesion, slugify, hoy,
+  guardarClave, tieneClave, comprobarClave, intentos } from "../../../lib/admin.js";
 import { BASE } from "../../../lib/newsletter.js";
 
 export async function onRequest({ request, env, params }) {
@@ -16,6 +19,16 @@ export async function onRequest({ request, env, params }) {
   const m = request.method;
   try {
     if (ruta === "login" && m === "POST") {
+      const { email, clave } = await request.json().catch(() => ({}));
+      const e = String(email || "").trim().toLowerCase(), c = String(clave || "");
+      const mal = json({ ok: false, error: "Correo o contraseña incorrectos." }, 401);
+      if (!admins(env).includes(e) || !c) return mal;
+      if ((await intentos(env, e, false)) >= 8) return json({ ok: false, error: "Demasiados intentos. Espera 15 minutos o entra con un enlace al correo." }, 429);
+      if (!(await comprobarClave(env, e, c))) { await intentos(env, e, true); return mal; }
+      await env.NEWSLETTER.delete("intentos:" + e);
+      return json({ ok: true }, 200, { "set-cookie": await crearSesion(env, e) });
+    }
+    if (ruta === "enlace" && m === "POST") {
       const { email } = await request.json().catch(() => ({}));
       const e = String(email || "").trim().toLowerCase();
       if (admins(env).includes(e)) await pedirEnlace(env, e);
@@ -32,11 +45,21 @@ export async function onRequest({ request, env, params }) {
     }
     if (ruta === "yo") {
       const email = await usuario(request, env);
-      return json({ ok: !!email, email });
+      return json({ ok: !!email, email, tieneClave: email ? await tieneClave(env, email) : false });
     }
 
     const { email, error } = await exigir(request, env);
     if (error) return error;
+
+    if (ruta === "clave" && m === "POST") {
+      const { clave } = await request.json().catch(() => ({}));
+      const c = String(clave || "");
+      if (c.length < 10) return json({ ok: false, error: "La contraseña debe tener al menos 10 caracteres." }, 400);
+      if (c.length > 200) return json({ ok: false, error: "Contraseña demasiado larga." }, 400);
+      await guardarClave(env, email, c);
+      return json({ ok: true });
+    }
+
     const D = await db(env);
 
     if (ruta === "stats" && m === "GET") {
