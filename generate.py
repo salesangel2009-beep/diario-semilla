@@ -746,6 +746,7 @@ else if(q.has('error')){h.textContent='Enlace no válido';m.textContent='El enla
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     if SITE.get("indexnow_key"):
         write(f"{SITE['indexnow_key']}.txt", SITE["indexnow_key"])
+    write(".well-known/atproto-did", "did:plc:qe7ds4pctyooygwo72zb3nqr")  # Bluesky: @diariosemilla.es
     write("admin/index.html", (ROOT / "admin.html").read_text(encoding="utf-8"))
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/news-sitemap.xml\n")
     rss = "".join(f"<item><title>{E(a['t'])}</title><link>{URL}{E(a['u'])}</link><guid>{URL}{E(a['u'])}</guid>"
