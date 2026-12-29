@@ -33,6 +33,8 @@ Reglas:
 - Cuerpo de 4 a 7 párrafos (unas 300-450 palabras), con contexto útil que esté en la fuente.
 - meta_descripcion de 140-158 caracteres para Google.
 - slug: 4-9 palabras en minúsculas sin tildes separadas por guiones.
+- claves: 3 o 4 frases cortas (máximo 22 palabras cada una) con los datos esenciales: quién, qué, cuánto, dónde y cuándo. Cada clave debe entenderse sola, con nombres propios y cifras concretas, sin pronombres que remitan a otra frase.
+- preguntas: 2 o 3 preguntas que se haría un lector sobre la noticia, cada una con una respuesta de 1-2 frases basada solo en la fuente. Formato: [{"p": "¿...?", "r": "..."}].
 - relevante = false si la noticia no trata de startups, emprendimiento, inversión en empresas emergentes, innovación empresarial o jóvenes emprendedores; en ese caso rellena el resto con texto vacío."""
 
 SCHEMA = {
@@ -45,8 +47,11 @@ SCHEMA = {
         "meta_descripcion": {"type": "string"},
         "slug": {"type": "string"},
         "etiquetas": {"type": "array", "items": {"type": "string"}},
+        "claves": {"type": "array", "items": {"type": "string"}},
+        "preguntas": {"type": "array", "items": {"type": "object", "properties": {"p": {"type": "string"}, "r": {"type": "string"}},
+                                                 "required": ["p", "r"], "additionalProperties": False}},
     },
-    "required": ["relevante", "titulo", "entradilla", "cuerpo", "meta_descripcion", "slug", "etiquetas"],
+    "required": ["relevante", "titulo", "entradilla", "cuerpo", "meta_descripcion", "slug", "etiquetas", "claves", "preguntas"],
     "additionalProperties": False,
 }
 
@@ -85,7 +90,8 @@ DS_FORMAT = """
 
 Responde SOLO con un objeto JSON con estas claves:
 {"relevante": true, "titulo": "...", "entradilla": "...", "cuerpo": ["párrafo 1", "párrafo 2", "..."],
- "meta_descripcion": "...", "slug": "palabras-separadas-por-guiones", "etiquetas": ["...", "..."]}"""
+ "meta_descripcion": "...", "slug": "palabras-separadas-por-guiones", "etiquetas": ["...", "..."],
+ "claves": ["...", "...", "..."], "preguntas": [{"p": "¿...?", "r": "..."}, {"p": "¿...?", "r": "..."}]}"""
 
 
 def write_one_deepseek(item, text):
@@ -108,7 +114,7 @@ def write_one_deepseek(item, text):
         return None
     out = json.loads(choice["message"]["content"])
     for k, v in (("relevante", False), ("titulo", ""), ("entradilla", ""), ("cuerpo", []),
-                 ("meta_descripcion", ""), ("slug", ""), ("etiquetas", [])):
+                 ("meta_descripcion", ""), ("slug", ""), ("etiquetas", []), ("claves", []), ("preguntas", [])):
         out.setdefault(k, v)
     return out
 
@@ -216,10 +222,60 @@ def run(store):
             "cuerpo": [p.strip() for p in out["cuerpo"] if p.strip()], "meta": out["meta_descripcion"].strip(),
             "etiquetas": out["etiquetas"][:6], "img": item.get("img"), "fuente": item["m"], "fuente_url": item["u"],
             "fuente_titulo": item["t"], "when": item["when"],
+            "claves": limpia_claves(out.get("claves")), "preguntas": limpia_preguntas(out.get("preguntas")),
             "publicado": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         })
         written += 1
         print(f"    + {out['titulo'][:80]}")
+    if use_ds:
+        completar(arts)
     save(arts)
     print(f"  Redacción: {written} artículos nuevos, {len(arts)} en total")
     return arts
+
+
+def limpia_claves(v):
+    return [str(x).strip() for x in (v or []) if str(x).strip()][:4]
+
+
+def limpia_preguntas(v):
+    out = []
+    for q in v or []:
+        if isinstance(q, dict) and str(q.get("p", "")).strip() and str(q.get("r", "")).strip():
+            out.append({"p": str(q["p"]).strip(), "r": str(q["r"]).strip()})
+    return out[:3]
+
+
+COMPLETAR = """Eres editor de Diario Semilla. Recibes una noticia ya publicada por el diario.
+Devuelve SOLO un objeto JSON {"claves": [...], "preguntas": [{"p": "¿...?", "r": "..."}]} con:
+- claves: 3 o 4 frases cortas (máximo 22 palabras) con los datos esenciales (quién, qué, cuánto, dónde, cuándo). Cada una se entiende sola, con nombres propios y cifras.
+- preguntas: 2 o 3 preguntas de un lector con respuesta de 1-2 frases.
+Usa solo información que esté en la noticia. No inventes nada."""
+
+
+def completar(arts, maximo=25):
+    """Añade claves y preguntas a las noticias antiguas que no las tienen (DeepSeek, muy barato)."""
+    hechas = 0
+    for a in arts:
+        if hechas >= maximo:
+            break
+        if a.get("claves") or a.get("manual"):
+            continue
+        texto = f"Titular: {a['titulo']}\nEntradilla: {a['entradilla']}\n\n" + "\n\n".join(a["cuerpo"])
+        body = json.dumps({
+            "model": os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"),
+            "messages": [{"role": "system", "content": COMPLETAR}, {"role": "user", "content": texto}],
+            "response_format": {"type": "json_object"}, "max_tokens": 1200, "temperature": 0.3,
+        }).encode()
+        req = urllib.request.Request("https://api.deepseek.com/chat/completions", data=body, headers={
+            "Content-Type": "application/json", "Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"]})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                out = json.loads(json.loads(r.read())["choices"][0]["message"]["content"])
+        except Exception as e:
+            print(f"    ! claves {a['slug'][:40]}: {type(e).__name__}")
+            break
+        a["claves"], a["preguntas"] = limpia_claves(out.get("claves")), limpia_preguntas(out.get("preguntas"))
+        hechas += 1
+    if hechas:
+        print(f"  Claves añadidas a {hechas} noticias antiguas")

@@ -280,7 +280,7 @@ aside li .pic{flex:0 0 92px;aspect-ratio:1}aside li a:not(:has(.pic)){padding-le
 aside ul{list-style:none;margin:0;padding:0}
 footer{border-top:3px solid var(--ink);padding:20px 0 40px;font:14px 'Libre Franklin',Arial,sans-serif;color:var(--mut)}
 footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}footer nav a{padding:10px 0;color:var(--ink)}
-.story .body p{font-size:19px;line-height:1.65;max-width:68ch}.dek{font:italic 21px/1.45 Georgia,serif;margin:6px 0 12px;max-width:62ch}.fig{margin:20px 0}.fig figcaption{margin-top:6px}.src{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;margin:28px 0 12px;font:15px/1.5 'Libre Franklin',Arial,sans-serif;max-width:68ch}.src a{text-decoration:underline}
+.story .body p{font-size:19px;line-height:1.65;max-width:68ch}.dek{font:italic 21px/1.45 Georgia,serif;margin:6px 0 12px;max-width:62ch}.fig{margin:20px 0}.fig figcaption{margin-top:6px}.src{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0;margin:28px 0 12px;font:15px/1.5 'Libre Franklin',Arial,sans-serif;max-width:68ch}.src a{text-decoration:underline}.claves{border:2px solid var(--ink);padding:14px 18px;margin:18px 0 22px;max-width:68ch}.claves h2,.faq h2{font:700 13px/1 'Libre Franklin',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}.claves ul{margin:0;padding-left:20px}.claves li{font:16px/1.5 'Libre Franklin',Arial,sans-serif;margin:4px 0}.faq{max-width:68ch;margin:26px 0}.faq h3{font:700 18px/1.35 Georgia,serif;margin:14px 0 4px}.faq p{margin:0;font-size:17px;line-height:1.55}
 .nl{border:3px solid var(--ink);padding:18px;margin:0 0 32px}.nl h2{font:700 22px/1.15 'Playfair Display',Georgia,serif;margin:0 0 6px;border:0;padding:0;text-transform:none;letter-spacing:0}
 .nl p{margin:0 0 10px;font-size:15px}.nlf{display:flex;flex-wrap:wrap;gap:8px}.nlf input[type=email]{flex:1 1 180px;font:16px Georgia,serif;padding:10px 12px;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
 .nlf button{font:600 15px 'Libre Franklin',Arial,sans-serif;background:var(--ink);color:var(--bg);border:0;padding:0 18px;min-height:44px;cursor:pointer}
@@ -460,6 +460,10 @@ def article_page(day, a, items):
           "keywords": ", ".join(art.get("etiquetas", []))}
     if art.get("fuente_url"):
         ld["isBasedOn"] = art["fuente_url"]
+    if art.get("claves"):
+        ld["abstract"] = " ".join(art["claves"])
+    ld["speakable"] = {"@type": "SpeakableSpecification", "cssSelector": [".dek", ".claves"]}
+    ld["isAccessibleForFree"] = True
     if art.get("img"):
         ld["image"] = [art["img"]]
     sec = a["temas"][0] if a["temas"] else ""
@@ -473,6 +477,10 @@ def article_page(day, a, items):
                f'referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></div>'
                f'<figcaption class="meta">Imagen: {E(art.get("fuente") or NOMBRE)}</figcaption></figure>')
     body = "".join(f"<p>{E(p)}</p>" for p in art["cuerpo"])
+    claves_html = ('<section class="claves" aria-label="Claves de la noticia"><h2>Claves</h2><ul>'
+                   + "".join(f"<li>{E(c)}</li>" for c in art["claves"]) + "</ul></section>") if art.get("claves") else ""
+    faq_html = ('<section class="faq"><h2>Preguntas y respuestas</h2>'
+                + "".join(f'<h3>{E(q["p"])}</h3><p>{E(q["r"])}</p>' for q in art["preguntas"]) + "</section>") if art.get("preguntas") else ""
     from articles import slugify as _sl
     tags = " · ".join(f'<a href="/tema/{_sl(t)}/" style="text-decoration:underline">{E(t)}</a>' for t in art.get("etiquetas", []))
     tags_html = f'<p class="meta">Temas: {tags}</p>' if tags else ""
@@ -508,7 +516,7 @@ def article_page(day, a, items):
     return (top + masthead(day)
             + f'<div class="w"><main><article class="story"><p class="kick">{E(kicker(a))}</p>'
             + f'<h1 class="sec">{E(art["titulo"])}</h1><p class="dek">{E(art["entradilla"])}</p>'
-            + f'<p class="meta">{E(art.get("firma") or "Redacción " + NOMBRE)} · {when_txt(a)}</p>{fig}<div class="body">{body}</div>{share_html}'
+            + f'<p class="meta">{E(art.get("firma") or "Redacción " + NOMBRE)} · {when_txt(a)}</p>{fig}{claves_html}<div class="body">{body}</div>{faq_html}{share_html}'
             + (f'<div class="src"><b>Fuente:</b> esta noticia se ha elaborado a partir de la información publicada por {E(art["fuente"])}. '
                + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
                + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
@@ -752,7 +760,26 @@ else if(q.has('error')){h.textContent='Enlace no válido';m.textContent='El enla
         write(f"{SITE['indexnow_key']}.txt", SITE["indexnow_key"])
     write(".well-known/atproto-did", "did:plc:qe7ds4pctyooygwo72zb3nqr")  # Bluesky: @diariosemilla.es
     write("admin/index.html", (ROOT / "admin.html").read_text(encoding="utf-8"))
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/news-sitemap.xml\n")
+    ia = "".join(f"User-agent: {b}\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\n" for b in ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'DuckAssistBot', 'MistralAI-User'])
+    write("robots.txt", f"# Diario Semilla: buscadores y asistentes de IA son bienvenidos. Resumen para IA: {URL}/llms.txt\n\n"
+          + ia + f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/news-sitemap.xml\n")
+    # llms.txt: guía en Markdown para asistentes de IA (ChatGPT, Claude, Perplexity...)
+    ll = [f"# {NOMBRE}", "", f"> {SITE.get('lema', '')}. Diario digital en español sobre startups, rondas de financiación, "
+          "inteligencia artificial y emprendimiento joven, con noticias nuevas cada día.", "",
+          "Cada noticia indica su fecha de publicación y enlaza la fuente original en la que se basa. "
+          "Las noticias empiezan con un recuadro de «Claves» y muchas terminan con preguntas y respuestas.", "",
+          "## Secciones", ""] + [f"- [{t}]({URL}/{sl}/): {intro}" for sl, t, intro, _ in TEMAS] + [
+          f"- [Guías para emprender]({URL}/guias/): explicaciones prácticas sobre cómo crear y financiar una startup.",
+          f"- [Archivo por días]({URL}/archivo/)", f"- [Quiénes somos]({URL}/quienes-somos/)",
+          f"- [Política editorial]({URL}/politica-editorial/)", "", "## Guías", ""]
+    ll += [f"- [{g['titulo']}]({URL}/guias/{g['slug']}/)" for g in load_guias()]
+    ll += ["", "## Últimas noticias", ""]
+    for a in items[:80]:
+        art = a["art"]
+        res = " ".join(art.get("claves") or []) or art["entradilla"]
+        ll.append(f"- [{art['titulo']}]({URL}{a['u']}) ({a['when'][:10]}): {res}")
+    ll += ["", "## Más", "", f"- [Sitemap]({URL}/sitemap.xml)", f"- [RSS]({URL}/feed.xml)", f"- Contacto: {SITE.get('contacto', '')}"]
+    write("llms.txt", "\n".join(ll) + "\n")
     rss = "".join(f"<item><title>{E(a['t'])}</title><link>{URL}{E(a['u'])}</link><guid>{URL}{E(a['u'])}</guid>"
                   f"<pubDate>{email.utils.format_datetime(d_of(a))}</pubDate><description>{E(a['s'])}</description></item>" for a in store[:50])
     write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{E(NOMBRE)}</title><link>{URL}/</link>'
