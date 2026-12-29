@@ -1,5 +1,44 @@
 [
 {
+"t": "Seguros SURA es reconocida como Empresa Destacada 2026 por EdEm UDD por su trabajo con emprendedores",
+"u": "https://www.diariosustentable.com/2026/12/seguros-sura-es-reconocida-como-empresa-destacada-2026-por-edem-udd-por-su-trabajo-con-emprendedores/",
+"s": "",
+"m": "Diario Sustentable",
+"img": "https://www.diariosustentable.com/wp-content/uploads/2026/12/seguros-sura-empresa-destacada-edem-udd-2026.jpg",
+"when": "2026-12-29T20:01:35+00:00",
+"id": "1f53604d0c",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Xponential Córdoba cerró su programa de incubación con un Demo Day que conectó startups, inversores y referentes del ecosistema tecnológico",
+"u": "https://cordoba.gob.ar/cierre-xponential-cordoba-2026/",
+"s": "",
+"m": "Municipalidad de Córdoba.",
+"img": "https://cordoba.gob.ar/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-23-at-15.09.02-e1798488894566.jpeg",
+"when": "2026-12-29T19:52:40+00:00",
+"id": "180963d45e",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Future Ventures, fondo de Jurvetson, cierra US$275M",
+"u": "https://ecosistemastartup.com/future-ventures-fondo-de-jurvetson-cierra-us275m/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/future-ventures-fondo-275m-1200x675.jpg",
+"when": "2026-12-29T19:51:28+00:00",
+"id": "e149e1afd8",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
 "t": "Stone: sindicato pide suspender unos 35 despidos en Brasil",
 "u": "https://ecosistemastartup.com/stone-sindicato-pide-suspender-unos-35-despidos-en-brasil/",
 "s": "",
@@ -11,7 +50,8 @@
 "img_tried": true,
 "temas": [
 "internacional"
-]
+],
+"skip": true
 },
 {
 "t": "Las principales apuestas de Nvidia en startups de IA desde 2023: inversión y crecimiento",
@@ -26,7 +66,8 @@
 "temas": [
 "rondas",
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Nvidia: 139 inversiones en startups de IA en 2026",
@@ -41,7 +82,8 @@
 "temas": [
 "rondas",
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Del Parque de Innovación al mundo: las historias detrás del boom emprendedor porteño",
@@ -53,7 +95,8 @@
 "id": "12473f8aea",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Galicia: 5 millones en ayudas de IA para la industria",
@@ -68,7 +111,8 @@
 "temas": [
 "rondas",
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "CMF Modifica El Compendio Normativo De Bolsas E Intermediarios",
@@ -80,7 +124,8 @@
 "id": "3f9797d3fb",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Más de 120 mayores se unen durante las Navidades a través del dibujo",
@@ -92,7 +137,8 @@
 "id": "718f909bba",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Fomentar que los jóvenes emprendedores sean pioneros en la transformación digital.",
@@ -106,7 +152,8 @@
 "img_tried": true,
 "temas": [
 "emprendimiento-joven"
-]
+],
+"skip": true
 },
 {
 "t": "IGAPE abre 1 millón € en ayudas para comprar innovación",
@@ -118,7 +165,8 @@
 "id": "05b466fba3",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Bimbo conecta a startups mexicanas con la industria alimentaria",
@@ -130,7 +178,8 @@
 "id": "c4a0752c86",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "SoftBank cae 52% en 2026: su apuesta por la IA en duda",
@@ -144,7 +193,8 @@
 "img_tried": true,
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "No pierda oportunidades de inversión debido a retrasos por parte de las agencias gubernamentales.",
@@ -171,7 +221,8 @@
 "id": "38838a920d",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Indra Group’s IndraMind to acquire Madrid-based Graphext’s tech assets to expand its agentic AI capabilities",
@@ -293,7 +344,8 @@
 "id": "ee412cfe99",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "Telara Pharma capta 558.357 euros para avanzar en el desarrollo de un tratamiento contra el glaucoma",
@@ -358,7 +410,8 @@
 "id": "ac4ef5c169",
 "gn_tried": true,
 "img_tried": true,
-"temas": []
+"temas": [],
+"skip": true
 },
 {
 "t": "StartCo 2027: startups pagan $2M antes del 31 dic",
@@ -464,7 +517,8 @@
 "img_tried": true,
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Big Startup IPOs in 2026: SpaceX, Anthropic Lead Record-Breaking Listings",
@@ -478,7 +532,8 @@
 "img_tried": true,
 "temas": [
 "inteligencia-artificial"
-]
+],
+"skip": true
 },
 {
 "t": "Dos rondas para cerrar el año: Telara Pharma y Glow White",
@@ -713,6 +768,19 @@
 "img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/madrid-venture-client-hub-startups-1200x675.jpg",
 "when": "2026-12-28T18:09:43+00:00",
 "id": "876a0833b5",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Tencent concentra el 86% de las ventas de Enflame",
+"u": "https://ecosistemastartup.com/tencent-concentra-el-86-de-las-ventas-de-enflame/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2026/12/tencent-enflame-dependencia-chips-ia-1200x675.jpg",
+"when": "2026-12-28T16:27:24+00:00",
+"id": "a9fd70f50b",
 "gn_tried": true,
 "img_tried": true,
 "temas": [],
