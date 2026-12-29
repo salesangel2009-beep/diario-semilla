@@ -80,8 +80,8 @@ def bluesky(n):
     auth = {"Authorization": "Bearer " + _bsky["jwt"]}
     embed = {"$type": "app.bsky.embed.external",
              "external": {"uri": n["url"], "title": n["titulo"][:300], "description": n["entradilla"][:1000]}}
-    if n.get("tarjeta"):
-        img = http(n["tarjeta"], raw=True)
+    if n.get("tarjeta_h") or n.get("tarjeta"):
+        img = http(n.get("tarjeta_h") or n["tarjeta"], raw=True)
         blob = http("https://bsky.social/xrpc/com.atproto.repo.uploadBlob", img, {**auth, "Content-Type": "image/jpeg"})
         embed["external"]["thumb"] = blob["blob"]
     texto = n["titulo"]

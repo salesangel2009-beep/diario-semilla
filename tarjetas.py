@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DIR = ROOT / "tarjetas"
 W, H, M = 1080, 1350, 80
-VERSION = "1"  # súbelo para regenerar todas
+VERSION = "2"  # súbelo para regenerar todas
 
 FUENTES = {
     "bold": ["/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf", "C:/Windows/Fonts/georgiab.ttf",
@@ -110,5 +110,31 @@ def tarjeta(art, seccion=""):
     t = "diariosemilla.es"
     d.text(((W - d.textlength(t, font=fp)) / 2, H - 110), t, font=fp, fill=ink)
     im.save(out, "JPEG", quality=88, optimize=True, progressive=True)
+    horizontal(art, seccion, fecha).save(DIR / f"{art['slug']}-h.jpg", "JPEG", quality=88, optimize=True, progressive=True)
     marca.write_text(VERSION)
     return out
+
+
+def horizontal(art, seccion, fecha):
+    """Versión 1200x630 para vistas previas de enlaces (Bluesky, Facebook, WhatsApp...)."""
+    from PIL import Image, ImageDraw
+    w, h, m = 1200, 630, 60
+    im = Image.new("RGB", (w, h), "white")
+    d = ImageDraw.Draw(im)
+    ink = (17, 17, 17)
+    f = _font("bold", 52)
+    d.text((m, 34), "Diario Semilla", font=f, fill=ink)
+    fs = _font("sans", 22)
+    t = f"{(seccion or 'Startups').upper()} · {fecha.upper()}"
+    d.text((w - m - d.textlength(t, font=fs), 56), t, font=fs, fill=ink)
+    d.line([(m, 112), (w - m, 112)], fill=ink, width=4)
+    d.line([(m, 120), (w - m, 120)], fill=ink, width=2)
+    ft, ls, size = _ajusta(d, art["titulo"], "bold", w - 2 * m, 380, 76, 40, 1.15)
+    y = 150 + (380 - len(ls) * int(size * 1.15)) // 2
+    for l in ls:
+        d.text((m, y), l, font=ft, fill=ink)
+        y += int(size * 1.15)
+    d.line([(m, h - 80), (w - m, h - 80)], fill=ink, width=2)
+    fp = _font("sans", 26)
+    d.text((m, h - 60), "diariosemilla.es", font=fp, fill=ink)
+    return im

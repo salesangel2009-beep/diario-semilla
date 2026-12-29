@@ -497,7 +497,7 @@ def article_page(day, a, items):
                   f'<button type="button" class="cp" data-u="{E(URL + path)}">Copiar enlace</button></div>')
     rel_html = ("<div class=\"rel\"><h2>Noticias relacionadas</h2><ul>"
                 + "".join(f'<li><a href="{E(x["u"])}">{E(x["t"])}</a></li>' for x in rel) + "</ul></div>") if rel else ""
-    tarj = ROOT / "tarjetas" / f"{art['slug']}.jpg"
+    tarj = ROOT / "tarjetas" / f"{art['slug']}-h.jpg"
     top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path,
                art.get("img") or (f"{URL}/tarjetas/{tarj.name}" if tarj.exists() else None), ld).replace(
         '<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
@@ -602,9 +602,13 @@ def main():
         if p:
             (OUT / "tarjetas").mkdir(parents=True, exist_ok=True)
             shutil.copyfile(p, OUT / "tarjetas" / p.name)
+            ph = p.with_name(p.stem + "-h.jpg")
+            if ph.exists():
+                shutil.copyfile(ph, OUT / "tarjetas" / ph.name)
         social.append({"slug": art["slug"], "titulo": art["titulo"], "entradilla": art["entradilla"],
                        "url": URL + a["u"], "etiquetas": art.get("etiquetas", []), "seccion": sec,
-                       "publicado": a["when"], "tarjeta": f"{URL}/tarjetas/{p.name}" if p else None})
+                       "publicado": a["when"], "tarjeta": f"{URL}/tarjetas/{p.name}" if p else None,
+                       "tarjeta_h": f"{URL}/tarjetas/{p.stem}-h.jpg" if p and p.with_name(p.stem + "-h.jpg").exists() else None})
     write("social.json", json.dumps(social, ensure_ascii=False))
 
     for a in items:
