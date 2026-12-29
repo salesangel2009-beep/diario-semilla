@@ -30,12 +30,14 @@ jobs:
         with:
           python-version: "3.12"
       - if: steps.mira.outputs.cambio == 'si'
+        run: pip install pillow && sudo apt-get install -y -qq fonts-liberation >/dev/null
+      - if: steps.mira.outputs.cambio == 'si'
         run: SOLO_WEB=1 TZ=Europe/Madrid python generate.py
       - if: steps.mira.outputs.cambio == 'si'
         run: |
           git config user.name "weblym-bot"
           git config user.email "weblym-bot@users.noreply.github.com"
-          git add docs data
+          git add docs data tarjetas
           git diff --cached --quiet || git commit -m "Noticias del panel $(TZ=Europe/Madrid date '+%F %H:%M')"
           git pull --rebase -X theirs -q || true
           git push

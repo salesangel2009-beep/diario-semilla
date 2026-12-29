@@ -497,7 +497,9 @@ def article_page(day, a, items):
                   f'<button type="button" class="cp" data-u="{E(URL + path)}">Copiar enlace</button></div>')
     rel_html = ("<div class=\"rel\"><h2>Noticias relacionadas</h2><ul>"
                 + "".join(f'<li><a href="{E(x["u"])}">{E(x["t"])}</a></li>' for x in rel) + "</ul></div>") if rel else ""
-    top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path, art.get("img"), ld).replace(
+    tarj = ROOT / "tarjetas" / f"{art['slug']}.jpg"
+    top = head(f"{art['titulo']} · {NOMBRE}", art["meta"], path,
+               art.get("img") or (f"{URL}/tarjetas/{tarj.name}" if tarj.exists() else None), ld).replace(
         '<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
     meta_art = (f'<meta property="article:published_time" content="{E(pub)}"><meta property="article:modified_time" content="{E(pub)}">'
                 f'<meta property="article:section" content="{E(kicker(a))}">'
@@ -585,8 +587,29 @@ def main():
     recent = [a for a in items if (now - d_of(a)).total_seconds() < FRONT_H * 3600][:24]
     if len(recent) < 8:
         recent = items[:24]
+    # tarjetas propias para redes + lista para el bot de redes sociales (social.py)
+    import tarjetas
+    nombres_t = {slug: t for slug, t, _, _ in TEMAS}
+    social = []
+    for a in items[:300]:
+        art = a["art"]
+        sec = nombres_t.get(a["temas"][0], "Startups") if a["temas"] else "Startups"
+        try:
+            p = tarjetas.tarjeta(art, sec)
+        except Exception as e:
+            print(f"  ! tarjeta {art['slug']}: {e}")
+            p = None
+        if p:
+            (OUT / "tarjetas").mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(p, OUT / "tarjetas" / p.name)
+        social.append({"slug": art["slug"], "titulo": art["titulo"], "entradilla": art["entradilla"],
+                       "url": URL + a["u"], "etiquetas": art.get("etiquetas", []), "seccion": sec,
+                       "publicado": a["when"], "tarjeta": f"{URL}/tarjetas/{p.name}" if p else None})
+    write("social.json", json.dumps(social, ensure_ascii=False))
+
     for a in items:
         write(a["u"].strip("/") + "/index.html", article_page(day, a, items))
+
 
     write("index.html", front(day, recent, store, "/"))
     by_day = {}
