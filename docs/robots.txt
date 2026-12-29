@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /api/
 Sitemap: https://diariosemilla.es/sitemap.xml
 Sitemap: https://diariosemilla.es/news-sitemap.xml

@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: edicion
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,6 +27,7 @@ jobs:
           git config user.email "weblym-bot@users.noreply.github.com"
           git add docs data
           git diff --cached --quiet || git commit -m "Edición $(TZ=Europe/Madrid date '+%F %H:%M')"
+          git pull --rebase -X theirs -q || true
           git push
       - run: sleep 150 && python indexnow.py   # espera al despliegue de Cloudflare y avisa a los buscadores
       - name: Enviar la newsletter (solo la edición de la mañana)

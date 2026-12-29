@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel · Diario Semilla</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff;--ink:#111;--mut:#666;--line:#d4d4d4;--soft:#f3f3f3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif}
+header{border-bottom:3px double var(--ink);padding:14px 20px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header h1{margin:0;font-size:28px}header .u{margin-left:auto;font:14px Arial,sans-serif;color:var(--mut)}
+nav{display:flex;gap:4px;padding:0 20px;border-bottom:1px solid var(--line);font:600 14px Arial,sans-serif}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;cursor:pointer;font:inherit;color:var(--mut)}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:24px 20px 60px}
+.card{border:1px solid var(--line);padding:18px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);padding:14px}.kpi b{display:block;font-size:30px;font-variant-numeric:tabular-nums}.kpi span{font:13px Arial,sans-serif;color:var(--mut)}
+h2{font-size:20px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font:14px Arial,sans-serif}td,th{padding:6px 4px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;width:60px}
+.bar{height:8px;background:var(--ink);display:block;margin-top:4px;min-width:2px}
+.days{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--ink);padding-top:10px}
+.days div{flex:1;background:var(--ink);min-height:1px;position:relative}
+.days div:hover{background:#555}
+.axis{display:flex;justify-content:space-between;font:12px Arial,sans-serif;color:var(--mut);margin-top:4px}
+label{display:block;font:600 13px Arial,sans-serif;margin:14px 0 4px}label small{font-weight:400;color:var(--mut)}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--ink);font:16px Georgia,serif;background:var(--bg);color:var(--ink)}
+textarea{min-height:260px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btn{background:var(--ink);color:var(--bg);border:0;padding:12px 20px;font:700 15px Arial,sans-serif;cursor:pointer;margin-top:16px}
+.btn.sec{background:none;color:var(--ink);border:1px solid var(--ink)}
+.msg{font:14px Arial,sans-serif;margin-top:10px}.err{color:#b00020}
+.login{max-width:420px;margin:60px auto}.hide{display:none}
+.list li{margin-bottom:10px}.meta{font:13px Arial,sans-serif;color:var(--mut)}
+a{color:inherit}
+</style></head><body>
+<header><h1>Diario Semilla · Panel</h1><span class="u" id="who"></span></header>
+
+<section id="vLogin" class="login hide">
+  <div class="card"><h2>Entrar</h2>
+  <p class="meta">Escribe tu correo autorizado y te enviaremos un enlace para entrar. Sin contraseñas.</p>
+  <form id="fLogin"><label for="em">Correo</label><input id="em" type="email" autocomplete="email" required>
+  <button class="btn" type="submit">Enviarme el enlace</button><p class="msg" id="mLogin" role="status"></p></form></div>
+</section>
+
+<div id="vApp" class="hide">
+<nav role="tablist"><button role="tab" data-t="stats" aria-selected="true">Estadísticas</button><button role="tab" data-t="nueva">Nueva noticia</button><button role="tab" data-t="mias">Noticias propias</button><button role="tab" id="salir" style="margin-left:auto">Salir</button></nav>
+<main>
+<section id="t-stats">
+  <p><select id="dias" style="width:auto"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Último año</option></select></p>
+  <div class="kpis">
+    <div class="kpi"><b id="kHoy">–</b><span>Visitas hoy</span></div>
+    <div class="kpi"><b id="kTot">–</b><span id="kTotL">Visitas en el periodo</span></div>
+    <div class="kpi"><b id="kSub">–</b><span>Suscriptores confirmados</span></div>
+    <div class="kpi"><b id="kPen">–</b><span>Pendientes de confirmar</span></div>
+  </div>
+  <div class="card"><h2>Visitas por día</h2><div class="days" id="gDias"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>
+  <div class="row">
+    <div class="card"><h2>Páginas más vistas</h2><table id="tPag"></table></div>
+    <div class="card"><h2>De dónde llegan</h2><table id="tRef"></table></div>
+  </div>
+  <p class="meta">Las visitas se cuentan sin cookies ni datos personales. Para búsquedas en Google, mira Search Console.</p>
+</section>
+
+<section id="t-nueva" class="hide"><div class="card">
+  <h2>Nueva noticia</h2>
+  <form id="fNueva">
+    <label for="titulo">Titular <small>(con las palabras que buscaría la gente)</small></label><input id="titulo" required maxlength="160">
+    <label for="entradilla">Entradilla <small>(1-2 frases que resumen la noticia)</small></label><input id="entradilla" required maxlength="400">
+    <label for="cuerpo">Texto <small>(separa los párrafos con una línea en blanco)</small></label><textarea id="cuerpo" required></textarea>
+    <div class="row">
+      <div><label for="etiquetas">Etiquetas <small>(separadas por comas)</small></label><input id="etiquetas" placeholder="startups, Salamanca, financiación"></div>
+      <div><label for="firma">Firma <small>(vacío = Redacción Diario Semilla)</small></label><input id="firma"></div>
+    </div>
+    <label for="img">Imagen <small>(enlace https a una foto que podáis usar, opcional)</small></label><input id="img" type="url" placeholder="https://...">
+    <div class="row">
+      <div><label for="fuente">Fuente <small>(opcional, si te basas en otro medio)</small></label><input id="fuente" placeholder="Nombre del medio"></div>
+      <div><label for="fuente_url">Enlace de la fuente</label><input id="fuente_url" type="url" placeholder="https://..."></div>
+    </div>
+    <button class="btn" type="submit">Publicar</button>
+    <p class="msg" id="mNueva" role="status"></p>
+  </form>
+  <p class="meta">La noticia aparece en la web en unos 15-20 minutos (la web se reconstruye sola) y entra en el sitemap para Google.</p>
+</div></section>
+
+<section id="t-mias" class="hide"><div class="card"><h2>Noticias escritas en el panel</h2><ul class="list" id="lMias"></ul></div></section>
+</main></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const api=(p,o={})=>fetch('/api/admin/'+p,{credentials:'same-origin',headers:{'content-type':'application/json'},...o}).then(r=>r.json());
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('es-ES');
+
+async function inicio(){
+  const y=await api('yo');
+  if(!y.ok){$('#vLogin').classList.remove('hide');
+    if(location.search.includes('caducado'))$('#mLogin').textContent='El enlace ha caducado o ya se usó. Pide otro.';return}
+  $('#who').textContent=y.email;$('#vApp').classList.remove('hide');stats();
+}
+$('#fLogin').onsubmit=async e=>{e.preventDefault();$('#mLogin').textContent='Enviando...';
+  await api('login',{method:'POST',body:JSON.stringify({email:$('#em').value})});
+  $('#mLogin').textContent='Si ese correo tiene acceso, te acaba de llegar un enlace (mira también en spam).'};
+
+for(const b of document.querySelectorAll('nav [data-t]'))b.onclick=()=>{
+  for(const x of document.querySelectorAll('nav [data-t]'))x.setAttribute('aria-selected',x===b);
+  for(const s of ['stats','nueva','mias'])$('#t-'+s).classList.toggle('hide',s!==b.dataset.t);
+  if(b.dataset.t==='stats')stats();if(b.dataset.t==='mias')mias()};
+$('#salir').onclick=async()=>{await api('salir',{method:'POST'});location.href='/admin/'};
+$('#dias').onchange=stats;
+
+async function stats(){
+  const d=await api('stats?dias='+$('#dias').value);if(!d.ok){alertBox(d.error);return}
+  const map=Object.fromEntries(d.porDia.map(x=>[x.day,x.n]));const days=[];
+  for(let i=d.dias-1;i>=0;i--){const k=new Date(Date.now()-i*864e5).toISOString().slice(0,10);days.push([k,map[k]||0])}
+  const tot=days.reduce((a,x)=>a+x[1],0),max=Math.max(1,...days.map(x=>x[1]));
+  $('#kHoy').textContent=fmt(d.hoy);$('#kTot').textContent=fmt(tot);$('#kTotL').textContent='Visitas en '+d.dias+' días';
+  $('#kSub').textContent=fmt(d.suscriptores.activos);$('#kPen').textContent=fmt(d.suscriptores.pendientes);
+  $('#gDias').innerHTML=days.map(([k,n])=>`<div style="height:${n/max*100}%" title="${k}: ${fmt(n)} visitas"></div>`).join('');
+  $('#ax0').textContent=days[0][0];$('#ax1').textContent=days[days.length-1][0];
+  const tab=(rows,key)=>{const m=Math.max(1,...rows.map(r=>r.n));return rows.length?rows.map(r=>`<tr><td>${key==='path'?`<a href="${esc(r.path)}" target="_blank">${esc(r.path)}</a>`:esc(r.host)}<span class="bar" style="width:${r.n/m*100}%"></span></td><td class="n">${fmt(r.n)}</td></tr>`).join(''):'<tr><td class="meta">Aún no hay datos</td></tr>'};
+  $('#tPag').innerHTML=tab(d.paginas,'path');$('#tRef').innerHTML=tab(d.refs,'host');
+}
+function alertBox(t){$('#t-stats').insertAdjacentHTML('afterbegin',`<p class="msg err">${esc(t)}</p>`)}
+
+$('#fNueva').onsubmit=async e=>{e.preventDefault();const m=$('#mNueva');m.className='msg';m.textContent='Publicando...';
+  const b={};for(const k of ['titulo','entradilla','cuerpo','etiquetas','firma','img','fuente','fuente_url'])b[k]=$('#'+k).value;
+  const r=await api('noticias',{method:'POST',body:JSON.stringify(b)});
+  if(r.ok){m.innerHTML=`Publicada. Estará en <a href="${esc(r.url)}" target="_blank">${esc(r.url)}</a> en unos 15-20 minutos.`;e.target.reset()}
+  else{m.className='msg err';m.textContent=r.error||'No se pudo publicar.'}};
+
+async function mias(){
+  const r=await api('noticias');const l=$('#lMias');
+  if(!r.ok){l.innerHTML=`<li class="err">${esc(r.error)}</li>`;return}
+  l.innerHTML=r.noticias.length?r.noticias.map(n=>`<li><a href="/noticias/${esc(n.slug)}/" target="_blank"><b>${esc(n.titulo)}</b></a><br><span class="meta">${esc(n.creado.slice(0,16).replace('T',' '))} · ${esc(n.autor)} · <button class="btn sec" style="margin:0;padding:2px 8px" data-del="${esc(n.slug)}">Retirar</button></span></li>`).join(''):'<li class="meta">Todavía no hay noticias escritas desde el panel.</li>';
+  for(const b of l.querySelectorAll('[data-del]'))b.onclick=async()=>{if(!confirm('¿Retirar esta noticia de la web?'))return;
+    await api('noticias?slug='+encodeURIComponent(b.dataset.del),{method:'DELETE'});mias()};
+}
+inicio();
+</script></body></html>

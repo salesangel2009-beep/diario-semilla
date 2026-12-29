@@ -81,4 +81,4 @@ const j=await r.json();m.textContent=j.ok?(j.ya?'Ya estabas suscrito. ¡Gracias!
 if(j.ok)f.reset()}catch(err){m.textContent='No se pudo conectar. Inténtalo de nuevo.'}b.disabled=false})}
 for(const c of document.querySelectorAll('.cp')){c.addEventListener('click',async()=>{const u=c.dataset.u;
 try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:document.title,url:u});return}
-await navigator.clipboard.writeText(u);c.textContent='¡Copiado!'}catch(e){}})}}</script></body></html>
+await navigator.clipboard.writeText(u);c.textContent='¡Copiado!'}catch(e){}})}}</script><script>try{navigator.sendBeacon('/api/v',JSON.stringify({p:location.pathname,r:document.referrer}))}catch(e){}</script></body></html>

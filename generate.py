@@ -348,7 +348,7 @@ def masthead(day, current=""):
 def footer(day):
     links = "".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)
     return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/noticias/">Todas las noticias</a><a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/quienes-somos/">Quiénes somos</a><a href="/politica-editorial/">Política editorial</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a>{f'<a href="mailto:{E(SITE["contacto"])}">Contacto</a>' if SITE.get("contacto") else ""}</nav>
-<p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}{NL_JS}</body></html>'''
+<p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}{NL_JS}<script>try{{navigator.sendBeacon('/api/v',JSON.stringify({{p:location.pathname,r:document.referrer}}))}}catch(e){{}}</script></body></html>'''
 
 
 def nl_box(origen=""):
@@ -437,7 +437,7 @@ def front(day, items, store, path, current="", h1=None, intro=None):
 def as_item(art):
     """Artículo propio -> formato de tarjeta."""
     a = {"t": art["titulo"], "u": f"/noticias/{art['slug']}/", "s": art["entradilla"], "img": art.get("img"),
-         "m": f"Con información de {art['fuente']}", "when": art.get("publicado") or art["when"], "art": art}
+         "m": f"Con información de {art['fuente']}" if art.get("fuente") else (art.get("firma") or f"Redacción {NOMBRE}"), "when": art.get("publicado") or art["when"], "art": art}
     a["temas"] = temas_de(a)
     return a
 
@@ -453,10 +453,13 @@ def article_page(day, a, items):
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": art["titulo"][:110],
           "description": art["meta"], "datePublished": pub, "dateModified": pub, "inLanguage": "es",
           "mainEntityOfPage": URL + path,
-          "author": {"@type": "Organization", "name": f"Redacción {NOMBRE}", "url": URL + "/"},
+          "author": ({"@type": "Person", "name": art["firma"]} if art.get("firma") else
+                     {"@type": "Organization", "name": f"Redacción {NOMBRE}", "url": URL + "/"}),
           "publisher": {"@type": "NewsMediaOrganization", "name": NOMBRE,
                         "logo": {"@type": "ImageObject", "url": URL + "/icon-512.png"}},
-          "isBasedOn": art["fuente_url"], "keywords": ", ".join(art.get("etiquetas", []))}
+          "keywords": ", ".join(art.get("etiquetas", []))}
+    if art.get("fuente_url"):
+        ld["isBasedOn"] = art["fuente_url"]
     if art.get("img"):
         ld["image"] = [art["img"]]
     sec = a["temas"][0] if a["temas"] else ""
@@ -468,7 +471,7 @@ def article_page(day, a, items):
     if art.get("img"):
         fig = (f'<figure class="fig"><div class="pic"><img src="{E(art["img"])}" alt="{E(art["titulo"])}" '
                f'referrerpolicy="no-referrer" onerror="this.closest(\'figure\').remove()"></div>'
-               f'<figcaption class="meta">Imagen: {E(art["fuente"])}</figcaption></figure>')
+               f'<figcaption class="meta">Imagen: {E(art.get("fuente") or NOMBRE)}</figcaption></figure>')
     body = "".join(f"<p>{E(p)}</p>" for p in art["cuerpo"])
     from articles import slugify as _sl
     tags = " · ".join(f'<a href="/tema/{_sl(t)}/" style="text-decoration:underline">{E(t)}</a>' for t in art.get("etiquetas", []))
@@ -503,11 +506,12 @@ def article_page(day, a, items):
     return (top + masthead(day)
             + f'<div class="w"><main><article class="story"><p class="kick">{E(kicker(a))}</p>'
             + f'<h1 class="sec">{E(art["titulo"])}</h1><p class="dek">{E(art["entradilla"])}</p>'
-            + f'<p class="meta">Redacción {E(NOMBRE)} · {when_txt(a)}</p>{fig}<div class="body">{body}</div>{share_html}'
-            + f'<div class="src"><b>Fuente:</b> esta noticia se ha elaborado a partir de la información publicada por {E(art["fuente"])}. '
-            + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
-            + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
-            + '</div>'
+            + f'<p class="meta">{E(art.get("firma") or "Redacción " + NOMBRE)} · {when_txt(a)}</p>{fig}<div class="body">{body}</div>{share_html}'
+            + (f'<div class="src"><b>Fuente:</b> esta noticia se ha elaborado a partir de la información publicada por {E(art["fuente"])}. '
+               + f'<a href="{E(art["fuente_url"])}" rel="noopener" target="_blank">Lee la noticia original en {E(art["fuente"])}</a>.'
+               + "".join(f' También: <a href="{E(u)}" rel="noopener" target="_blank">{E(n)}</a>.' for n, u in art.get("otras_fuentes", []))
+               + '</div>' if art.get("fuente_url") else
+               f'<div class="src">Noticia elaborada por la redacción de {E(NOMBRE)}.</div>')
             + f'{tags_html}{guide_html}{rel_html}{nl_box(path)}</article><aside>{side_list("Últimas noticias", latest)}{guias_box()}</aside></main></div>' + footer(day))
 
 
@@ -554,11 +558,26 @@ def main():
     day = dt.datetime.now().date()
     import shutil
     shutil.rmtree(OUT, ignore_errors=True)  # se regenera entera: así desaparecen páginas retiradas
-    print("Recogiendo noticias...")
-    store = collect(now)
     import articles
-    arts = articles.run(store)
+    if os.environ.get("SOLO_WEB"):  # reconstrucción rápida (noticias del panel): sin buscar ni redactar
+        print("Solo reconstruir la web")
+        store = json.loads(DATA.read_text(encoding="utf-8"))
+        arts = articles.load()
+    else:
+        print("Recogiendo noticias...")
+        store = collect(now)
+        arts = articles.run(store)
     DATA.write_text(json.dumps(store, ensure_ascii=False, indent=0), encoding="utf-8")
+    manual_f = ROOT / "data" / "manual.json"
+    try:
+        manual = json.loads(fetch(URL + "/api/manual").decode("utf-8"))
+        manual_f.write_text(json.dumps(manual, ensure_ascii=False, indent=0), encoding="utf-8")
+    except Exception as e:
+        print(f"  ! no se pudieron leer las noticias del panel: {e}")
+        manual = json.loads(manual_f.read_text(encoding="utf-8")) if manual_f.exists() else []
+    slugs_m = {m["slug"] for m in manual}
+    arts = [a for a in arts if a["slug"] not in slugs_m] + manual
+    print(f"  Noticias del panel: {len(manual)}")
     excl = [t.lower() for t in SITE.get("excluir", [])]
     visible = [x for x in arts if not any(t in json.dumps(x, ensure_ascii=False).lower() for t in excl)]
     items = sorted((as_item(x) for x in visible), key=lambda a: a["when"], reverse=True)
@@ -704,7 +723,8 @@ else if(q.has('error')){h.textContent='Enlace no válido';m.textContent='El enla
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     if SITE.get("indexnow_key"):
         write(f"{SITE['indexnow_key']}.txt", SITE["indexnow_key"])
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/news-sitemap.xml\n")
+    write("admin/index.html", (ROOT / "admin.html").read_text(encoding="utf-8"))
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nSitemap: {URL}/sitemap.xml\nSitemap: {URL}/news-sitemap.xml\n")
     rss = "".join(f"<item><title>{E(a['t'])}</title><link>{URL}{E(a['u'])}</link><guid>{URL}{E(a['u'])}</guid>"
                   f"<pubDate>{email.utils.format_datetime(d_of(a))}</pubDate><description>{E(a['s'])}</description></item>" for a in store[:50])
     write("feed.xml", f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{E(NOMBRE)}</title><link>{URL}/</link>'
