@@ -1,12 +1,1 @@
-{
-  "nombre": "Diario Semilla",
-  "lema": "Noticias de startups y emprendimiento de todo el mundo, cada mañana",
-  "url": "https://diariosemilla.es",
-  "responsable": "",
-  "contacto": "",
-  "domicilio": "",
-  "indexnow_key": "dcdd08f1cdede92aa2ce956f425240d2",
-  "excluir": [
-    "weblym"
-  ]
-}
+{"nombre": "Diario Semilla", "lema": "Noticias de startups y emprendimiento de todo el mundo, cada mañana", "url": "https://diariosemilla.es", "responsable": "", "contacto": "redaccion@diariosemilla.es", "domicilio": "", "indexnow_key": "dcdd08f1cdede92aa2ce956f425240d2", "excluir": ["weblym"]}

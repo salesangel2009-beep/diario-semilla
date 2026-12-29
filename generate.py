@@ -312,7 +312,7 @@ def head(title, desc, path, image=None, extra_ld=None, noindex=False):
     ld = [{"@context": "https://schema.org", "@type": "NewsMediaOrganization", "name": NOMBRE,
            "url": URL + "/", "logo": URL + "/icon-512.png", "inLanguage": "es",
            "publishingPrinciples": URL + "/politica-editorial/", "correctionsPolicy": URL + "/politica-editorial/#correcciones",
-           "ethicsPolicy": URL + "/politica-editorial/", "masthead": URL + "/quienes-somos/"},
+           "ethicsPolicy": URL + "/politica-editorial/", "masthead": URL + "/quienes-somos/", **({"email": SITE["contacto"], "contactPoint": {"@type": "ContactPoint", "contactType": "Redacción", "email": SITE["contacto"]}} if SITE.get("contacto") else {})},
           {"@context": "https://schema.org", "@type": "WebSite", "name": NOMBRE, "url": URL + "/", "inLanguage": "es"}]
     if extra_ld:
         ld.append(extra_ld)
@@ -347,7 +347,7 @@ def masthead(day, current=""):
 
 def footer(day):
     links = "".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)
-    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/noticias/">Todas las noticias</a><a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/quienes-somos/">Quiénes somos</a><a href="/politica-editorial/">Política editorial</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a></nav>
+    return f'''<footer><div class="w"><nav aria-label="Pie">{links}<a href="/noticias/">Todas las noticias</a><a href="/archivo/">Archivo</a><a href="/feed.xml">RSS</a><a href="/quienes-somos/">Quiénes somos</a><a href="/politica-editorial/">Política editorial</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a>{f'<a href="mailto:{E(SITE["contacto"])}">Contacto</a>' if SITE.get("contacto") else ""}</nav>
 <p>{E(NOMBRE)} publica cada día noticias de startups y emprendimiento. Cada noticia cita y enlaza el medio en el que se basa. Última actualización: {E(fecha_larga(day))}.</p></div></footer>{THEME_JS}{NL_JS}</body></html>'''
 
 
@@ -650,7 +650,7 @@ def main():
 <p>{E(NOMBRE)} es un diario digital dedicado a las startups y al emprendimiento. Cada día publicamos noticias sobre rondas de financiación, nuevas empresas, inteligencia artificial, ecosistemas emprendedores de España, Europa y Latinoamérica, y sobre jóvenes que montan su primera empresa.</p>
 <p>Nuestro objetivo es que cualquier persona interesada en el mundo startup pueda ponerse al día en pocos minutos, con noticias claras y siempre enlazadas a su fuente.</p>
 <h2>Secciones</h2><p>{" · ".join(f'<a href="/{s}/">{E(t)}</a>' for s, t, _, _ in TEMAS)} · <a href="/noticias/">Todas las noticias</a></p>
-<h2>Contacto</h2><p>Para correcciones, sugerencias o enviarnos una noticia: {E(SITE.get("contacto") or "Pendiente de completar")}.</p>
+<h2>Contacto</h2><p>Para correcciones, sugerencias o enviarnos una noticia: <a href="mailto:{E(SITE.get("contacto") or "")}">{E(SITE.get("contacto") or "Pendiente de completar")}</a>.</p>
 <p>Lee también nuestra <a href="/politica-editorial/">política editorial</a>.</p></div>''' + footer(day))
     write("politica-editorial/index.html", head(f"Política editorial · {NOMBRE}", f"Cómo elabora {NOMBRE} sus noticias, cómo cita las fuentes y cómo corrige errores.", "/politica-editorial/")
           + masthead(day) + f'''<div class="w prose"><h1>Política editorial</h1>
