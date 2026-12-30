@@ -3530,5 +3530,196 @@
 }
 ],
 "publicado": "2026-12-30T13:26:24+00:00"
+},
+{
+"slug": "rerun-33-millones-valoracion-robtica-ia-fisica",
+"titulo": "Rerun capta 33 millones para datos de robótica y casi triplica su valoración",
+"entradilla": "La startup sueca Rerun, especializada en infraestructura de datos para robótica e IA física, habría levantado 33 millones de euros en una ronda que eleva su valoración a 151 millones, según ha publicado el medio sueco Breakit.",
+"cuerpo": [
+"Rerun Technologies AB, con sede en Estocolmo, habría cerrado una ronda de financiación de 33 millones de euros (380 millones de coronas suecas), según ha informado el medio sueco Breakit citando documentos presentados ante la Oficina de Registro de Empresas de Suecia (Bolagsverket). La operación situaría la valoración de la compañía en 151 millones de euros (1.700 millones de coronas), más de un 180% por encima de su valoración anterior.",
+"La lista completa de inversores no ha trascendido. Según las informaciones publicadas, el fondo estadounidense Spark Capital, que respaldó a Anthropic en sus primeras etapas, sería uno de los participantes principales, y su socio Natalie Vais se incorporaría al consejo de administración de Rerun. Entre los inversores existentes de la empresa figuran Costanoa Ventures, Point Nine, Seedcamp y Sunflower Capital, aunque no se ha confirmado su participación en esta ronda.",
+"Los documentos consultados por EU-Startups en Bolagsverket confirman que Rerun Technologies AB presentó el 14 de diciembre de 2026 una solicitud para ampliar su capital mediante la emisión de nuevas acciones y la conversión de instrumentos financieros existentes, junto con modificaciones de sus estatutos y de su estructura de gobierno corporativo. A 30 de diciembre, la solicitud seguía en revisión y el organismo había pedido documentación adicional y aclaraciones sobre un certificado bancario por valor de 5,1 millones de euros (57,3 millones de coronas).",
+"EU-Startups no ha podido verificar de forma independiente el importe total de la financiación, la valoración ni la participación de cada inversor. La propia compañía tampoco ha confirmado públicamente la ronda, la valoración ni la entrada de nuevos inversores.",
+"Fundada en 2022 por Nikolaus West, Moritz Schiebold y Emil Ernerfeldt, Rerun desarrolla software para empresas que construyen robots, vehículos autónomos y drones. West y Schiebold dirigieron anteriormente la empresa sueca de tecnología de escaneo de pies Volumental. En una entrevista con el diario sueco Dagens industri, West explicó que, si un robot choca contra una pared y se quiere saber por qué, hacen falta herramientas que permitan ver el mundo a través de los ojos del robot.",
+"La plataforma de Rerun permite recopilar, almacenar, consultar y visualizar datos procedentes de cámaras y sensores en una única línea temporal sincronizada. Con ello, los desarrolladores pueden reproducir lo que observó y cómo se comportó un robot, detectar errores y emplear esa información para entrenar y mejorar modelos de IA. La oferta combina software de código abierto para registrar y visualizar datos de robótica con una base de datos comercial para aplicaciones de IA física a gran escala.",
+"En marzo de 2025, Rerun cerró una ronda semilla de 15,6 millones de euros liderada por Point Nine, que elevó su financiación total hasta 18,6 millones. Desde entonces, la inversión en infraestructura de datos para IA física en Europa ha continuado: la londinense Encord levantó 50 millones, la cambridgeña Worldmodeldata consiguió 8 millones para generar datos de entrenamiento a partir de videojuegos y la neerlandesa LatentWorlds captó 28 millones este mes. Las tres sumaron 86 millones en 2026."
+],
+"meta": "Rerun, startup sueca de datos para robótica e IA física, habría levantado 33 millones y alcanzado una valoración de 151 millones, según Breakit.",
+"etiquetas": [
+"Rerun",
+"robótica",
+"IA física",
+"infraestructura de datos",
+"Suecia",
+"financiación"
+],
+"img": "http://www.eu-startups.com/wp-content/uploads/2026/12/chart-bar-26-1-300x177.png",
+"fuente": "EU-Startups",
+"fuente_url": "https://www.eu-startups.com/2026/12/physical-ai-startup-rerun-reportedly-raises-e33-million-as-valuation-nearly-triples/",
+"fuente_titulo": "Physical AI startup Rerun reportedly raises €33 million as valuation nearly triples",
+"when": "2026-12-30T16:25:54+00:00",
+"claves": [
+"Rerun, con sede en Estocolmo, habría levantado 33 millones de euros en una nueva ronda.",
+"La valoración de Rerun alcanzaría 151 millones de euros, más de un 180% superior a la anterior.",
+"Spark Capital, inversor temprano de Anthropic, sería uno de los participantes principales en la ronda.",
+"Rerun Technologies AB presentó el 14 de diciembre de 2026 una solicitud de ampliación de capital ante Bolagsverket."
+],
+"preguntas": [
+{
+"p": "¿Cuánto ha levantado Rerun y a qué valoración?",
+"r": "Según Breakit, habría captado 33 millones de euros (380 millones de coronas) y su valoración llegaría a 151 millones de euros (1.700 millones de coronas)."
+},
+{
+"p": "¿Quién invierte en la ronda de Rerun?",
+"r": "La lista completa no se ha desvelado, pero las informaciones señalan a Spark Capital como probable participante principal, con su socio Natalie Vais en el consejo."
+},
+{
+"p": "¿Qué hace Rerun?",
+"r": "Desarrolla software para empresas de robots, vehículos autónomos y drones que permite recopilar, almacenar, consultar y visualizar datos de cámaras y sensores en una línea temporal sincronizada."
+}
+],
+"publicado": "2026-12-30T21:54:00+00:00"
+},
+{
+"slug": "vocals-1-3-millones-asistente-voz-ia-mantenimiento",
+"titulo": "Vocals levanta 1,3 millones en pre-seed para su asistente de voz con IA para técnicos de mantenimiento",
+"entradilla": "La startup Vocals ha cerrado una ronda pre-seed de 1,3 millones de euros liderada por Abac Nest Ventures, con la participación de 4Founders Capital y Athos Capital, para impulsar su asistente de voz con inteligencia artificial dirigido a técnicos de mantenimiento.",
+"cuerpo": [
+"Vocals, fundada en 2026 por Cai Felip y Michael Distel, ha obtenido 1,3 millones de euros en una ronda de financiación pre-seed. La operación ha estado liderada por Abac Nest Ventures, el brazo inversor de Abac Capital, y ha contado con la participación de 4Founders Capital y Athos Capital.",
+"La herramienta desarrollada por la compañía permite a los técnicos de mantenimiento consultar información y registrar su trabajo mediante una conversación telefónica mientras están interviniendo sobre una máquina. El sistema utiliza la información operativa de cada empresa para responder a preguntas sobre los equipos, su historial y los procedimientos de mantenimiento, y está diseñado para registrar el resultado de la intervención en los sistemas que ya utiliza el cliente.",
+"En sus primeros ocho meses de actividad, Vocals afirma haber conseguido clientes de pago en Europa, Estados Unidos y México. Entre sus primeros sectores se encuentran el mantenimiento de ascensores, la maquinaria industrial y las máquinas de venta automática.",
+"Cai Felip, fundador y consejero delegado de Vocals, explicó a El Referente que un técnico con las manos en la máquina no puede pararse a buscar en una aplicación y necesita a alguien que conozca el equipo y que descuelgue el teléfono. La compañía busca que las conversaciones ayuden a conservar el conocimiento sobre averías y reparaciones para que esté disponible para otros miembros del equipo.",
+"Los fondos obtenidos se destinarán a entrar en nuevos sectores y países, ampliar el equipo de ingeniería y comercial, y profundizar en las conexiones con los sistemas de mantenimiento de sus clientes. Estas integraciones permitirán al asistente consultar el historial de los equipos y registrar las intervenciones.",
+"Joan Pina Ollé, general partner de Abac Nest Ventures, señaló que la firma ve una oportunidad en acercar conocimiento especializado a profesionales que trabajan fuera de un entorno de oficina."
+],
+"meta": "Vocals cierra una ronda pre-seed de 1,3 millones de euros liderada por Abac Nest Ventures para su asistente de voz con IA para técnicos de mantenimiento.",
+"etiquetas": [
+"Vocals",
+"startup",
+"financiación",
+"inteligencia artificial",
+"mantenimiento"
+],
+"img": "https://elreferente.es/wp-content/uploads/2026/12/vocals-1024x853.jpeg",
+"fuente": "El Referente",
+"fuente_url": "https://elreferente.es/actualidad/vocals-capta-13-millones-de-euros-para-llevar-su-asistente-de-voz-con-ia-a-los-tecnicos-de-mantenimiento/",
+"fuente_titulo": "Vocals capta 1,3 millones de euros para llevar su asistente de voz con IA a los técnicos de mantenimiento",
+"when": "2026-12-30T16:40:43+00:00",
+"claves": [
+"Vocals cierra una ronda pre-seed de 1,3 millones de euros liderada por Abac Nest Ventures.",
+"La startup Vocals fue fundada en 2026 por Cai Felip y Michael Distel.",
+"Vocals ofrece un asistente de voz con IA para técnicos de mantenimiento.",
+"En ocho meses, Vocals afirma tener clientes de pago en Europa, EE. UU. y México."
+],
+"preguntas": [
+{
+"p": "¿Quién ha liderado la ronda de financiación de Vocals?",
+"r": "La ronda ha sido liderada por Abac Nest Ventures, el brazo inversor de Abac Capital, con la participación de 4Founders Capital y Athos Capital."
+},
+{
+"p": "¿En qué sectores opera Vocals?",
+"r": "Entre sus primeros sectores se encuentran el mantenimiento de ascensores, la maquinaria industrial y las máquinas de venta automática."
+},
+{
+"p": "¿Para qué utilizará Vocals los fondos obtenidos?",
+"r": "Para entrar en nuevos sectores y países, ampliar su equipo de ingeniería y comercial, y profundizar en las conexiones con los sistemas de mantenimiento de sus clientes."
+}
+],
+"publicado": "2026-12-30T21:54:03+00:00"
+},
+{
+"slug": "occam-industries-software-autonomia-drones-ucrania",
+"titulo": "Occam Industries: software de autonomía para drones en Ucrania sin ánimo de lucro",
+"entradilla": "Gui Wainwright, cofundador y CEO de Occam Industries, explica en el podcast de EU-Startups cómo su empresa despliega software de autonomía en drones existentes y prueba su tecnología en el frente ucraniano.",
+"cuerpo": [
+"Gui Wainwright, cofundador y consejero delegado de Occam Industries, ha participado en el podcast de EU-Startups para detallar el enfoque de su compañía en el ámbito de la defensa. A diferencia de otros fundadores del sector, Wainwright se desplaza personalmente a las líneas del frente en Ucrania para probar el software de Occam en condiciones reales de combate, según explicó durante la entrevista.",
+"Occam no desarrolla su propia plataforma de drones. Su propuesta consiste en instalar software de autonomía en la periferia (edge) de vehículos aéreos no tripulados (UAV) ya fabricados en serie, añadiendo visión por computador, seguimiento y autonomía acotada sin modificar los airframes ni las cadenas de suministro existentes. Esta aproximación busca integrarse en plataformas ya disponibles en el mercado.",
+"La compañía proporciona su tecnología a Ucrania sin obtener beneficios, una decisión que Wainwright justificó en el podcast y que Occam compagina con la construcción de un modelo de negocio sostenible. El directivo también abordó si Europa está cerrando la brecha entre los programas de financiación y las necesidades reales del campo de batalla, tomando como caso de prueba el nuevo programa de innovación en defensa entre la UE y Ucrania.",
+"Wainwright relató que el origen de Occam como empresa de defensa surgió a partir de un proyecto paralelo durante su permiso de paternidad, impulsado por una conversación con Sir Alex Younger, exdirector general del MI6, según el podcast. La empresa incluye el concepto de 'tiempo' entre sus valores fundamentales, una decisión que el CEO explicó en relación con las enseñanzas de sus despliegues en el frente.",
+"El podcast también exploró las lecciones que la primera línea aporta y que no pueden obtenerse en un laboratorio o en una presentación, así como la forma en que un entorno operativo en tiempo de guerra modifica las decisiones de producto desde la base. Wainwright detalló cómo esas experiencias influyen en el desarrollo de la tecnología de Occam.",
+"En el tramo final de la entrevista se abordaron las alianzas y el hardware. Se planteó si Occam podría integrarse más profundamente con fabricantes europeos de drones y robótica de mayor tamaño, como ARX Robotics o Quantum Systems, y se discutió qué características debería tener una colaboración de ese tipo para considerarse adecuada."
+],
+"meta": "Gui Wainwright, CEO de Occam Industries, explica en EU-Startups su software de autonomía para drones en Ucrania, su modelo sin ánimo de lucro y posibles alianzas.",
+"etiquetas": [
+"Occam Industries",
+"DefenceTech",
+"drones",
+"Ucrania",
+"autonomía"
+],
+"img": "https://www.eu-startups.com/wp-content/uploads/2026/12/Gui-Wainwright-Occam-Industries-2.png",
+"fuente": "EU-Startups",
+"fuente_url": "https://www.eu-startups.com/2026/12/i-could-not-ship-something-to-someone-that-i-would-not-be-willing-myself-to-stand-behind-says-gui-wainwright-co-founder-and-ceo-of-occam-industries/",
+"fuente_titulo": "“I could not ship something that I would not be willing myself to stand behind,” says Gui Wainwright, co-founder and CEO of Occam Industries",
+"when": "2026-12-30T13:32:08+00:00",
+"claves": [
+"Gui Wainwright es cofundador y CEO de Occam Industries, empresa de DefenceTech.",
+"Occam Industries instala software de autonomía en drones ya fabricados, sin modificar airframes ni cadenas de suministro.",
+"Occam Industries proporciona su tecnología a Ucrania sin ánimo de lucro, según explicó Wainwright.",
+"Wainwright se desplaza al frente ucraniano para probar el software de Occam en condiciones reales de combate."
+],
+"preguntas": [
+{
+"p": "¿Qué hace exactamente Occam Industries?",
+"r": "Occam Industries desarrolla software de autonomía basado en edge que se instala en drones ya fabricados en serie, añadiendo visión por computador, seguimiento y autonomía acotada sin modificar los airframes ni las cadenas de suministro."
+},
+{
+"p": "¿Occam Industries obtiene beneficios con su tecnología en Ucrania?",
+"r": "No. Según Wainwright, la empresa proporciona su tecnología a Ucrania sin ánimo de lucro y construye un modelo de negocio sostenible alrededor de esa decisión."
+},
+{
+"p": "¿Cómo surgió Occam Industries como empresa de defensa?",
+"r": "Wainwright explicó que el proyecto nació como un proyecto paralelo durante su permiso de paternidad, impulsado por una conversación con Sir Alex Younger, exdirector general del MI6."
+}
+],
+"publicado": "2026-12-30T21:54:08+00:00"
+},
+{
+"slug": "seax-ai-325000-euros-neotec-conduccion-autonoma",
+"titulo": "SeaX AI obtiene 325.000 euros de NEOTEC para su conducción autónoma rural",
+"entradilla": "La startup turolense SeaX AI ha conseguido una subvención de 325.000 euros del CDTI a través de la convocatoria NEOTEC 2026 para investigar en percepción y conducción autónoma. El proyecto, denominado LUUP, se desarrollará durante 2027 y 2028.",
+"cuerpo": [
+"SeaX AI, empresa fundada en Teruel en 2024 por Eugenio Alcalá, ha recibido una ayuda de 325.000 euros del Centro para el Desarrollo Tecnológico Industrial (CDTI) dentro de la convocatoria NEOTEC 2026. La resolución definitiva del organismo identifica el proyecto apoyado como 'LUUP: servicio de conducción autónoma rural', con un presupuesto aprobado de 382.554 euros.",
+"El objetivo de la financiación es mejorar la capacidad del sistema de conducción autónoma de la compañía para detectar e interpretar el entorno. Según ha explicado Alcalá en LinkedIn, el trabajo de percepción se realizará en paralelo al desarrollo del SX-1, un robot terrestre autónomo para vigilancia perimetral que la startup prepara como piloto.",
+"El SX-1 se construye sobre un chasis eléctrico industrial y está diseñado para recorrer perímetros y detectar posibles intrusiones en recintos privados. Los avisos generados son atendidos por el cliente, por su empresa de seguridad o por una central receptora. La empresa también ofrece a fabricantes de plataformas eléctricas una licencia de SeaX Drive, su sistema de conducción autónoma para operar en recintos cerrados y bajo condiciones de funcionamiento definidas.",
+"La compañía asegura haber probado su sistema en circuito y en el Aeropuerto de Teruel, con más de 50 kilómetros recorridos en circuito y más de 400 kilómetros en entorno real en modo autónomo. Entre 2025 y 2026, SeaX AI desarrolló LUUP, un proyecto de movilidad rural autónoma en Teruel que, según la empresa, contribuyó al sistema de conducción que ahora aplica también a la vigilancia perimetral.",
+"Eugenio Alcalá, doctor por la Universidad Politécnica de Cataluña y antiguo responsable de planificación y control en un proyecto de conducción autónoma de RIMAC Automobili, fundó la startup en 2024. Ese mismo año, la empresa fue seleccionada por la aceleradora Lanzadera.",
+"Para afrontar esta nueva etapa de investigación, SeaX AI busca incorporar a dos personas especializadas en percepción y conducción autónoma, una de ellas con doctorado. El proyecto financiado por NEOTEC se ejecutará durante 2027 y 2028."
+],
+"meta": "SeaX AI recibe 325.000 euros del CDTI (NEOTEC 2026) para investigar en conducción autónoma rural. El proyecto LUUP se desarrollará en 2027 y 2028.",
+"etiquetas": [
+"SeaX AI",
+"NEOTEC",
+"CDTI",
+"conducción autónoma",
+"Teruel",
+"startup"
+],
+"img": "https://elreferente.es/wp-content/uploads/2026/12/seax-ai-1024x768.jpg",
+"fuente": "El Referente",
+"fuente_url": "https://elreferente.es/inversiones/seax-ai-consigue-325-000-euros-de-neotec-para-investigar-en-conduccion-autonoma/",
+"fuente_titulo": "SeaX AI consigue 325.000 euros de NEOTEC para investigar en conducción autónoma",
+"when": "2026-12-30T14:52:17+00:00",
+"claves": [
+"SeaX AI obtiene 325.000 euros del CDTI mediante la convocatoria NEOTEC 2026.",
+"El proyecto LUUP de SeaX AI tiene un presupuesto aprobado de 382.554 euros.",
+"SeaX AI desarrollará el proyecto financiado durante 2027 y 2028.",
+"SeaX AI fue fundada en Teruel en 2024 por Eugenio Alcalá."
+],
+"preguntas": [
+{
+"p": "¿A qué se destinará la ayuda de 325.000 euros?",
+"r": "A investigar cómo mejorar la capacidad del sistema de conducción autónoma para detectar e interpretar el entorno."
+},
+{
+"p": "¿Cuándo se ejecutará el proyecto financiado?",
+"r": "Durante 2027 y 2028."
+},
+{
+"p": "¿Qué es el SX-1?",
+"r": "Un robot terrestre autónomo para vigilancia perimetral que la startup prepara como piloto."
+}
+],
+"publicado": "2026-12-30T21:54:12+00:00"
 }
 ]
