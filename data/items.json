@@ -1,5 +1,51 @@
 [
 {
+"t": "ID Finance y Open Cosmos lideran la inversión en Catalunya",
+"u": "https://ecosistemastartup.com/id-finance-y-open-cosmos-lideran-la-inversion-en-catalunya/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2027/01/inversion-startups-catalunya-2026-1200x675.jpg",
+"when": "2027-01-01T21:06:30+00:00",
+"id": "ef1a771926",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+],
+"skip": true
+},
+{
+"t": "ID Finance y Open Cosmos lideran la inversión en 'start up' catalanas",
+"u": "https://amp.expansion.com/catalunya/2027/01/01/id-finance-open-cosmos-lideran-inversion-start-up-catalanas.html",
+"s": "",
+"m": "Expansión",
+"img": "https://e00-xlk-ue-expansion.uecdn.es/files/article_main_microformat/files/fp/uploads/2026/12/21/6b291d3c810e1.r_d.625-28-0.jpeg",
+"when": "2027-01-01T19:04:09+00:00",
+"id": "192110e949",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+],
+"skip": true
+},
+{
+"t": "Cyera, seguridad de datos con IA, levanta US$1.000M",
+"u": "https://ecosistemastartup.com/cyera-seguridad-de-datos-con-ia-levanta-us1-000m/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2027/01/cyera-seguridad-datos-ia-ronda-financiacion-1200x675.jpg",
+"when": "2027-01-01T17:06:31+00:00",
+"id": "6765c01c75",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas",
+"inteligencia-artificial"
+],
+"skip": true
+},
+{
 "t": "Cinco tecnológicas invertirían US$1,2 billones en 2027",
 "u": "https://ecosistemastartup.com/cinco-tecnologicas-invertirian-us12-billones-en-2027/",
 "s": "",
@@ -85,6 +131,21 @@
 "img_tried": true,
 "temas": [
 "rondas"
+],
+"skip": true
+},
+{
+"t": "Latam Health Champions abre convocatoria 2027 para innovadores en salud",
+"u": "https://cronicadelquindio.com/actualidad/colombia/latam-health-champions-convocatoria-2027/",
+"s": "",
+"m": "Crónica del Quindio",
+"img": null,
+"when": "2027-01-01T05:12:35+00:00",
+"id": "c841f341f2",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"internacional"
 ],
 "skip": true
 },
@@ -412,6 +473,19 @@
 "img": "https://s.tradingview.com/static/images/illustrations/news-story.jpg",
 "when": "2026-12-31T12:30:00+00:00",
 "id": "f9a2bff9fa",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+"u": "https://es.tradingview.com/news/cointelegraph:172e17158094b:0-latvia-draws-polish-firms-seeking-crypto-licenses-amid-mica-deadlock/?mobileapp_new=true",
+"s": "",
+"m": "TradingView",
+"img": "https://s.tradingview.com/static/images/illustrations/news-story.jpg",
+"when": "2026-12-31T12:30:00+00:00",
+"id": "7f0fc02030",
 "gn_tried": true,
 "img_tried": true,
 "temas": [],
@@ -1196,6 +1270,19 @@
 "temas": [
 "inteligencia-artificial"
 ],
+"skip": true
+},
+{
+"t": "Adiós a los mosquitos: esta startup tiene una solución inesperada",
+"u": "https://blogthinkbig.com/dron-autonomo-caza-mosquitos",
+"s": "",
+"m": "Blogthinkbig.com",
+"img": "https://blogthinkbig.com/wp-content/uploads/sites/4/2026/07/drone-flying-and-taking-pictures-of-sunset-in-agai-2026-03-25-01-13-06-utc.jpg?fit=610%2C344",
+"when": "2026-12-30T01:04:40+00:00",
+"id": "934c39cb78",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
 "skip": true
 },
 {

@@ -5253,5 +5253,100 @@
 }
 ],
 "publicado": "2027-01-01T14:12:10+00:00"
+},
+{
+"slug": "id-finance-open-cosmos-inversion-startups-catalanas-2026",
+"titulo": "ID Finance y Open Cosmos lideran la inversión en startups catalanas en 2026",
+"entradilla": "Las startups catalanas captaron 1.573 millones de euros en 2026, un 63% más que el año anterior, impulsadas por las megarrondas. ID Finance y Open Cosmos encabezan la financiación.",
+"cuerpo": [
+"El ecosistema emprendedor catalán cerró 2026 con 1.573 millones de euros captados por startups, lo que supone un aumento del 63% respecto a 2025, según el ranking elaborado por Expansión. Este crecimiento se explica por el mayor volumen de las megarrondas, operaciones de más de 50 millones de euros que en ocasiones incluyen deuda además de capital.",
+"Las megarrondas concentraron el 80% de todos los recursos captados. La fintech ID Finance lidera la clasificación con una ronda de 545 millones de euros cerrada en octubre, que combina capital y deuda. La operación fue liderada por los inversores internacionales Spice Expeditions, WashU y Kingsway Capital, junto con la gestora i80 Group, que aportó la financiación de deuda con garantía de activos. La empresa, fundada por Boris Batin y Alexander Dunaev, prevé impulsar su aplicación financiera Plazo. En 2025, ID Finance ingresó 243 millones de euros y casi duplicó su beneficio.",
+"En segunda posición se sitúa Open Cosmos, empresa hispanobritánica de fabricación de satélites e infraestructura espacial, que recaudó 300 millones de euros en una ronda encabezada por Lightrock, ETF Partners, el Institut Català de Finances (ICF), Entrepreneurs First y dos fondos de pensiones internacionales. Con estos fondos, la compañía planea ampliar su capacidad de fabricación de satélites y acelerar el despliegue de servicios de inteligencia y conectividad en un contexto de auge del sector espacial.",
+"Otras operaciones destacadas fueron las de Stark Future, que alcanzó el estatus de unicornio tras levantar 150 millones de euros en una ronda liderada por Highland Europe, 1GT-Morgan Stanley Investment Management y Axon Partners Group. Factorial, otro unicornio recurrente en el ranking, recaudó 129 millones en una serie D liderada por General Catalyst.",
+"Por el contrario, disminuyó el número de rondas de serie C, aquellas entre 20 y 50 millones de euros, que en 2025 habían tenido un año especialmente fructífero. La más destacada de 2026 fue la de Titan OS, empresa de software para televisores inteligentes, que captó 42 millones con Highland Europe, Mangrove Capital Partners y BlackRock.",
+"A pesar de que algunas compañías de inteligencia artificial levantaron capital, Cataluña aún no cuenta con una gran empresa dominante en este sector que atraiga a grandes inversores internacionales especializados, señala Expansión. Factorial está intentando posicionarse en el ámbito de los servicios empresariales.",
+"En el conjunto de España, el ecosistema emprendedor superó los 5.000 millones de euros en captación de financiación en 2026, un 66% más que el año anterior, según cifras de la Fundación Innovación Bankinter. Se contabilizaron cerca de 330 operaciones, un 7% menos que en 2025, con un volumen medio de 16,5 millones de euros, lo que representa un aumento interanual del 75% debido a las megarrondas. También se formalizaron importantes operaciones de deuda, como la línea de crédito de 258 millones firmada por Perk con Neuberger Specialty Finance y la línea de 250 millones cerrada por Kintai con Pollen Street."
+],
+"meta": "ID Finance y Open Cosmos lideran la inversión en startups catalanas en 2026, con 1.573 millones captados, un 63% más que en 2025, impulsados por las megarrondas.",
+"etiquetas": [
+"startups",
+"Cataluña",
+"financiación",
+"megarrondas"
+],
+"img": "https://e00-xlk-ue-expansion.uecdn.es/files/article_main_microformat/files/fp/uploads/2026/12/21/6b291d3c810e1.r_d.625-28-0.jpeg",
+"fuente": "Expansión",
+"fuente_url": "https://amp.expansion.com/catalunya/2027/01/01/id-finance-open-cosmos-lideran-inversion-start-up-catalanas.html",
+"fuente_titulo": "ID Finance y Open Cosmos lideran la inversión en 'start up' catalanas",
+"when": "2027-01-01T19:04:09+00:00",
+"claves": [
+"Las startups catalanas captaron 1.573 millones de euros en 2026, un 63% más que en 2025.",
+"ID Finance lideró la inversión con una ronda de 545 millones de euros en octubre de 2026.",
+"Open Cosmos recaudó 300 millones de euros en una ronda liderada por Lightrock, ETF Partners e ICF.",
+"Las megarrondas concentraron el 80% de los recursos captados por las startups catalanas en 2026."
+],
+"preguntas": [
+{
+"p": "¿Cuánto dinero levantó ID Finance y en qué fecha?",
+"r": "ID Finance cerró una ronda de 545 millones de euros en octubre de 2026, combinando capital y deuda."
+},
+{
+"p": "¿Qué empresas catalanas alcanzaron el estatus de unicornio en 2026?",
+"r": "Stark Future alcanzó el estatus de unicornio tras levantar 150 millones de euros. Factorial ya era unicornio y recaudó 129 millones en una serie D."
+},
+{
+"p": "¿Cuánto captó el ecosistema emprendedor español en 2026?",
+"r": "Según la Fundación Innovación Bankinter, el ecosistema español superó los 5.000 millones de euros en 2026, un 66% más que en 2025."
+}
+],
+"publicado": "2027-01-01T22:00:26+00:00"
+},
+{
+"slug": "tornyol-dron-mosquitos-y-combinator-2027",
+"titulo": "Tornyol, startup de Y Combinator, lanza un dron de 40 gramos para cazar mosquitos",
+"entradilla": "La startup Tornyol, respaldada por la aceleradora Y Combinator, ha desarrollado un dron de 40 gramos que patrulla habitaciones para abatir mosquitos en vuelo. El dispositivo ya acepta reservas con un depósito de 100 dólares y prevé enviar sus primeras unidades a Estados Unidos en 2027.",
+"cuerpo": [
+"La compañía propone sustituir los repelentes químicos y los enchufes antimosquitos por un pequeño aparato volador que opera de forma autónoma dentro de la habitación. El usuario dibuja en el mapa de la estación base el perímetro exacto de la zona que quiere proteger y, a partir de ahí, el sistema gestiona el espacio sin intervención manual.",
+"El principal reto técnico es detectar un insecto de tamaño mínimo y trayectoria impredecible en una estancia a oscuras. Según la empresa, las cámaras ópticas convencionales exigirían demasiada capacidad de cálculo y generarían errores, por lo que el equipo ha optado por integrar un sónar ultrasónico en el chasis.",
+"Ese sensor analiza la firma acústica que producen las alas del insecto al moverse, de forma similar a un radar en miniatura. Cuando identifica la frecuencia adecuada, el sistema comprueba si el objetivo es un mosquito o, por ejemplo, una polilla, y si valida la amenaza acelera y choca contra el insecto para neutralizarlo en milisegundos.",
+"El funcionamiento es automático: el dron despega, barre la zona asignada escaneando el aire y vuelve a aterrizar por su cuenta. La autonomía es el gran límite de un aparato de apenas 40 gramos, ya que una batería tan pequeña permite pocos minutos de vuelo sostenido. Por eso el sistema realiza pasadas estratégicas y regresa con frecuencia a la base para recargar, en un ciclo continuo durante las 24 horas.",
+"Los creadores subrayan que el vuelo debe ser seguro cerca de niños y mascotas, y también silencioso, porque un zumbido mecánico constante anularía la utilidad del invento. La compañía ya ha mostrado en vídeos de prueba la capacidad del dron para distinguir insectos.",
+"El proyecto acepta reservas mediante un depósito de 100 dólares y planea enviar las primeras unidades a Estados Unidos en 2027. La empresa reconoce que el entorno doméstico real, con ventiladores de techo, lámparas y obstáculos, supone un desafío mayor que un laboratorio diáfano para el software de vuelo autónomo.",
+"Si el sónar acústico logra funcionar con fiabilidad en una habitación a oscuras, el dispositivo permitiría prescindir de repelentes químicos y difusores durante las noches de verano. A mayor escala, la compañía plantea su uso como herramienta para combatir mosquitos y las enfermedades que transmiten."
+],
+"meta": "Tornyol, startup de Y Combinator, desarrolla un dron de 40 gramos con sónar ultrasónico para cazar mosquitos. Acepta reservas con 100 dólares de depósito y enviará unidades a EE UU en 2027.",
+"etiquetas": [
+"Tornyol",
+"Y Combinator",
+"drones",
+"startups",
+"mosquitos"
+],
+"img": "https://blogthinkbig.com/wp-content/uploads/sites/4/2026/07/drone-flying-and-taking-pictures-of-sunset-in-agai-2026-03-25-01-13-06-utc.jpg?fit=610%2C344",
+"fuente": "Blogthinkbig.com",
+"fuente_url": "https://blogthinkbig.com/dron-autonomo-caza-mosquitos",
+"fuente_titulo": "Adiós a los mosquitos: esta startup tiene una solución inesperada",
+"when": "2026-12-30T01:04:40+00:00",
+"claves": [
+"Tornyol, respaldada por Y Combinator, desarrolla un dron de 40 gramos para abatir mosquitos en vuelo.",
+"El dron usa un sónar ultrasónico que analiza la firma acústica de las alas para detectar mosquitos.",
+"El dispositivo acepta reservas con un depósito de 100 dólares y prevé enviar unidades a EE UU en 2027.",
+"El dron funciona en ciclos continuos de 24 horas, con pasadas estratégicas y recarga en la base."
+],
+"preguntas": [
+{
+"p": "¿Cómo detecta el dron a los mosquitos en la oscuridad?",
+"r": "Mediante un sónar ultrasónico que analiza la firma acústica de las alas al moverse, sin necesidad de cámaras ópticas."
+},
+{
+"p": "¿Cuándo llegarán las primeras unidades y a qué precio?",
+"r": "La empresa planea enviar las primeras unidades a Estados Unidos en 2027 y ya acepta reservas con un depósito de 100 dólares."
+},
+{
+"p": "¿Cuánto dura la batería del dron?",
+"r": "Una batería de 40 gramos permite pocos minutos de vuelo sostenido, por lo que el aparato realiza pasadas y vuelve a la base para recargar."
+}
+],
+"publicado": "2027-01-01T22:00:32+00:00"
 }
 ]
