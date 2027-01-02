@@ -1,5 +1,184 @@
 [
 {
+"t": "Castilla y León busca diez nuevos emprendedores con proyectos innovadores para la XXX edición de Wolaria",
+"u": "https://www.zamora24horas.com/castilla-y-leon/castilla-leon-busca-diez-nuevos-emprendedores-proyectos-innovadores-xxx-edicion-wolaria",
+"s": "",
+"m": "Zamora24horas",
+"img": "https://statics.zamora24horas.com/618519d2-2650-40e1-ad55-c09b7ef0dde3.jpg?format=jpeg&width=1200&quality=75",
+"when": "2027-01-02T12:30:16+00:00",
+"id": "13238fbab8",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Castilla y León busca una decena de emprendedores innovadores",
+"u": "https://lacronicadesalamanca.com/704292-castilla-leon-busca-decena-emprendedores-innovadores/",
+"s": "",
+"m": "La Crónica de Salamanca",
+"img": "https://lacronicadesalamanca.com/uploads/s1/44/39/88/3/campus-unamunousal-estudiantes-5.jpeg",
+"when": "2027-01-02T12:17:12+00:00",
+"id": "6a32f9a509",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Ayuntamiento y AJE Cádiz estrechan lazos para el emprendimiento y creación de empleo",
+"u": "https://ondacadiz.es/noticias/2027-01/ayuntamiento-y-aje-cadiz-estrechan-lazos-para-el-emprendimiento-y-creacion-de",
+"s": "",
+"m": "Onda Cádiz",
+"img": null,
+"when": "2027-01-02T12:08:30+00:00",
+"id": "f76105b44e",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Blue Origin, la firma espacial de Bezos, levanta US$10.000M",
+"u": "https://ecosistemastartup.com/blue-origin-la-firma-espacial-de-bezos-levanta-us10-000m/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2027/01/blue-origin-ronda-financiacion-espacial-1200x675.jpg",
+"when": "2027-01-02T12:03:24+00:00",
+"id": "2d0b4ef003",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+],
+"skip": true
+},
+{
+"t": "183 startups estadounidenses alcanzaron el estatus de unicornio en 2026 mientras el financiamiento de IA se disparó",
+"u": "https://news.lavx.hu/es/article/183-startups-estadounidenses-alcanzaron-el-estatus-de-unicornio-en-2026-mientras-el-financiamiento-de-ia-se-disparo",
+"s": "",
+"m": "news.lavx.hu",
+"img": "https://news.lavx.hu/api/media/file/183-us-startups-reached-unicorn-status-in-2026-as-ai-funding-surged_gen_1798890365494-1200x630.jpg",
+"when": "2027-01-02T11:46:07+00:00",
+"id": "d08b58fc6e",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"inteligencia-artificial"
+],
+"skip": true
+},
+{
+"t": "¿Tienes una idea de negocio? Wolaria busca 10 proyectos para impulsar nuevas empresas en Castilla y León",
+"u": "https://www.tribunasegovia.com/noticias/472335/tienes-una-idea-de-negocio-wolaria-busca-10-proyectos-para-impulsar-nuevas-empresas-en-castilla-y-leon",
+"s": "",
+"m": "Tribuna de Segovia.",
+"img": "https://www.tribunasalamanca.com/uploads/imagenes/images/2027/1/02/472335/20270102123319_caratula.jpg",
+"when": "2027-01-02T11:31:00+00:00",
+"id": "99bfb70edd",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Italia deja sin banca online a 5 millones de clientes",
+"u": "https://ecosistemastartup.com/italia-deja-sin-banca-online-a-5-millones-de-clientes/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2027/01/ciberataque-banca-online-italia-1200x675.jpg",
+"when": "2027-01-02T07:33:23+00:00",
+"id": "cb613b6c34",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
+],
+"skip": true
+},
+{
+"t": "El mejor aval para emprender es un primer empleo",
+"u": "https://www.economiadigital.es/ideas/mejor-aval-emprender-primer-empleo.html",
+"s": "",
+"m": "Economía Digital",
+"img": "https://www.economiadigital.es/ideas/wp-content/uploads/sites/4/2026/12/Marti-Jimenez-21.jpg",
+"when": "2027-01-02T03:55:00+00:00",
+"id": "358815a7c9",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Fondo Plus Partners: la receta para 2027 ante la burbuja IA",
+"u": "https://ecosistemastartup.com/fondo-plus-partners-la-receta-para-2027-ante-la-burbuja-ia/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2027/01/fondo-plus-partners-receta-2027-1200x675.jpg",
+"when": "2027-01-02T01:51:26+00:00",
+"id": "c8f1687d6e",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"inteligencia-artificial"
+],
+"skip": true
+},
+{
+"t": "Startups de EE.UU. captan US$618.500M: 80% fue para IA",
+"u": "https://ecosistemastartup.com/startups-de-ee-uu-captan-us618-500m-80-fue-para-ia/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2027/01/inversion-startups-ia-eeuu-2026-1200x675.jpg",
+"when": "2027-01-02T00:06:24+00:00",
+"id": "310d53308c",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"inteligencia-artificial"
+],
+"skip": true
+},
+{
+"t": "Distrito V21: 10 años y US$18M para laboratorios",
+"u": "https://ecosistemastartup.com/distrito-v21-10-anos-y-us18m-para-laboratorios/",
+"s": "",
+"m": "El Ecosistema Startup",
+"img": "https://ecosistemastartup.com/wp-content/uploads/2027/01/distrito-innovacion-v21-startup-labs-1200x675.jpg",
+"when": "2027-01-01T22:36:27+00:00",
+"id": "81ffb20787",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "FM Logistic se asocia con Plug and Play para apoyar a las startups",
+"u": "https://transporteprofesional.es/noticias-actualidad-transporte-logistica/empresas-de-transporte-flotas/item/10529-fm-logistic-se-asocia-con-plug-and-play-para-apoyar-a-las-startups",
+"s": "",
+"m": "Transporte Profesional",
+"img": "https://transporteprofesional.es/media/k2/items/cache/3488d039a3dfad6c2c3ee8a99fdb25bd_XL.jpg?v=1571329792",
+"when": "2027-01-01T22:03:29+00:00",
+"id": "af2b90ac0b",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
+"t": "Un inversor israelí avisa de la caída de ARR startup: de 100 M$ a 10 M$ en un año",
+"u": "https://www.merca2.es/2027/01/01/caida-arr-startup-inversor-israeli-2597484/",
+"s": "",
+"m": "Merca2.es",
+"img": "https://static.merca2.es/wp-content/uploads/2027/01/personas-conversan-oficina-compartida-ordenadores-1920x1440.webp",
+"when": "2027-01-01T21:56:28+00:00",
+"id": "cdadf96716",
+"gn_tried": true,
+"img_tried": true,
+"temas": [],
+"skip": true
+},
+{
 "t": "ID Finance y Open Cosmos lideran la inversión en Catalunya",
 "u": "https://ecosistemastartup.com/id-finance-y-open-cosmos-lideran-la-inversion-en-catalunya/",
 "s": "",
@@ -42,6 +221,21 @@
 "temas": [
 "rondas",
 "inteligencia-artificial"
+],
+"skip": true
+},
+{
+"t": "Programa Emprender Juntos supera mil millones en financiamientos",
+"u": "https://www.ciudadccs.info/index.php/publicacion/55606-programa-emprender-juntos-supera-los-1113-millones-en-financiamiento",
+"s": "",
+"m": "CiudadCCS",
+"img": "https://ciudadccs.info/gestor/archivos/imagenes/1000063523-1798407251-6b3184539f1af.jpg",
+"when": "2027-01-01T15:10:13+00:00",
+"id": "82d4db3966",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
 ],
 "skip": true
 },
@@ -2690,6 +2884,21 @@
 "temas": [
 "rondas",
 "inteligencia-artificial"
+],
+"skip": true
+},
+{
+"t": "Creó un dispositivo para detectar incendios forestales y hoy su startup atrae inversiones por US12 millones",
+"u": "https://www.forbesargentina.com/negocios/creo-dispositivo-detectar-incendios-forestales-hoy-su-startup-atrae-inversiones-us12-millones-n104237",
+"s": "",
+"m": "Forbes Argentina",
+"img": "https://statics.forbesargentina.com/2026/12/6b10758618706.jpg",
+"when": "2026-12-26T18:08:41+00:00",
+"id": "502b26ec3d",
+"gn_tried": true,
+"img_tried": true,
+"temas": [
+"rondas"
 ],
 "skip": true
 },
